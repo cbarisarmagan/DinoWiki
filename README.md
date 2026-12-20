@@ -1,6 +1,6 @@
 # 🦖 DinoWiki – Mezozoik Dinozor Rehberi
 
-**Canlı site:** https://KULLANICI-ADI.github.io/DinoWiki/
+**Canlı site:** https://cbarisarmagan.github.io/DinoWiki/
 **GitHub deposu:** https://github.com/KULLANICI-ADI/DinoWiki
 
 > CEN303 Web Mobil Programlama – Final Projesi
