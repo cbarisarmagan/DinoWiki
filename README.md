@@ -1,10 +1,10 @@
 # 🦖 DinoWiki – Mezozoik Dinozor Rehberi
 
 **Canlı site:** https://cbarisarmagan.github.io/DinoWiki/
-**GitHub deposu:** https://github.com/KULLANICI-ADI/DinoWiki
+**GitHub deposu:** https://github.com/cbarisarmagan/DinoWiki
 
 > CEN303 Web Mobil Programlama – Final Projesi
-> Ad Soyad: ____________ · Öğrenci No: ____________
+> Ad Soyad: Cihangir Barış Armağan · Öğrenci No: 231401022
 
 ---
 
@@ -161,7 +161,5 @@ Bu projede **Claude (Anthropic)** yapay zekâ aracından yararlanılmıştır:
 - **Fikir aşaması:** Proje konusu seçilirken farklı konu önerileri alındı; DinoWiki konusu tarafımdan seçildi.
 - **Kod:** Sayfa yapısı, `css/style.css` ve `js/app.js` dosyalarının ilk sürümü, tarafımdan hazırlanan ayrıntılı bir istem (gereksinim listesi) doğrultusunda yapay zekâ ile oluşturuldu.
 - **Görseller:** Uygun lisanslı fotoğrafların Wikimedia Commons'ta bulunması, indirilmesi ve kart oranına getirilmesi yapay zekâ yardımıyla yapıldı.
-- **Veri:** `data.json` içindeki dinozor bilgilerinin ilk metinleri yapay zekâ ile yazıldı; ____________ (kontrol ettiğin kaynak) ile karşılaştırıldı.
-- **Benim katkım:** ____________ (ör. görsellerin seçilmesi, renk ve metin düzenlemeleri, eklediğin/değiştirdiğin özellikler, test, GitHub ve yayına alma).
-
-Kodun tamamını okudum, her bölümün ne yaptığını anlıyorum ve gerekirse açıklayabilirim.
+- **Veri:** `data.json` içindeki dinozor bilgilerinin ilk metinleri yapay zekâ ile yazıldı;(https://en.wikipedia.org/wiki/Dinosaur) ile karşılaştırıldı.
+- **Benim katkım:**(ör. görsellerin seçilmesi, renk ve metin düzenlemeleri, eklediğin/değiştirdiğin özellikler, test, GitHub ve yayına alma).
