@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="DinoWiki Dinozor Rehberi: dinozorları ara, döneme ve beslenme türüne göre filtrele.">
+  <title>DinoWiki | Dinozor Rehberi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body data-sayfa="turler">
+  <a class="icerige-atla" href="#ana-icerik">İçeriğe atla</a>
+
+  <header class="site-header">
+    <div class="kapsayici header-ic">
+      <a href="index.html" class="logo" aria-label="DinoWiki ana sayfa">
+        <svg class="logo-ikon" viewBox="0 0 32 32" aria-hidden="true">
+          <polygon points="10,17 3,5 13.5,13"/>
+          <polygon points="14.5,13 16,1 17.5,13"/>
+          <polygon points="22,17 29,5 18.5,13"/>
+          <ellipse cx="16" cy="22" rx="7" ry="8"/>
+        </svg>
+        <span>Dino<strong>Wiki</strong></span>
+      </a>
+
+      <button class="menu-dugmesi" type="button" aria-expanded="false" aria-controls="ana-menu" aria-label="Menüyü aç">
+        <span class="menu-cizgi"></span>
+        <span class="menu-cizgi"></span>
+        <span class="menu-cizgi"></span>
+      </button>
+
+      <nav class="ana-nav" id="ana-menu" aria-label="Ana menü">
+        <ul class="nav-liste">
+          <li><a href="index.html" class="nav-baglanti">Ana Sayfa</a></li>
+          <li><a href="turler.html" class="nav-baglanti aktif" aria-current="page">Dinozor Rehberi</a></li>
+          <li><a href="iletisim.html" class="nav-baglanti">Tür Öner</a></li>
+        </ul>
+        <button class="tema-dugmesi" type="button" aria-pressed="false">
+          <span class="tema-ikon" aria-hidden="true">🏛️</span>
+          <span class="tema-yazi">Müze Modu</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="ana-icerik">
+    <section class="sayfa-basligi" aria-labelledby="rehber-baslik">
+      <div class="kapsayici">
+        <p class="ust-baslik">Dinozor Rehberi</p>
+        <h1 id="rehber-baslik">Tüm türler bir arada</h1>
+        <p>İsme göre ara, döneme ve beslenme türüne göre süz. Beğendiğin dinozoru ☆ düğmesiyle favorilerine ekle; listen bu tarayıcıda saklanır.</p>
+      </div>
+    </section>
+
+    <section class="bolum bolum-sikisik" aria-label="Arama ve filtreler">
+      <div class="kapsayici">
+        <div class="filtre-paneli" id="filtre-paneli">
+          <div class="arama-kutusu">
+            <label for="arama-girdisi">Dinozor ara</label>
+            <input type="search" id="arama-girdisi" placeholder="Örn. Triceratops" autocomplete="off" maxlength="40">
+          </div>
+
+          <div class="filtre-grubu">
+            <span class="filtre-baslik" id="donem-filtre-baslik">Dönem</span>
+            <div class="filtre-butonlar" role="group" aria-labelledby="donem-filtre-baslik" data-filtre-grubu="donem">
+              <button type="button" class="filtre-buton aktif" data-deger="hepsi" aria-pressed="true">Tümü</button>
+              <button type="button" class="filtre-buton" data-deger="Triyas" aria-pressed="false">Triyas</button>
+              <button type="button" class="filtre-buton" data-deger="Jura" aria-pressed="false">Jura</button>
+              <button type="button" class="filtre-buton" data-deger="Kretase" aria-pressed="false">Kretase</button>
+            </div>
+          </div>
+
+          <div class="filtre-grubu">
+            <span class="filtre-baslik" id="beslenme-filtre-baslik">Beslenme</span>
+            <div class="filtre-butonlar" role="group" aria-labelledby="beslenme-filtre-baslik" data-filtre-grubu="beslenme">
+              <button type="button" class="filtre-buton aktif" data-deger="hepsi" aria-pressed="true">Tümü</button>
+              <button type="button" class="filtre-buton" data-deger="Etçil" aria-pressed="false">Etçil</button>
+              <button type="button" class="filtre-buton" data-deger="Otçul" aria-pressed="false">Otçul</button>
+              <button type="button" class="filtre-buton" data-deger="Hepçil" aria-pressed="false">Hepçil</button>
+            </div>
+          </div>
+
+          <div class="filtre-alt">
+            <button type="button" class="favori-filtre" id="sadece-favoriler" aria-pressed="false">
+              <span aria-hidden="true">★</span> Sadece Favorilerim
+            </button>
+            <button type="button" class="metin-buton" id="filtreleri-temizle">Filtreleri temizle</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bolum" aria-labelledby="sonuc-baslik">
+      <div class="kapsayici">
+        <h2 class="gorsel-gizli" id="sonuc-baslik">Dinozor listesi</h2>
+        <p class="sonuc-ozeti" id="sonuc-ozeti" aria-live="polite"></p>
+        <div class="kart-grid" id="dinozor-listesi"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="kapsayici footer-ic">
+      <p><strong>DinoWiki</strong> · CEN303 Web Mobil Programlama Final Projesi</p>
+      <p>© 2026 Ad Soyad · Bilgiler eğitim amaçlıdır.</p>
+    </div>
+  </footer>
+</body>
+</html>

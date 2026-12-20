@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="DinoWiki'ye yeni bir dinozor türü öner veya bize ulaş.">
+  <title>DinoWiki | Yeni Tür Öner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body data-sayfa="iletisim">
+  <a class="icerige-atla" href="#ana-icerik">İçeriğe atla</a>
+
+  <header class="site-header">
+    <div class="kapsayici header-ic">
+      <a href="index.html" class="logo" aria-label="DinoWiki ana sayfa">
+        <svg class="logo-ikon" viewBox="0 0 32 32" aria-hidden="true">
+          <polygon points="10,17 3,5 13.5,13"/>
+          <polygon points="14.5,13 16,1 17.5,13"/>
+          <polygon points="22,17 29,5 18.5,13"/>
+          <ellipse cx="16" cy="22" rx="7" ry="8"/>
+        </svg>
+        <span>Dino<strong>Wiki</strong></span>
+      </a>
+
+      <button class="menu-dugmesi" type="button" aria-expanded="false" aria-controls="ana-menu" aria-label="Menüyü aç">
+        <span class="menu-cizgi"></span>
+        <span class="menu-cizgi"></span>
+        <span class="menu-cizgi"></span>
+      </button>
+
+      <nav class="ana-nav" id="ana-menu" aria-label="Ana menü">
+        <ul class="nav-liste">
+          <li><a href="index.html" class="nav-baglanti">Ana Sayfa</a></li>
+          <li><a href="turler.html" class="nav-baglanti">Dinozor Rehberi</a></li>
+          <li><a href="iletisim.html" class="nav-baglanti aktif" aria-current="page">Tür Öner</a></li>
+        </ul>
+        <button class="tema-dugmesi" type="button" aria-pressed="false">
+          <span class="tema-ikon" aria-hidden="true">🏛️</span>
+          <span class="tema-yazi">Müze Modu</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="ana-icerik">
+    <section class="sayfa-basligi" aria-labelledby="iletisim-baslik">
+      <div class="kapsayici">
+        <p class="ust-baslik">Yeni Tür Öner · İletişim</p>
+        <h1 id="iletisim-baslik">Rehberde eksik bir dinozor mu var?</h1>
+        <p>Eklenmesini istediğin türü bize yaz. Tüm alanlar zorunludur; hatalı bir alan olursa hemen altında uyarı göreceksin.</p>
+      </div>
+    </section>
+
+    <section class="bolum" aria-label="Öneri formu">
+      <div class="kapsayici iletisim-duzen">
+        <article class="form-karti">
+          <form id="oneri-formu" class="oneri-formu" novalidate>
+            <div class="form-satiri">
+              <div class="form-alani">
+                <label for="ad-soyad">Ad Soyad</label>
+                <input type="text" id="ad-soyad" name="adSoyad" data-etiket="Ad Soyad"
+                       required minlength="3" maxlength="60" autocomplete="name"
+                       aria-describedby="ad-soyad-hata">
+                <p class="alan-hatasi" id="ad-soyad-hata" aria-live="polite"></p>
+              </div>
+
+              <div class="form-alani">
+                <label for="e-posta">E-posta</label>
+                <input type="email" id="e-posta" name="ePosta" data-etiket="E-posta"
+                       required maxlength="80" autocomplete="email" placeholder="ad@ornek.com"
+                       aria-describedby="e-posta-hata">
+                <p class="alan-hatasi" id="e-posta-hata" aria-live="polite"></p>
+              </div>
+            </div>
+
+            <div class="form-satiri">
+              <div class="form-alani">
+                <label for="dinozor-adi">Önerilen Dinozor Adı</label>
+                <input type="text" id="dinozor-adi" name="dinozorAdi" data-etiket="Dinozor adı"
+                       required minlength="3" maxlength="50" placeholder="Örn. Pachycephalosaurus"
+                       aria-describedby="dinozor-adi-hata">
+                <p class="alan-hatasi" id="dinozor-adi-hata" aria-live="polite"></p>
+              </div>
+
+              <div class="form-alani">
+                <label for="donem-secimi">Dönem</label>
+                <select id="donem-secimi" name="donem" data-etiket="Dönem" required aria-describedby="donem-secimi-hata">
+                  <option value="">Dönem seçin</option>
+                  <option value="Triyas">Triyas</option>
+                  <option value="Jura">Jura</option>
+                  <option value="Kretase">Kretase</option>
+                  <option value="Bilmiyorum">Emin değilim</option>
+                </select>
+                <p class="alan-hatasi" id="donem-secimi-hata" aria-live="polite"></p>
+              </div>
+            </div>
+
+            <div class="form-alani">
+              <label for="aciklama">Açıklama</label>
+              <textarea id="aciklama" name="aciklama" data-etiket="Açıklama" rows="5"
+                        required minlength="20" maxlength="500"
+                        placeholder="Bu dinozor neden rehberde olmalı? Bildiğin özelliklerini yaz."
+                        aria-describedby="aciklama-sayac aciklama-hata"></textarea>
+              <p class="karakter-sayaci" id="aciklama-sayac">0 / 500</p>
+              <p class="alan-hatasi" id="aciklama-hata" aria-live="polite"></p>
+            </div>
+
+            <div class="form-alani form-alani-onay">
+              <label class="onay-etiketi" for="onay">
+                <input type="checkbox" id="onay" name="onay" required aria-describedby="onay-hata">
+                <span>Verdiğim bilgilerin yalnızca bu öneri için kullanılmasını kabul ediyorum.</span>
+              </label>
+              <p class="alan-hatasi" id="onay-hata" aria-live="polite"></p>
+            </div>
+
+            <div class="form-alt">
+              <button type="submit" class="buton buton-ana">Öneriyi Gönder</button>
+              <p class="taslak-notu" id="taslak-notu" aria-live="polite"></p>
+            </div>
+
+            <div class="form-bildirim" id="form-bildirim" role="status" hidden></div>
+          </form>
+        </article>
+
+        <aside class="bilgi-karti" aria-labelledby="ipucu-baslik">
+          <h2 id="ipucu-baslik">Öneri yaparken</h2>
+          <ul class="ipucu-listesi">
+            <li>Türün bilimsel adını doğru yazmaya çalış.</li>
+            <li>Dönemini bilmiyorsan "Emin değilim" seçeneği yeterli.</li>
+            <li>Boyutu, beslenmesi ve bulunduğu bölge gibi bilgiler işimizi kolaylaştırır.</li>
+          </ul>
+          <p class="bilgi-notu">Yazdıkların bu tarayıcıda taslak olarak otomatik saklanır; sayfayı kapatsan da kaybolmaz.</p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="kapsayici footer-ic">
+      <p><strong>DinoWiki</strong> · CEN303 Web Mobil Programlama Final Projesi</p>
+      <p>© 2026 Ad Soyad · Bilgiler eğitim amaçlıdır.</p>
+    </div>
+  </footer>
+</body>
+</html>

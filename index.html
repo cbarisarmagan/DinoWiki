@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="DinoWiki: Triyas, Jura ve Kretase dönemlerinin dinozorlarını keşfet.">
+  <title>DinoWiki | Ana Sayfa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body data-sayfa="ana-sayfa">
+  <a class="icerige-atla" href="#ana-icerik">İçeriğe atla</a>
+
+  <header class="site-header">
+    <div class="kapsayici header-ic">
+      <a href="index.html" class="logo" aria-label="DinoWiki ana sayfa">
+        <svg class="logo-ikon" viewBox="0 0 32 32" aria-hidden="true">
+          <polygon points="10,17 3,5 13.5,13"/>
+          <polygon points="14.5,13 16,1 17.5,13"/>
+          <polygon points="22,17 29,5 18.5,13"/>
+          <ellipse cx="16" cy="22" rx="7" ry="8"/>
+        </svg>
+        <span>Dino<strong>Wiki</strong></span>
+      </a>
+
+      <button class="menu-dugmesi" type="button" aria-expanded="false" aria-controls="ana-menu" aria-label="Menüyü aç">
+        <span class="menu-cizgi"></span>
+        <span class="menu-cizgi"></span>
+        <span class="menu-cizgi"></span>
+      </button>
+
+      <nav class="ana-nav" id="ana-menu" aria-label="Ana menü">
+        <ul class="nav-liste">
+          <li><a href="index.html" class="nav-baglanti aktif" aria-current="page">Ana Sayfa</a></li>
+          <li><a href="turler.html" class="nav-baglanti">Dinozor Rehberi</a></li>
+          <li><a href="iletisim.html" class="nav-baglanti">Tür Öner</a></li>
+        </ul>
+        <button class="tema-dugmesi" type="button" aria-pressed="false">
+          <span class="tema-ikon" aria-hidden="true">🏛️</span>
+          <span class="tema-yazi">Müze Modu</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="ana-icerik">
+    <section class="hero" aria-labelledby="hero-baslik">
+      <div class="kapsayici hero-ic">
+        <div class="hero-metin">
+          <p class="ust-baslik">Mezozoik Çağ · 252–66 milyon yıl önce</p>
+          <h1 id="hero-baslik">Dünyaya 186 milyon yıl hükmeden devleri tanı.</h1>
+          <p class="hero-aciklama">
+            DinoWiki; Triyas, Jura ve Kretase dönemlerinde yaşamış dinozorları boyutları,
+            beslenme biçimleri ve yaşadıkları bölgelerle birlikte tanıtan küçük bir rehber.
+            Beğendiklerini favorilerine ekle, yeni bir tür öner.
+          </p>
+          <div class="hero-butonlar">
+            <a href="turler.html" class="buton buton-ana">Rehberi Keşfet</a>
+            <a href="iletisim.html" class="buton buton-ikincil">Yeni Tür Öner</a>
+          </div>
+        </div>
+
+        <aside class="istatistik-kart" aria-label="Rehber özeti">
+          <ul class="istatistik-liste">
+            <li>
+              <span class="istatistik-sayi" id="toplam-tur">…</span>
+              <span class="istatistik-etiket">Rehberdeki tür</span>
+            </li>
+            <li>
+              <span class="istatistik-sayi" id="favori-sayisi">0</span>
+              <span class="istatistik-etiket">Favori dinozorun</span>
+            </li>
+            <li>
+              <span class="istatistik-sayi" id="en-uzun-tur">…</span>
+              <span class="istatistik-etiket" id="en-uzun-etiket">Rehberin en uzunu</span>
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section class="bolum" aria-labelledby="donemler-baslik">
+      <div class="kapsayici">
+        <header class="bolum-basligi">
+          <h2 id="donemler-baslik">Mezozoik'in Üç Dönemi</h2>
+          <p>Dinozorlar tek bir zamanda yaşamadı. Stegosaurus ile Tyrannosaurus arasındaki zaman farkı, Tyrannosaurus ile bizim aramızdakinden daha fazla.</p>
+        </header>
+
+        <div class="donem-grid">
+          <article class="donem-kart donem-triyas">
+            <p class="donem-zaman">252–201 milyon yıl önce</p>
+            <h3>Triyas</h3>
+            <p>İlk dinozorların ortaya çıktığı dönem. Kıtalar Pangea adlı tek bir süper kıtada birleşikti ve iklim sıcak, kurak geçiyordu.</p>
+            <p class="donem-sayi" data-donem-sayi="Triyas">Türler sayılıyor…</p>
+            <a href="turler.html?donem=Triyas" class="donem-baglanti">Triyas türlerini gör <span aria-hidden="true">→</span></a>
+          </article>
+
+          <article class="donem-kart donem-jura">
+            <p class="donem-zaman">201–145 milyon yıl önce</p>
+            <h3>Jura</h3>
+            <p>Pangea'nın bölünmeye başladığı dönem. Nemli iklimde ormanlar genişledi ve uzun boyunlu dev otçullar yayıldı.</p>
+            <p class="donem-sayi" data-donem-sayi="Jura">Türler sayılıyor…</p>
+            <a href="turler.html?donem=Jura" class="donem-baglanti">Jura türlerini gör <span aria-hidden="true">→</span></a>
+          </article>
+
+          <article class="donem-kart donem-kretase">
+            <p class="donem-zaman">145–66 milyon yıl önce</p>
+            <h3>Kretase</h3>
+            <p>Çiçekli bitkilerin ortaya çıktığı, en tanınmış dinozorların yaşadığı ve bir asteroit çarpmasıyla sona eren dönem.</p>
+            <p class="donem-sayi" data-donem-sayi="Kretase">Türler sayılıyor…</p>
+            <a href="turler.html?donem=Kretase" class="donem-baglanti">Kretase türlerini gör <span aria-hidden="true">→</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="bolum bolum-vurgulu" aria-labelledby="one-cikan-baslik">
+      <div class="kapsayici">
+        <header class="bolum-basligi">
+          <h2 id="one-cikan-baslik">Öne Çıkan Dinozorlar</h2>
+          <p>Herkesin tanıdığı üç ikon. Tamamı için <a href="turler.html">Dinozor Rehberi</a>'ne göz at.</p>
+        </header>
+        <div class="kart-grid" id="one-cikan-liste" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="kapsayici footer-ic">
+      <p><strong>DinoWiki</strong> · CEN303 Web Mobil Programlama Final Projesi</p>
+      <p>© 2026 Ad Soyad · Bilgiler eğitim amaçlıdır.</p>
+    </div>
+  </footer>
+</body>
+</html>
