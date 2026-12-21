@@ -186,4 +186,4 @@ Bu projede **Claude (Anthropic)** yapay zekâ aracından yararlanılmıştır:
 - **Kod:** Sayfa yapısı, `css/style.css` ve `js/app.js` dosyalarının ilk sürümü, tarafımdan hazırlanan ayrıntılı bir istem (gereksinim listesi) doğrultusunda yapay zekâ ile oluşturuldu.
 - **Görseller:** Uygun lisanslı fotoğrafların Wikimedia Commons'ta bulunması, indirilmesi ve kart oranına getirilmesi yapay zekâ yardımıyla yapıldı.
 - **Veri:** `data.json` içindeki dinozor bilgilerinin ilk metinleri yapay zekâ ile yazıldı;(https://en.wikipedia.org/wiki/Dinosaur) ile karşılaştırıldı.
-- **Benim katkım:**(ör. görsellerin seçilmesi, renk ve metin düzenlemeleri, eklediğin/değiştirdiğin özellikler, test, GitHub ve yayına alma).
+- **Benim katkım:**site fikrinin bulunması ,görsellerin seçilmesi, renk ve metin düzenlemeleri, eklediğin/değiştirdiğin özellikler, test, GitHub ve yayına alma.
