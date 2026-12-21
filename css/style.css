@@ -1266,3 +1266,30 @@ textarea {
     flex: 0 0 auto;
   }
 }
+
+/* ---------- Görsel geçiş düğmesi (canlandırma çizimi / iskelet fotoğrafı) ---------- */
+.gorunum-dugmesi {
+  position: absolute;
+  top: 0.6rem;
+  left: 0.6rem;
+  padding: 0.3rem 0.7rem;
+  border: 0;
+  border-radius: 999px;
+  background-color: rgba(0, 0, 0, 0.62);
+  color: #ffffff;
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.gorunum-dugmesi:hover,
+.gorunum-dugmesi:focus-visible {
+  background-color: rgba(0, 0, 0, 0.85);
+  transform: translateY(-1px);
+}
+
+.gorsel-kaynak[hidden] {
+  display: none;
+}

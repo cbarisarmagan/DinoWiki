@@ -272,6 +272,45 @@ function hataMesajiOlustur(hata) {
 /* ---------- 7. Dinozor kartı oluşturma ---------- */
 
 /**
+ * Bir dinozorun kartta gösterilebilecek görsellerini sırayla döndürür.
+ * Canlandırma çizimi varsa ilk sırada o, ardından iskelet fotoğrafı gelir.
+ */
+function gorselGorunumleriniBul(dinozor) {
+  const iskelet = {
+    dugmeYazisi: '🦴 İskeleti gör',
+    dosya: dinozor.gorsel,
+    aciklama: dinozor.gorselAciklama || `${dinozor.ad} fosilinin fotoğrafı`,
+    kaynak: dinozor.gorselKaynak,
+    baglanti: dinozor.gorselBaglanti
+  };
+  if (!dinozor.canlandirma) return [iskelet];
+
+  const canlandirma = {
+    dugmeYazisi: '🦖 Canlandırmayı gör',
+    dosya: dinozor.canlandirma,
+    aciklama: dinozor.canlandirmaAciklama || `${dinozor.ad} canlandırma çizimi`,
+    kaynak: dinozor.canlandirmaKaynak,
+    baglanti: dinozor.canlandirmaBaglanti
+  };
+  return [canlandirma, iskelet];
+}
+
+/** Seçilen görünümü (çizim veya iskelet) kartın görsel alanına yerleştirir. */
+function gorselGorunumunuUygula(gorselAlani, gorunum) {
+  const gorsel = gorselAlani.querySelector('img');
+  const kaynakNotu = gorselAlani.querySelector('.gorsel-kaynak');
+  const kaynakBaglantisi = kaynakNotu.querySelector('a');
+
+  gorselAlani.classList.remove('gorsel-yok');
+  gorsel.alt = gorunum.aciklama;
+  gorsel.src = gorunum.dosya;
+
+  kaynakNotu.hidden = !gorunum.kaynak;
+  kaynakBaglantisi.textContent = gorunum.kaynak || '';
+  if (gorunum.baglanti) kaynakBaglantisi.href = gorunum.baglanti;
+}
+
+/**
  * Bir dinozor nesnesinden kart öğesi oluşturur.
  * enUzunMetre: boyut çubuğunun oranını hesaplamak için listedeki en uzun dinozorun boyu.
  */
@@ -284,23 +323,35 @@ function dinozorKartiOlustur(dinozor, enUzunMetre, siraNo = 0) {
   gorselAlani.dataset.basHarf = dinozor.ad.charAt(0);
 
   const gorsel = document.createElement('img');
-  gorsel.alt = dinozor.gorselAciklama || `${dinozor.ad} fosilinin fotoğrafı`;
   gorsel.loading = 'lazy';
   gorsel.width = 800;
   gorsel.height = 500;
   gorsel.addEventListener('error', () => gorselAlani.classList.add('gorsel-yok'));
-  gorsel.src = dinozor.gorsel;
   gorselAlani.append(gorsel);
 
-  // Fotoğrafın sahibi ve lisansı (CC lisanslarının istediği atıf), Wikimedia sayfasına bağlantılı
-  if (dinozor.gorselKaynak) {
-    const kaynakNotu = ogeOlustur('figcaption', 'gorsel-kaynak');
-    const kaynakBaglantisi = ogeOlustur('a', '', dinozor.gorselKaynak);
-    kaynakBaglantisi.href = dinozor.gorselBaglanti;
-    kaynakBaglantisi.target = '_blank';
-    kaynakBaglantisi.rel = 'noopener noreferrer';
-    kaynakNotu.append(kaynakBaglantisi);
-    gorselAlani.append(kaynakNotu);
+  // Görselin sahibi ve lisansı (CC lisanslarının istediği atıf), Wikimedia sayfasına bağlantılı
+  const kaynakNotu = ogeOlustur('figcaption', 'gorsel-kaynak');
+  const kaynakBaglantisi = ogeOlustur('a');
+  kaynakBaglantisi.target = '_blank';
+  kaynakBaglantisi.rel = 'noopener noreferrer';
+  kaynakNotu.append(kaynakBaglantisi);
+  gorselAlani.append(kaynakNotu);
+
+  // Canlandırma çizimi varsa önce o gösterilir; düğme iskelet fotoğrafıyla arasında geçiş yapar
+  const gorunumler = gorselGorunumleriniBul(dinozor);
+  let etkinGorunumSirasi = 0;
+  gorselGorunumunuUygula(gorselAlani, gorunumler[etkinGorunumSirasi]);
+
+  if (gorunumler.length > 1) {
+    const gecisDugmesi = ogeOlustur('button', 'gorunum-dugmesi', gorunumler[1].dugmeYazisi);
+    gecisDugmesi.type = 'button';
+    gecisDugmesi.addEventListener('click', () => {
+      // Düğmede her zaman "diğer" görünümün adı yazar
+      gecisDugmesi.textContent = gorunumler[etkinGorunumSirasi].dugmeYazisi;
+      etkinGorunumSirasi = etkinGorunumSirasi === 0 ? 1 : 0;
+      gorselGorunumunuUygula(gorselAlani, gorunumler[etkinGorunumSirasi]);
+    });
+    gorselAlani.append(gecisDugmesi);
   }
 
   // Kart gövdesi

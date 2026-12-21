@@ -48,10 +48,10 @@ DinoWiki/
 |---|---|
 | En az 3 ayrı sayfa | `index.html`, `turler.html`, `iletisim.html` |
 | Tüm sayfalarda ortak gezinme menüsü | Her üç HTML dosyasında, satır 17–47 (`<header>` + `<nav>`) |
-| Anlamsal etiketler (`header`, `nav`, `main`, `section`, `article`, `footer`) | `index.html` 17 (header), 35 (nav), 49 (main), 50/85/120 (section), 93/101/109 (article), 131 (footer). Dinozor kartları JS'de `<article>` olarak oluşturulur (`js/app.js` 279) |
+| Anlamsal etiketler (`header`, `nav`, `main`, `section`, `article`, `footer`) | `index.html` 17 (header), 35 (nav), 49 (main), 50/85/120 (section), 93/101/109 (article), 131 (footer). Dinozor kartları JS'de `<article>` olarak oluşturulur (`js/app.js` 318) |
 | Meta viewport etiketi | Her üç HTML dosyasında satır 5 |
 | Doğrulama nitelikleri olan form | `iletisim.html` 61–126: `required`, `type="email"` (73), `minlength`/`maxlength` (66, 84, 105) |
-| Görsellerde anlamlı alt metni | Dinozor görselleri JS ile oluşturulur: `js/app.js` 287 (her fotoğrafın `data.json`'daki `gorselAciklama` alanından gelir, örn. "Carnegie Doğa Tarihi Müzesi'nde sergilenen Tyrannosaurus rex iskeleti"). Logodaki dekoratif SVG `aria-hidden="true"` ile gizlenmiştir. |
+| Görsellerde anlamlı alt metni | Dinozor görselleri JS ile oluşturulur: `js/app.js` 305 (alt metni `data.json`'daki `gorselAciklama` ve `canlandirmaAciklama` alanlarından gelir, örn. "Carnegie Doğa Tarihi Müzesi'nde sergilenen Tyrannosaurus rex iskeleti"). Logodaki dekoratif SVG `aria-hidden="true"` ile gizlenmiştir. |
 
 ### CSS (`css/style.css`)
 
@@ -68,38 +68,39 @@ DinoWiki/
 | Ek: Görsel yüklenemezse yedek görünüm | 600 (`.dino-gorsel`, sabit `aspect-ratio`), 623 ve sonrası (`.gorsel-yok`) |
 | Ek: Fotoğraf sahibi/lisans notu | 624 (`.gorsel-kaynak`) |
 | Ek: Hareket azaltma tercihi | 1153 (`prefers-reduced-motion`) |
+| Ek: Canlandırma / iskelet geçiş düğmesi | 1271 (`.gorunum-dugmesi`) |
 
 ### JavaScript – DOM ve olaylar (`js/app.js`)
 
 | Gereksinim | Satır |
 |---|---|
 | Harici .js dosyası, satır içi olay yok | Tüm HTML dosyalarında `<script src="js/app.js" defer>`; hiçbir HTML'de `onclick`/`onsubmit` yoktur |
-| `addEventListener` ile en az 3 farklı olay | `click` 124, 146, 152, 206, 254, 532 · `input` 526, 682 · `submit` 704 · `change` 691 · `focusout` 696 · `keydown` 156 · `error` 291 |
-| Diziden `createElement` ile dinamik öğe oluşturma | 35 (`ogeOlustur` yardımcı fonksiyonu), 278 (`dinozorKartiOlustur`) |
-| Arama / filtreleme | 468 (`dinozorlariFiltrele`), 520 (`rehberOlaylariniBagla`) |
-| `classList` ile görünüm değiştirme | 110, 141, 192, 444, 451, 629 (tema, mobil menü, favori düğmesi, aktif filtreler, hatalı alan) |
+| `addEventListener` ile en az 3 farklı olay | `click` 124, 146, 152, 206, 254, 348, 583 · `input` 577, 733 · `submit` 755 · `change` 742 · `focusout` 747 · `keydown` 156 · `error` 329 |
+| Diziden `createElement` ile dinamik öğe oluşturma | 35 (`ogeOlustur` yardımcı fonksiyonu), 317 (`dinozorKartiOlustur`) |
+| Arama / filtreleme | 519 (`dinozorlariFiltrele`), 571 (`rehberOlaylariniBagla`) |
+| `classList` ile görünüm değiştirme | 110, 141, 192, 495, 502, 680 (tema, mobil menü, favori düğmesi, aktif filtreler, hatalı alan) |
 
 ### JavaScript – veri
 
 | Gereksinim | Satır |
 |---|---|
 | `fetch` + `async/await` ile `data.json` okuma | 222 (`dinozorlariGetir`) |
-| Yükleniyor ve hata durumlarının gösterilmesi | 240 (`durumMesajiGoster`), 263 (`hataMesajiOlustur`), 391 ve 567 (sayfa yükleyicileri, "Tekrar dene" düğmesi) |
-| `localStorage` kullanımı | 61/71 (okuma-yazma yardımcıları); tema 120; favoriler 167–190; form taslağı 646–671 |
+| Yükleniyor ve hata durumlarının gösterilmesi | 240 (`durumMesajiGoster`), 263 (`hataMesajiOlustur`), 442 ve 618 (sayfa yükleyicileri, "Tekrar dene" düğmesi) |
+| `localStorage` kullanımı | 61/71 (okuma-yazma yardımcıları); tema 120; favoriler 167–190; form taslağı 697–722 |
 
 ### JavaScript – form
 
 | Gereksinim | Satır |
 |---|---|
-| Gönderimde JS doğrulaması (`preventDefault`) | 704–705 |
-| Hata mesajının ilgili alanın yanında gösterilmesi | 591 (`alanHatasiniBul`), 626 (`alanHatasiniGoster`, alanın altındaki `<p>` öğesine yazar) |
-| Başarılı gönderimde geri bildirim | 718 (teşekkür mesajı), ardından form sıfırlanır |
+| Gönderimde JS doğrulaması (`preventDefault`) | 755–756 |
+| Hata mesajının ilgili alanın yanında gösterilmesi | 642 (`alanHatasiniBul`), 677 (`alanHatasiniGoster`, alanın altındaki `<p>` öğesine yazar) |
+| Başarılı gönderimde geri bildirim | 769 (teşekkür mesajı), ardından form sıfırlanır |
 
 ### Güvenli kodlama
 
 | Gereksinim | Açıklama |
 |---|---|
-| Kullanıcı girdisi `textContent` ile yazılır | Projede hiçbir yerde `innerHTML` kullanılmaz. Form teşekkür mesajı (718), hata mesajları (626) ve tüm kart metinleri `textContent` ile atanır. |
+| Kullanıcı girdisi `textContent` ile yazılır | Projede hiçbir yerde `innerHTML` kullanılmaz. Form teşekkür mesajı (769), hata mesajları (677) ve tüm kart metinleri `textContent` ile atanır. |
 | API anahtarı | Dış API kullanılmadı; veri projedeki `data.json` dosyasından okunur, dolayısıyla gizlenecek anahtar yoktur. |
 
 ### Kod yönetimi
@@ -112,11 +113,11 @@ DinoWiki/
 
 Tüm dinozor bilgileri projedeki **`data.json`** dosyasındadır (18 tür). Her kayıtta şu alanlar vardır:
 
-`id`, `ad`, `donem`, `zaman`, `beslenme`, `uzunlukMetre`, `karsilastirma`, `bolge`, `gorsel`, `gorselAciklama`, `gorselKaynak`, `gorselBaglanti`, `ozet`
+`id`, `ad`, `donem`, `zaman`, `beslenme`, `uzunlukMetre`, `karsilastirma`, `bolge`, `gorsel`, `gorselAciklama`, `gorselKaynak`, `gorselBaglanti`, `canlandirma`, `canlandirmaAciklama`, `canlandirmaKaynak`, `canlandirmaBaglanti`, `ozet`
 
 Uzunluklar yaklaşık değerlerdir ve popüler bilim kaynaklarındaki ortalama tahminlere dayanır.
 
-**Görseller:** `img/` klasöründeki 18 fotoğraf, ilgili Wikipedia maddelerinde kullanılan ana görsellerdir ve **Wikimedia Commons**'tan alınmıştır. Görseller kart oranına (16:10) sığdırılmak için yeniden boyutlandırılmış, boş kalan kenarlar görselin bulanık hâli veya beyazla doldurulmuştur. Her kartın köşesinde fotoğrafın yazarı ve lisansı yazar (lisansların istediği atıf); tam liste aşağıdadır. Görsel yüklenemezse kart, dinozorun baş harfini gösteren yedek bir görünüm kullanır.
+**Fotoğraflar:** `img/` klasöründeki 18 iskelet fotoğrafı, ilgili Wikipedia maddelerinde kullanılan ana görsellerdir ve **Wikimedia Commons**'tan alınmıştır. Görseller kart oranına (16:10) sığdırılmak için yeniden boyutlandırılmış, boş kalan kenarlar görselin bulanık hâli veya beyazla doldurulmuştur. Her kartın köşesinde fotoğrafın yazarı ve lisansı yazar (lisansların istediği atıf); tam liste aşağıdadır. Görsel yüklenemezse kart, dinozorun baş harfini gösteren yedek bir görünüm kullanır.
 
 | Dinozor | Fotoğraf sahibi | Lisans | Kaynak |
 |---|---|---|---|
@@ -138,6 +139,29 @@ Uzunluklar yaklaşık değerlerdir ve popüler bilim kaynaklarındaki ortalama t
 | Plateosaurus | FunkMonk | CC BY-SA 3.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Plateosaurus_Skelett_2.jpg) |
 | Eoraptor | Rjcastillo | CC BY-SA 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Eoraptor_Lunensis_20250105.jpg) |
 | Herrerasaurus | ★Kumiko★ | CC BY-SA 2.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Herrerasaurus_skeleton.jpg) |
+
+**Canlandırma çizimleri:** Kartlar yalnızca iskelet göstermesin diye her türe, canlının yaşarkenki tahmini görünümünü gösteren bir çizim de eklenmiştir (`img/…-canli.jpg`). Kartta önce çizim görünür; görselin sol üstündeki düğme iskelet fotoğrafıyla çizim arasında geçiş yapar. Film kareleri telif hakkıyla korunduğu için kullanılmamış, bunun yerine Wikimedia Commons'taki serbest lisanslı paleosanat çizimleri seçilmiştir. Çizimler de 16:10 oranına getirilmiş, kenarlar beyazla doldurulmuştur.
+
+| Dinozor | Çizer | Lisans | Kaynak |
+|---|---|---|---|
+| Tyrannosaurus rex | Connor Ashbridge | CC BY 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Life_reconstruction_of_Tyrannosaurus_rex_specimen_TMP_1981.006.0001_(%22Black_Beauty%22).png) |
+| Triceratops | Connor Ashbridge | CC BY-SA 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Triceratops_horridus.png) |
+| Brachiosaurus | Charles Nye | CC BY-SA 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Brachiosaurus_altithorax_side_profile.png) |
+| Stegosaurus | Fred Wierum | CC BY-SA 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Stegosaurus_stenops_Life_Reconstruction.png) |
+| Diplodocus | Fred Wierum | CC BY-SA 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Diplodocus_carnegii.jpg) |
+| Allosaurus | Fred Wierum | CC BY-SA 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Allosaurus_Revised.jpg) |
+| Ceratosaurus | Connor Ashbridge | CC BY 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Life_reconstruction_of_Ceratosaurus_nasicornis.png) |
+| Velociraptor | Fred Wierum | CC BY-SA 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Velociraptor_Restoration.png) |
+| Spinosaurus | Connor Ashbridge | CC BY-SA 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Life_reconstruction_of_Spinosaurus_aegyptiacus.png) |
+| Ankylosaurus | Emily Willoughby | CC BY-SA 3.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ankylosaurus_magniventris_reconstruction.png) |
+| Parasaurolophus | Connor Ashbridge | CC BY-SA 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Life_reconstruction_of_Parasaurolophus_walkeri.png) |
+| Iguanodon | Davide Bonadonna | CC BY 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Iguanodon_bernissartensis_(Davide_Bonadonna,_cropped).png) |
+| Gallimimus | PaleoNeolitic | CC BY 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Gallimimus_Restoration.png) |
+| Oviraptor | PaleoNeolitic | CC BY 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Oviraptor_Restoration.png) |
+| Coelophysis | Jeff Martz / NPS | Kamu malı | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Coelophysis_Jeff_Martz.jpg) |
+| Plateosaurus | DBCLS | CC BY 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:202010_Plateosaurus_engelhardti.png) |
+| Eoraptor | Conty | CC BY 3.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Eoraptor_resto._01.png) |
+| Herrerasaurus | Fred Wierum | CC BY-SA 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Herrerasaurus_ischigualastensis_Illustration.jpg) |
 
 ## 5. Yerelde çalıştırma
 

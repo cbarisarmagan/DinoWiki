@@ -12,7 +12,11 @@
     "ozet": "Bilinen en güçlü ısırığa sahip kara yırtıcılarından biri. Muz büyüklüğündeki dişleriyle kemikleri bile parçalayabiliyordu.",
     "gorselAciklama": "Carnegie Doğa Tarihi Müzesi'nde sergilenen Tyrannosaurus rex iskeleti",
     "gorselKaynak": "Foto: ScottRobertAnselmo · CC BY-SA 3.0",
-    "gorselBaglanti": "https://commons.wikimedia.org/wiki/File:Tyrannosaurus_Rex_Holotype.jpg"
+    "gorselBaglanti": "https://commons.wikimedia.org/wiki/File:Tyrannosaurus_Rex_Holotype.jpg",
+    "canlandirma": "img/tyrannosaurus-canli.jpg",
+    "canlandirmaAciklama": "Tyrannosaurus rex canlandırma çizimi – canlının yaşarkenki tahmini görünümü",
+    "canlandirmaKaynak": "Çizim: Connor Ashbridge · CC BY 4.0",
+    "canlandirmaBaglanti": "https://commons.wikimedia.org/wiki/File:Life_reconstruction_of_Tyrannosaurus_rex_specimen_TMP_1981.006.0001_(%22Black_Beauty%22).png"
   },
   {
     "id": "triceratops",
@@ -27,7 +31,11 @@
     "ozet": "Üç boynuzu ve kemikten geniş yakasıyla tanınır. Tyrannosaurus rex ile aynı dönemde ve aynı bölgede yaşadı.",
     "gorselAciklama": "Auckland Müzesi'nde sergilenen Triceratops iskeletleri",
     "gorselKaynak": "Foto: IJReid · CC BY 4.0",
-    "gorselBaglanti": "https://commons.wikimedia.org/wiki/File:Triceratops_herd_AM.jpg"
+    "gorselBaglanti": "https://commons.wikimedia.org/wiki/File:Triceratops_herd_AM.jpg",
+    "canlandirma": "img/triceratops-canli.jpg",
+    "canlandirmaAciklama": "Triceratops canlandırma çizimi – canlının yaşarkenki tahmini görünümü",
+    "canlandirmaKaynak": "Çizim: Connor Ashbridge · CC BY-SA 4.0",
+    "canlandirmaBaglanti": "https://commons.wikimedia.org/wiki/File:Triceratops_horridus.png"
   },
   {
     "id": "brachiosaurus",
@@ -42,7 +50,11 @@
     "ozet": "Ön bacakları arka bacaklarından uzun olan dev bir sauropod. Uzun boynu sayesinde ağaçların en tepesindeki yapraklara ulaşabiliyordu.",
     "gorselAciklama": "Chicago Field Müzesi önünde kurulmuş Brachiosaurus iskeleti",
     "gorselKaynak": "Foto: Matt Wedel · CC BY 3.0",
-    "gorselBaglanti": "https://commons.wikimedia.org/wiki/File:Brachiosaurus_mount.jpg"
+    "gorselBaglanti": "https://commons.wikimedia.org/wiki/File:Brachiosaurus_mount.jpg",
+    "canlandirma": "img/brachiosaurus-canli.jpg",
+    "canlandirmaAciklama": "Brachiosaurus canlandırma çizimi – canlının yaşarkenki tahmini görünümü",
+    "canlandirmaKaynak": "Çizim: Charles Nye · CC BY-SA 4.0",
+    "canlandirmaBaglanti": "https://commons.wikimedia.org/wiki/File:Brachiosaurus_altithorax_side_profile.png"
   },
   {
     "id": "stegosaurus",
@@ -57,7 +69,11 @@
     "ozet": "Sırtındaki iri kemik plakalar ve kuyruğundaki sivri dikenlerle tanınır. Beyni vücuduna göre oldukça küçüktü.",
     "gorselAciklama": "Londra Doğa Tarihi Müzesi'ndeki Stegosaurus iskeleti",
     "gorselKaynak": "Foto: Maidment ve ark. / NHM London · CC BY 4.0",
-    "gorselBaglanti": "https://commons.wikimedia.org/wiki/File:Journal.pone.0138352.g001A.jpg"
+    "gorselBaglanti": "https://commons.wikimedia.org/wiki/File:Journal.pone.0138352.g001A.jpg",
+    "canlandirma": "img/stegosaurus-canli.jpg",
+    "canlandirmaAciklama": "Stegosaurus canlandırma çizimi – canlının yaşarkenki tahmini görünümü",
+    "canlandirmaKaynak": "Çizim: Fred Wierum · CC BY-SA 4.0",
+    "canlandirmaBaglanti": "https://commons.wikimedia.org/wiki/File:Stegosaurus_stenops_Life_Reconstruction.png"
   },
   {
     "id": "diplodocus",
@@ -72,7 +88,11 @@
     "ozet": "Bilinen en uzun dinozorlardan biri. Uzun ve ince kuyruğunu kamçı gibi savurabildiği düşünülüyor.",
     "gorselAciklama": "Carnegie Doğa Tarihi Müzesi'nde sergilenen Diplodocus iskeleti",
     "gorselKaynak": "Foto: ScottRobertAnselmo · CC BY-SA 3.0",
-    "gorselBaglanti": "https://commons.wikimedia.org/wiki/File:CM_Diplodocus.jpg"
+    "gorselBaglanti": "https://commons.wikimedia.org/wiki/File:CM_Diplodocus.jpg",
+    "canlandirma": "img/diplodocus-canli.jpg",
+    "canlandirmaAciklama": "Diplodocus canlandırma çizimi – canlının yaşarkenki tahmini görünümü",
+    "canlandirmaKaynak": "Çizim: Fred Wierum · CC BY-SA 4.0",
+    "canlandirmaBaglanti": "https://commons.wikimedia.org/wiki/File:Diplodocus_carnegii.jpg"
   },
   {
     "id": "allosaurus",
@@ -87,7 +107,11 @@
     "ozet": "Jura döneminin en yaygın büyük yırtıcısı. Stegosaurus gibi iri otçullarla mücadele ettiğine dair fosil kanıtları var.",
     "gorselAciklama": "Allosaurus'un beyaz zemin önünde fotoğraflanmış fosil iskeleti",
     "gorselKaynak": "Foto: The Wookies · CC BY 2.5",
-    "gorselBaglanti": "https://commons.wikimedia.org/wiki/File:WLA_hmns_Allosaurus_White_Background.jpg"
+    "gorselBaglanti": "https://commons.wikimedia.org/wiki/File:WLA_hmns_Allosaurus_White_Background.jpg",
+    "canlandirma": "img/allosaurus-canli.jpg",
+    "canlandirmaAciklama": "Allosaurus canlandırma çizimi – canlının yaşarkenki tahmini görünümü",
+    "canlandirmaKaynak": "Çizim: Fred Wierum · CC BY-SA 4.0",
+    "canlandirmaBaglanti": "https://commons.wikimedia.org/wiki/File:Allosaurus_Revised.jpg"
   },
   {
     "id": "ceratosaurus",
@@ -102,7 +126,11 @@
     "ozet": "Burnunun üzerindeki boynuz benzeri çıkıntıdan adını alır. Allosaurus ile aynı ortamlarda yaşadı.",
     "gorselAciklama": "Utah Doğa Tarihi Müzesi'nde sergilenen Ceratosaurus iskelet kopyası",
     "gorselKaynak": "Foto: Jens Lallensack · CC BY-SA 4.0",
-    "gorselBaglanti": "https://commons.wikimedia.org/wiki/File:Ceratosaurus_mount_utah_museum_1.jpg"
+    "gorselBaglanti": "https://commons.wikimedia.org/wiki/File:Ceratosaurus_mount_utah_museum_1.jpg",
+    "canlandirma": "img/ceratosaurus-canli.jpg",
+    "canlandirmaAciklama": "Ceratosaurus canlandırma çizimi – canlının yaşarkenki tahmini görünümü",
+    "canlandirmaKaynak": "Çizim: Connor Ashbridge · CC BY 4.0",
+    "canlandirmaBaglanti": "https://commons.wikimedia.org/wiki/File:Life_reconstruction_of_Ceratosaurus_nasicornis.png"
   },
   {
     "id": "velociraptor",
@@ -117,7 +145,11 @@
     "ozet": "Filmlerdekinden çok daha küçük ve tüylüydü. Arka ayaklarındaki orak biçimli pençe en tanınan özelliğidir.",
     "gorselAciklama": "Velociraptor'un beyaz zemin önünde fotoğraflanmış iskelet modeli",
     "gorselKaynak": "Foto: Eduard Solà Vázquez · CC BY 3.0",
-    "gorselBaglanti": "https://commons.wikimedia.org/wiki/File:Velociraptor_skeleton_white_background.jpg"
+    "gorselBaglanti": "https://commons.wikimedia.org/wiki/File:Velociraptor_skeleton_white_background.jpg",
+    "canlandirma": "img/velociraptor-canli.jpg",
+    "canlandirmaAciklama": "Velociraptor canlandırma çizimi – canlının yaşarkenki tahmini görünümü",
+    "canlandirmaKaynak": "Çizim: Fred Wierum · CC BY-SA 4.0",
+    "canlandirmaBaglanti": "https://commons.wikimedia.org/wiki/File:Velociraptor_Restoration.png"
   },
   {
     "id": "spinosaurus",
@@ -132,7 +164,11 @@
     "ozet": "Sırtındaki yelkeni ve timsahı andıran ağzıyla bilinen en uzun yırtıcı dinozor. Balık avlamaya uyum sağlamış, suya yakın yaşayan bir avcıydı.",
     "gorselAciklama": "Yüzme duruşunda kurulmuş Spinosaurus iskelet kopyası",
     "gorselKaynak": "Foto: 3blindMies · CC BY-SA 4.0",
-    "gorselBaglanti": "https://commons.wikimedia.org/wiki/File:FSAC-KK-11888.jpg"
+    "gorselBaglanti": "https://commons.wikimedia.org/wiki/File:FSAC-KK-11888.jpg",
+    "canlandirma": "img/spinosaurus-canli.jpg",
+    "canlandirmaAciklama": "Spinosaurus canlandırma çizimi – canlının yaşarkenki tahmini görünümü",
+    "canlandirmaKaynak": "Çizim: Connor Ashbridge · CC BY-SA 4.0",
+    "canlandirmaBaglanti": "https://commons.wikimedia.org/wiki/File:Life_reconstruction_of_Spinosaurus_aegyptiacus.png"
   },
   {
     "id": "ankylosaurus",
@@ -147,7 +183,11 @@
     "ozet": "Vücudu kemik plakalarla kaplı, zırhlı bir tank gibiydi. Kuyruğunun ucundaki kemik topuz güçlü bir savunma silahıydı.",
     "gorselAciklama": "Museum of the Rockies'te sergilenen Ankylosaurus kafatası kopyası",
     "gorselKaynak": "Foto: Tim Evanson · CC BY-SA 2.0",
-    "gorselBaglanti": "https://commons.wikimedia.org/wiki/File:Ankylosaur_head_-_cast_-_Custer_County_Montana_-_Museum_of_the_Rockies_-_2013-07-08.jpg"
+    "gorselBaglanti": "https://commons.wikimedia.org/wiki/File:Ankylosaur_head_-_cast_-_Custer_County_Montana_-_Museum_of_the_Rockies_-_2013-07-08.jpg",
+    "canlandirma": "img/ankylosaurus-canli.jpg",
+    "canlandirmaAciklama": "Ankylosaurus canlandırma çizimi – canlının yaşarkenki tahmini görünümü",
+    "canlandirmaKaynak": "Çizim: Emily Willoughby · CC BY-SA 3.0",
+    "canlandirmaBaglanti": "https://commons.wikimedia.org/wiki/File:Ankylosaurus_magniventris_reconstruction.png"
   },
   {
     "id": "parasaurolophus",
@@ -162,7 +202,11 @@
     "ozet": "Başının arkasına uzanan boru biçimli tepeliği, ses çıkarmak için bir rezonans odası gibi çalışmış olabilir.",
     "gorselAciklama": "Chicago Field Müzesi'nde sergilenen Parasaurolophus iskeleti",
     "gorselKaynak": "Foto: Zissoudisctrucker · CC BY-SA 4.0",
-    "gorselBaglanti": "https://commons.wikimedia.org/wiki/File:FMNH_Parasaurolophus_fossil.jpg"
+    "gorselBaglanti": "https://commons.wikimedia.org/wiki/File:FMNH_Parasaurolophus_fossil.jpg",
+    "canlandirma": "img/parasaurolophus-canli.jpg",
+    "canlandirmaAciklama": "Parasaurolophus canlandırma çizimi – canlının yaşarkenki tahmini görünümü",
+    "canlandirmaKaynak": "Çizim: Connor Ashbridge · CC BY-SA 4.0",
+    "canlandirmaBaglanti": "https://commons.wikimedia.org/wiki/File:Life_reconstruction_of_Parasaurolophus_walkeri.png"
   },
   {
     "id": "iguanodon",
@@ -177,7 +221,11 @@
     "ozet": "Bilimsel olarak adlandırılan ilk dinozorlardan biri. Başparmağındaki sivri çıkıntı savunma için kullanılmış olabilir.",
     "gorselAciklama": "Belçika Doğa Bilimleri Enstitüsü'nde sergilenen Iguanodon iskeletleri",
     "gorselKaynak": "Foto: Ben2 · CC BY-SA 3.0",
-    "gorselBaglanti": "https://commons.wikimedia.org/wiki/File:Iguanodon_de_Bernissart_IRSNB_01.JPG"
+    "gorselBaglanti": "https://commons.wikimedia.org/wiki/File:Iguanodon_de_Bernissart_IRSNB_01.JPG",
+    "canlandirma": "img/iguanodon-canli.jpg",
+    "canlandirmaAciklama": "Iguanodon canlandırma çizimi – canlının yaşarkenki tahmini görünümü",
+    "canlandirmaKaynak": "Çizim: Davide Bonadonna · CC BY 4.0",
+    "canlandirmaBaglanti": "https://commons.wikimedia.org/wiki/File:Iguanodon_bernissartensis_(Davide_Bonadonna,_cropped).png"
   },
   {
     "id": "gallimimus",
@@ -192,7 +240,11 @@
     "ozet": "Devekuşunu andıran gövdesiyle en hızlı dinozorlardan biri olduğu düşünülüyor. Dişsiz bir gagası vardı.",
     "gorselAciklama": "Londra Doğa Tarihi Müzesi'ndeki Gallimimus iskeleti",
     "gorselKaynak": "Foto: Fernando Losada Rodríguez · CC BY-SA 4.0",
-    "gorselBaglanti": "https://commons.wikimedia.org/wiki/File:Gallimimus_bullatus.001_-_Natural_History_Museum_of_London.JPG"
+    "gorselBaglanti": "https://commons.wikimedia.org/wiki/File:Gallimimus_bullatus.001_-_Natural_History_Museum_of_London.JPG",
+    "canlandirma": "img/gallimimus-canli.jpg",
+    "canlandirmaAciklama": "Gallimimus canlandırma çizimi – canlının yaşarkenki tahmini görünümü",
+    "canlandirmaKaynak": "Çizim: PaleoNeolitic · CC BY 4.0",
+    "canlandirmaBaglanti": "https://commons.wikimedia.org/wiki/File:Gallimimus_Restoration.png"
   },
   {
     "id": "oviraptor",
@@ -207,7 +259,11 @@
     "ozet": "Adı 'yumurta hırsızı' anlamına gelir; ancak sonradan bulunan fosiller akrabalarının kendi yumurtaları üzerinde kuluçkaya yattığını gösterdi.",
     "gorselAciklama": "Oviraptor'un kayaç içindeki ilk bulunan fosili",
     "gorselKaynak": "Foto: Internet Archive Book Images · Kamu malı",
-    "gorselBaglanti": "https://commons.wikimedia.org/wiki/File:Oviraptor_holotype.jpg"
+    "gorselBaglanti": "https://commons.wikimedia.org/wiki/File:Oviraptor_holotype.jpg",
+    "canlandirma": "img/oviraptor-canli.jpg",
+    "canlandirmaAciklama": "Oviraptor canlandırma çizimi – canlının yaşarkenki tahmini görünümü",
+    "canlandirmaKaynak": "Çizim: PaleoNeolitic · CC BY 4.0",
+    "canlandirmaBaglanti": "https://commons.wikimedia.org/wiki/File:Oviraptor_Restoration.png"
   },
   {
     "id": "coelophysis",
@@ -222,7 +278,11 @@
     "ozet": "İnce yapılı, hızlı ve çevik bir avcı. ABD'deki Ghost Ranch'te yüzlerce iskeleti bir arada bulundu.",
     "gorselAciklama": "Müzede sergilenen Coelophysis iskeleti",
     "gorselKaynak": "Foto: James St. John · CC BY 2.0",
-    "gorselBaglanti": "https://commons.wikimedia.org/wiki/File:Coelophysis_bauri_mount.jpg"
+    "gorselBaglanti": "https://commons.wikimedia.org/wiki/File:Coelophysis_bauri_mount.jpg",
+    "canlandirma": "img/coelophysis-canli.jpg",
+    "canlandirmaAciklama": "Coelophysis canlandırma çizimi – canlının yaşarkenki tahmini görünümü",
+    "canlandirmaKaynak": "Çizim: Jeff Martz / NPS · Kamu malı",
+    "canlandirmaBaglanti": "https://commons.wikimedia.org/wiki/File:Coelophysis_Jeff_Martz.jpg"
   },
   {
     "id": "plateosaurus",
@@ -237,7 +297,11 @@
     "ozet": "Dev sauropodların erken akrabalarından biri. Arka ayakları üzerinde yürüyüp uzun boynuyla yüksek dallara uzanabiliyordu.",
     "gorselAciklama": "Müzede sergilenen Plateosaurus iskeleti",
     "gorselKaynak": "Foto: FunkMonk · CC BY-SA 3.0",
-    "gorselBaglanti": "https://commons.wikimedia.org/wiki/File:Plateosaurus_Skelett_2.jpg"
+    "gorselBaglanti": "https://commons.wikimedia.org/wiki/File:Plateosaurus_Skelett_2.jpg",
+    "canlandirma": "img/plateosaurus-canli.jpg",
+    "canlandirmaAciklama": "Plateosaurus canlandırma çizimi – canlının yaşarkenki tahmini görünümü",
+    "canlandirmaKaynak": "Çizim: DBCLS · CC BY 4.0",
+    "canlandirmaBaglanti": "https://commons.wikimedia.org/wiki/File:202010_Plateosaurus_engelhardti.png"
   },
   {
     "id": "eoraptor",
@@ -252,7 +316,11 @@
     "ozet": "Bilinen en eski dinozorlardan biri. Küçük ve hafif yapısı, ilk dinozorların nasıl göründüğüne dair ipuçları verir.",
     "gorselAciklama": "Şili Ulusal Doğa Tarihi Müzesi'nde sergilenen Eoraptor iskeleti",
     "gorselKaynak": "Foto: Rjcastillo · CC BY-SA 4.0",
-    "gorselBaglanti": "https://commons.wikimedia.org/wiki/File:Eoraptor_Lunensis_20250105.jpg"
+    "gorselBaglanti": "https://commons.wikimedia.org/wiki/File:Eoraptor_Lunensis_20250105.jpg",
+    "canlandirma": "img/eoraptor-canli.jpg",
+    "canlandirmaAciklama": "Eoraptor canlandırma çizimi – canlının yaşarkenki tahmini görünümü",
+    "canlandirmaKaynak": "Çizim: Conty · CC BY 3.0",
+    "canlandirmaBaglanti": "https://commons.wikimedia.org/wiki/File:Eoraptor_resto._01.png"
   },
   {
     "id": "herrerasaurus",
@@ -267,6 +335,10 @@
     "ozet": "Erken dönemin en büyük yırtıcılarından biri. Esnek alt çenesi avını sıkıca kavramasını sağlıyordu.",
     "gorselAciklama": "Müzede sergilenen Herrerasaurus iskeleti",
     "gorselKaynak": "Foto: ★Kumiko★ · CC BY-SA 2.0",
-    "gorselBaglanti": "https://commons.wikimedia.org/wiki/File:Herrerasaurus_skeleton.jpg"
+    "gorselBaglanti": "https://commons.wikimedia.org/wiki/File:Herrerasaurus_skeleton.jpg",
+    "canlandirma": "img/herrerasaurus-canli.jpg",
+    "canlandirmaAciklama": "Herrerasaurus canlandırma çizimi – canlının yaşarkenki tahmini görünümü",
+    "canlandirmaKaynak": "Çizim: Fred Wierum · CC BY-SA 4.0",
+    "canlandirmaBaglanti": "https://commons.wikimedia.org/wiki/File:Herrerasaurus_ischigualastensis_Illustration.jpg"
   }
 ]
