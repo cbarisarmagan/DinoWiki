@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="DinoWiki: seçilen dinozorun ayrıntılı kayıt fişi.">
+  <title>DinoWiki | Tür Kaydı</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Courier+Prime:wght@400;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
+  <link rel="icon" type="image/png" href="img/favicon.png">
+</head>
+<body data-sayfa="tur">
+  <a class="icerige-atla" href="#ana-icerik">İçeriğe atla</a>
+
+  <header class="site-header">
+    <div class="kapsayici header-ic">
+      <a href="index.html" class="logo" aria-label="DinoWiki ana sayfa">
+        <svg class="logo-ikon" viewBox="0 0 32 32" aria-hidden="true">
+          <polygon points="10,17 3,5 13.5,13"/>
+          <polygon points="14.5,13 16,1 17.5,13"/>
+          <polygon points="22,17 29,5 18.5,13"/>
+          <ellipse cx="16" cy="22" rx="7" ry="8"/>
+        </svg>
+        <span>Dino<strong>Wiki</strong></span>
+      </a>
+
+      <button class="menu-dugmesi" type="button" aria-expanded="false" aria-controls="ana-menu" aria-label="Menüyü aç">
+        <span class="menu-cizgi"></span>
+        <span class="menu-cizgi"></span>
+        <span class="menu-cizgi"></span>
+      </button>
+
+      <nav class="ana-nav" id="ana-menu" aria-label="Ana menü">
+        <ul class="nav-liste">
+          <li><a href="index.html" class="nav-baglanti">Ana Sayfa</a></li>
+          <li><a href="turler.html" class="nav-baglanti aktif" aria-current="page">Dinozor Rehberi</a></li>
+          <li><a href="iletisim.html" class="nav-baglanti">Tür Öner</a></li>
+        </ul>
+        <button class="tema-dugmesi" type="button" aria-pressed="false">
+          <span class="tema-ikon" aria-hidden="true">🏛️</span>
+          <span class="tema-yazi">Müze Modu</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="ana-icerik">
+    <section class="sayfa-basligi" aria-label="Sayfa yolu">
+      <div class="kapsayici">
+        <a class="geri-baglanti" href="turler.html"><span aria-hidden="true">←</span> Rehbere dön</a>
+      </div>
+    </section>
+
+    <section class="bolum bolum-sikisik" aria-label="Tür ayrıntıları">
+      <div class="kapsayici">
+        <article class="tur-detay" id="tur-detay" aria-live="polite"></article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="kapsayici footer-ic">
+      <p><strong>DinoWiki</strong> · CEN303 Web Mobil Programlama Final Projesi</p>
+      <p>© 2026 Cihangir Barış Armağan · Bilgiler eğitim amaçlıdır.</p>
+    </div>
+  </footer>
+</body>
+</html>

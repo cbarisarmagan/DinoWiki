@@ -21,7 +21,8 @@ Site **hiçbir framework veya kütüphane kullanmadan**, yalnızca HTML5, CSS3 v
 | Sayfa | Açıklama |
 |---|---|
 | `index.html` – Ana Sayfa | Giriş bölümü; toplam tür, favori sayısı ve en uzun dinozoru gösteren özet kartı; Triyas/Jura/Kretase dönem kartları (her birinde o dönemdeki tür sayısı ve rehberi o döneme göre süzülmüş açan bağlantı); `data.json`'dan çekilen 3 öne çıkan dinozor. |
-| `turler.html` – Dinozor Rehberi | `data.json`'daki 38 dinozorun kart listesi; anlık isim araması; dönem ve beslenme filtreleri; "Sadece Favorilerim" filtresi; sonuç sayısı; boş sonuç ve hata durumları. `turler.html?donem=Jura` gibi adreslerle açıldığında filtre otomatik seçilir. |
+| `turler.html` – Dinozor Rehberi | `data.json`'daki 45 dinozorun kart listesi; anlık isim araması; dönem ve beslenme filtreleri; "Sadece Favorilerim" filtresi; sonuç sayısı; boş sonuç ve hata durumları. `turler.html?donem=Jura` gibi adreslerle açıldığında filtre otomatik seçilir. |
+| `tur.html` – Tür Kaydı | Rehberdeki bir kartın adına tıklanınca açılan ayrıntı sayfası (`tur.html?id=tyrannosaurus`). Seçilen türün canlandırma çizimi ve iskelet fotoğrafı yan yana, kimlik fişi (dönem, zaman, beslenme, uzunluk, ağırlık, fosil bölgesi, grup, adlandırılma, adının anlamı), ayrıntılı "saha notları", favori düğmesi ve önceki/sonraki tür bağlantıları. İçerik `data.json`'dan JS ile oluşturulur; geçersiz `id` için "kayıt bulunamadı" mesajı gösterilir. |
 | `iletisim.html` – Yeni Tür Öner | Ad Soyad, E-posta, Önerilen Dinozor Adı, Dönem, Açıklama ve onay kutusundan oluşan doğrulamalı form. Hatalar alanın altında gösterilir; yazılanlar taslak olarak otomatik saklanır. |
 
 **Klasör yapısı**
@@ -30,6 +31,7 @@ Site **hiçbir framework veya kütüphane kullanmadan**, yalnızca HTML5, CSS3 v
 DinoWiki/
 ├── index.html
 ├── turler.html
+├── tur.html
 ├── iletisim.html
 ├── data.json
 ├── README.md
@@ -48,10 +50,10 @@ DinoWiki/
 
 | Gereksinim | Dosya ve satır |
 |---|---|
-| En az 3 ayrı sayfa | `index.html`, `turler.html`, `iletisim.html` |
-| Tüm sayfalarda ortak gezinme menüsü | Her üç HTML dosyasında, satır 18–48 (`<header>` + `<nav>`) |
+| En az 3 ayrı sayfa | `index.html`, `turler.html`, `iletisim.html` ve ek olarak `tur.html` (tür ayrıntı sayfası) |
+| Tüm sayfalarda ortak gezinme menüsü | Dört HTML dosyasının hepsinde, satır 18–48 (`<header>` + `<nav>`) |
 | Anlamsal etiketler (`header`, `nav`, `main`, `section`, `article`, `footer`) | `index.html` 18 (header), 36 (nav), 50 (main), 51/86/121 (section), 94/102/110 (article), 132 (footer). Dinozor kartları JS'de `<article>` olarak oluşturulur (`js/app.js` 318) |
-| Meta viewport etiketi | Her üç HTML dosyasında satır 5 |
+| Meta viewport etiketi | Dört HTML dosyasının hepsinde satır 5 |
 | Doğrulama nitelikleri olan form | `iletisim.html` 62–127: `required`, `type="email"` (74), `minlength`/`maxlength` (67, 85, 106) |
 | Görsellerde anlamlı alt metni | Dinozor görselleri JS ile oluşturulur: `js/app.js` 305 (alt metni `data.json`'daki `gorselAciklama` ve `canlandirmaAciklama` alanlarından gelir, örn. "Carnegie Doğa Tarihi Müzesi'nde sergilenen Tyrannosaurus rex iskeleti"). Logodaki dekoratif SVG `aria-hidden="true"` ile gizlenmiştir. |
 
@@ -60,18 +62,19 @@ DinoWiki/
 | Gereksinim | Satır |
 |---|---|
 | Tek harici stil dosyası | Tüm sayfalar yalnızca `css/style.css` dosyasını kullanır (HTML satır 11) |
-| CSS değişkenleri (`:root`) | 22 (Orman/gündüz teması), 66 (`:root.muze-modu`, gece teması) |
-| Flexbox | 326 (`.header-ic`), 402 (`.ana-nav`), 985 (`.filtre-paneli`), 659 (`.dino-kart`) |
-| CSS Grid | 488 (`.hero-ic`), 571 (`.donem-grid`), 650 (`.kart-grid`), 1171 (`.iletisim-duzen`) |
-| En az 2 kırılma noktalı medya sorgusu | 1429 (tablet, 640px), 1460 (menü genişliği, 860px), 1490 (masaüstü, 1024px) |
-| Mobilde açılıp kapanan menü | 366 (`.menu-dugmesi`), 402 ve 419 (`.ana-nav`, `.menu-acik .ana-nav`) |
-| Transition / animasyon | `transition`: 121 ve sonrası birçok yerde; `@keyframes`: 1382 (`yukselerek-gel`), 1393 (`cubuk-dol`), 1402 (`don`, yükleniyor çarkı), 1408 (`nabiz`) |
-| `:hover` ve `:focus` durumları | 160, 170 (genel odak çerçevesi), 247 (butonlar), 681 (kart), 1050 (`input:focus`) |
-| Ek: Görsel yüklenemezse yedek görünüm | 706 (`.dino-gorsel`, sabit `aspect-ratio`), 733 ve sonrası (`.gorsel-yok`) |
-| Ek: Fotoğraf sahibi/lisans notu | 739 (`.gorsel-kaynak`) |
-| Ek: Hareket azaltma tercihi | 1415 (`prefers-reduced-motion`) |
-| Ek: Canlandırma / iskelet geçiş düğmesi | 768 (`.gorunum-dugmesi`) |
-| Ek: CSS sayacıyla kart numarası (`KAYIT No. 01`) | 654 (`counter-reset`), 820 (`counter()`) |
+| CSS değişkenleri (`:root`) | 23 (Orman/gündüz teması), 67 (`:root.muze-modu`, gece teması) |
+| Flexbox | 327 (`.header-ic`), 403 (`.ana-nav`), 986 (`.filtre-paneli`), 660 (`.dino-kart`) |
+| CSS Grid | 489 (`.hero-ic`), 572 (`.donem-grid`), 651 (`.kart-grid`), 1172 (`.iletisim-duzen`), 1595 (`.tur-fotograflar`) |
+| En az 2 kırılma noktalı medya sorgusu | 1430 (tablet, 640px), 1461 (menü genişliği, 860px), 1491 (masaüstü, 1024px), 1715 (tür sayfası, 760px) |
+| Mobilde açılıp kapanan menü | 367 (`.menu-dugmesi`), 403 ve 420 (`.ana-nav`, `.menu-acik .ana-nav`) |
+| Transition / animasyon | `transition`: 122 ve sonrası birçok yerde; `@keyframes`: 1383 (`yukselerek-gel`), 1394 (`cubuk-dol`), 1403 (`don`, yükleniyor çarkı), 1409 (`nabiz`) |
+| `:hover` ve `:focus` durumları | 161, 171 (genel odak çerçevesi), 248 (butonlar), 682 (kart), 1051 (`input:focus`) |
+| Ek: Görsel yüklenemezse yedek görünüm | 707 (`.dino-gorsel`, sabit `aspect-ratio`), 734 ve sonrası (`.gorsel-yok`) |
+| Ek: Fotoğraf sahibi/lisans notu | 740 (`.gorsel-kaynak`) |
+| Ek: Hareket azaltma tercihi | 1416 (`prefers-reduced-motion`) |
+| Ek: Canlandırma / iskelet geçiş düğmesi | 769 (`.gorunum-dugmesi`) |
+| Ek: CSS sayacıyla kart numarası (`KAYIT No. 01`) | 655 (`counter-reset`), 821 (`counter()`) |
+| Ek: Tür ayrıntı sayfası stilleri | 1563 (`.tur-detay`), 1651 (`.kimlik-fisi`) |
 
 ### JavaScript – DOM ve olaylar (`js/app.js`)
 
@@ -88,6 +91,7 @@ DinoWiki/
 | Gereksinim | Satır |
 |---|---|
 | `fetch` + `async/await` ile `data.json` okuma | 222 (`dinozorlariGetir`) |
+| Ek: Adres parametresiyle (`tur.html?id=...`) ayrıntı sayfası | 842 (`turDetayiniCiz`), 918 (`turVerisiniYukle`, `URLSearchParams`); kart başlığındaki bağlantı 792 (`turBasligiOlustur`) |
 | Yükleniyor ve hata durumlarının gösterilmesi | 240 (`durumMesajiGoster`), 263 (`hataMesajiOlustur`), 442 ve 618 (sayfa yükleyicileri, "Tekrar dene" düğmesi) |
 | `localStorage` kullanımı | 61/71 (okuma-yazma yardımcıları); tema 120; favoriler 167–190; form taslağı 697–722 |
 
@@ -114,13 +118,13 @@ DinoWiki/
 
 ## 4. Veri kaynağı
 
-Tüm dinozor bilgileri projedeki **`data.json`** dosyasındadır (38 tür). Her kayıtta şu alanlar vardır:
+Tüm dinozor bilgileri projedeki **`data.json`** dosyasındadır (45 tür). Her kayıtta şu alanlar vardır:
 
-`id`, `ad`, `donem`, `zaman`, `beslenme`, `uzunlukMetre`, `karsilastirma`, `bolge`, `gorsel`, `gorselAciklama`, `gorselKaynak`, `gorselBaglanti`, `canlandirma`, `canlandirmaAciklama`, `canlandirmaKaynak`, `canlandirmaBaglanti`, `ozet`
+`id`, `ad`, `donem`, `zaman`, `beslenme`, `uzunlukMetre`, `karsilastirma`, `bolge`, `gorsel`, `gorselAciklama`, `gorselKaynak`, `gorselBaglanti`, `canlandirma`, `canlandirmaAciklama`, `canlandirmaKaynak`, `canlandirmaBaglanti`, `ozet`, `adAnlami`, `agirlik`, `grup`, `adlandirma`, `detay` (ayrıntı sayfasındaki paragraflar)
 
-Uzunluklar yaklaşık değerlerdir ve popüler bilim kaynaklarındaki ortalama tahminlere dayanır.
+Uzunluk ve ağırlıklar yaklaşık değerlerdir ve popüler bilim kaynaklarındaki ortalama tahminlere dayanır.
 
-**Fotoğraflar:** `img/` klasöründeki 38 iskelet fotoğrafı, ilgili Wikipedia maddelerinde kullanılan ana görsellerdir ve **Wikimedia Commons**'tan alınmıştır. Görseller kart oranına (16:10) sığdırılmak için yeniden boyutlandırılmış, boş kalan kenarlar görselin bulanık hâli veya beyazla doldurulmuştur. Her kartın köşesinde fotoğrafın yazarı ve lisansı yazar (lisansların istediği atıf); tam liste aşağıdadır. Görsel yüklenemezse kart, dinozorun baş harfini gösteren yedek bir görünüm kullanır.
+**Fotoğraflar:** `img/` klasöründeki 45 iskelet fotoğrafı, ilgili Wikipedia maddelerinde kullanılan ana görsellerdir ve **Wikimedia Commons**'tan alınmıştır. Görseller kart oranına (16:10) sığdırılmak için yeniden boyutlandırılmış, boş kalan kenarlar görselin bulanık hâli veya beyazla doldurulmuştur. Her kartın köşesinde fotoğrafın yazarı ve lisansı yazar (lisansların istediği atıf); tam liste aşağıdadır. Görsel yüklenemezse kart, dinozorun baş harfini gösteren yedek bir görünüm kullanır.
 
 | Dinozor | Fotoğraf sahibi | Lisans | Kaynak |
 |---|---|---|---|
@@ -162,6 +166,13 @@ Uzunluklar yaklaşık değerlerdir ve popüler bilim kaynaklarındaki ortalama t
 | Mamenchisaurus | Zhangzhugang | CC BY-SA 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Zigong_Dinosaur_Museum_Mamenchisaurus_hochuanensis.jpg) |
 | Microraptor | Hone ve ark. | CC BY 2.5 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Microraptor_gui_holotype.png) |
 | Liliensternus | Ghedoghedo | CC BY-SA 3.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Liliensternus_liliensterni.JPG) |
+| Carcharodontosaurus | Matthew Deery | CC BY 2.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ultimate_Dinosaurs_Carcharodontosaurus.jpg) |
+| Amargasaurus | Jan Helebrant | CC0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Amargasaurus_in_Prague_National_Museum.jpg) |
+| Albertosaurus | WehaveaTrex | CC BY-SA 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Albertosaurus_sarcophagus_cast.jpg) |
+| Suchomimus | Zissoudisctrucker | CC BY-SA 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:CCM_Suchomimus_2018.jpg) |
+| Ouranosaurus | Bertozzo ve ark. | CC BY 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ouranosaurus_MSNVE_3714.png) |
+| Cryolophosaurus | Jens Lallensack | CC BY-SA 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Cryolophosaurus_skeletal_mount.jpg) |
+| Staurikosaurus | Kabacchi | CC BY 2.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Staurikosaurus_pricei.jpg) |
 
 **Canlandırma çizimleri:** Kartlar yalnızca iskelet göstermesin diye her türe, canlının yaşarkenki tahmini görünümünü gösteren bir çizim de eklenmiştir (`img/…-canli.jpg`). Kartta önce çizim görünür; görselin sol üstündeki düğme iskelet fotoğrafıyla çizim arasında geçiş yapar. Film kareleri telif hakkıyla korunduğu için kullanılmamış, bunun yerine Wikimedia Commons'taki serbest lisanslı paleosanat çizimleri seçilmiştir. Çizimler de 16:10 oranına getirilmiş, kenarlar beyazla doldurulmuştur. İstisnalar Eoraptor ve Liliensternus çizimleridir: bu iki görsel proje sahibi tarafından eklenmiştir ve kaynakları belirtilmemiştir.
 
@@ -205,6 +216,13 @@ Uzunluklar yaklaşık değerlerdir ve popüler bilim kaynaklarındaki ortalama t
 | Mamenchisaurus | Connor Ashbridge | CC BY 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Mamenchisaurus_sanjiangensis.png) |
 | Microraptor | Durbed | CC BY-SA 3.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Microraptor_by_durbed.jpg) |
 | Liliensternus | Proje sahibi tarafından eklendi | Kaynak belirtilmedi | – |
+| Carcharodontosaurus | Fred Wierum | CC BY-SA 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Carcharodontosaurus.png) |
+| Amargasaurus | Fred Wierum | CC BY-SA 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Amargasaurus_Reconstruction_Fred_Wierum.png) |
+| Albertosaurus | Connor Ashbridge | CC BY 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Albertosaurus_sarcophagus.png) |
+| Suchomimus | Connor Ashbridge | CC BY-SA 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Life_reconstruction_of_Suchomimus_tenerensis.png) |
+| Ouranosaurus | Connor Ashbridge | CC BY 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ouranosaurus_nigeriensis.png) |
+| Cryolophosaurus | Danny Cicchetti | CC BY-SA 3.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Cryolophosaurus_restoration.jpg) |
+| Staurikosaurus | JohnnyMingau | CC BY-SA 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Staurikosaurus-mingau-colour.png) |
 
 ## 5. Yerelde çalıştırma
 
@@ -216,6 +234,7 @@ Uzunluklar yaklaşık değerlerdir ve popüler bilim kaynaklarındaki ortalama t
 |---|---|---|
 | Ana Sayfa | ![Ana sayfa masaüstü](img/ekran/ana-sayfa-masaustu.png) | ![Ana sayfa telefon](img/ekran/ana-sayfa-telefon.png) |
 | Dinozor Rehberi | ![Rehber masaüstü](img/ekran/rehber-masaustu.png) | ![Rehber telefon](img/ekran/rehber-telefon.png) |
+| Tür Kaydı | ![Tür kaydı masaüstü](img/ekran/tur-kaydi-masaustu.png) | ![Tür kaydı telefon](img/ekran/tur-kaydi-telefon.png) |
 | Tür Öner | ![Form masaüstü](img/ekran/form-masaustu.png) | ![Form telefon](img/ekran/form-telefon.png) |
 | Müze (karanlık) modu | ![Karanlık mod](img/ekran/muze-modu.png) | |
 

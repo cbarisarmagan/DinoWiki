@@ -16,7 +16,15 @@
     "canlandirma": "img/tyrannosaurus-canli.jpg",
     "canlandirmaAciklama": "Tyrannosaurus rex canlandırma çizimi – canlının yaşarkenki tahmini görünümü",
     "canlandirmaKaynak": "Çizim: Connor Ashbridge · CC BY 4.0",
-    "canlandirmaBaglanti": "https://commons.wikimedia.org/wiki/File:Life_reconstruction_of_Tyrannosaurus_rex_specimen_TMP_1981.006.0001_(%22Black_Beauty%22).png"
+    "canlandirmaBaglanti": "https://commons.wikimedia.org/wiki/File:Life_reconstruction_of_Tyrannosaurus_rex_specimen_TMP_1981.006.0001_(%22Black_Beauty%22).png",
+    "adAnlami": "zorba kertenkele kral",
+    "agirlik": "Yaklaşık 8–9 ton",
+    "grup": "Theropoda · Tyrannosauridae",
+    "adlandirma": "1905 · Henry Fairfield Osborn",
+    "detay": [
+      "Tyrannosaurus rex, Kretase'nin son iki milyon yılında bugünkü Kuzey Amerika'nın batısında yaşadı. 1,5 metreyi bulan kafatası ve kalın, muz biçimli dişleri, avının kemiklerini kırabilecek kadar güçlü bir ısırık sağlıyordu.",
+      "Kolları çok kısaydı ama güçlü kaslara sahipti; ne işe yaradıkları hâlâ tartışılıyor. İyi gelişmiş koku ve görme duyuları, onun yalnızca leş yiyen değil etkin bir avcı da olduğunu düşündürüyor."
+    ]
   },
   {
     "id": "triceratops",
@@ -35,7 +43,15 @@
     "canlandirma": "img/triceratops-canli.jpg",
     "canlandirmaAciklama": "Triceratops canlandırma çizimi – canlının yaşarkenki tahmini görünümü",
     "canlandirmaKaynak": "Çizim: Connor Ashbridge · CC BY-SA 4.0",
-    "canlandirmaBaglanti": "https://commons.wikimedia.org/wiki/File:Triceratops_horridus.png"
+    "canlandirmaBaglanti": "https://commons.wikimedia.org/wiki/File:Triceratops_horridus.png",
+    "adAnlami": "üç boynuzlu yüz",
+    "agirlik": "Yaklaşık 6–10 ton",
+    "grup": "Ceratopsia · Ceratopsidae",
+    "adlandirma": "1889 · Othniel Charles Marsh",
+    "detay": [
+      "Triceratops, dinozorların yok oluşundan hemen önce yaşamış son büyük otçullardan biridir. Gözlerinin üstündeki iki uzun boynuz bir metreyi geçebiliyordu; burnunun üstünde daha kısa üçüncü bir boynuz vardı.",
+      "Kemikten yakasının savunma, gösteriş ya da türünü tanıma için kullanıldığı düşünülüyor. Bazı Triceratops kemiklerinde iyileşmiş Tyrannosaurus ısırık izleri bulunması, iki türün gerçekten karşılaştığını gösteriyor."
+    ]
   },
   {
     "id": "brachiosaurus",
@@ -54,7 +70,15 @@
     "canlandirma": "img/brachiosaurus-canli.jpg",
     "canlandirmaAciklama": "Brachiosaurus canlandırma çizimi – canlının yaşarkenki tahmini görünümü",
     "canlandirmaKaynak": "Çizim: Charles Nye · CC BY-SA 4.0",
-    "canlandirmaBaglanti": "https://commons.wikimedia.org/wiki/File:Brachiosaurus_altithorax_side_profile.png"
+    "canlandirmaBaglanti": "https://commons.wikimedia.org/wiki/File:Brachiosaurus_altithorax_side_profile.png",
+    "adAnlami": "kol kertenkele",
+    "agirlik": "Yaklaşık 30–45 ton",
+    "grup": "Sauropoda · Brachiosauridae",
+    "adlandirma": "1903 · Elmer Riggs",
+    "detay": [
+      "Brachiosaurus'un ön bacakları arka bacaklarından uzundu; bu yüzden sırtı zürafa gibi öne doğru yükselirdi. Adı da bu uzun ön bacaklardan gelir.",
+      "Başını yerden yaklaşık 12 metre yukarı kaldırabildiği tahmin ediliyor. Böylece diğer otçulların ulaşamadığı ağaç tepelerindeki yapraklarla beslenebiliyordu."
+    ]
   },
   {
     "id": "stegosaurus",
@@ -73,7 +97,15 @@
     "canlandirma": "img/stegosaurus-canli.jpg",
     "canlandirmaAciklama": "Stegosaurus canlandırma çizimi – canlının yaşarkenki tahmini görünümü",
     "canlandirmaKaynak": "Çizim: Fred Wierum · CC BY-SA 4.0",
-    "canlandirmaBaglanti": "https://commons.wikimedia.org/wiki/File:Stegosaurus_stenops_Life_Reconstruction.png"
+    "canlandirmaBaglanti": "https://commons.wikimedia.org/wiki/File:Stegosaurus_stenops_Life_Reconstruction.png",
+    "adAnlami": "çatılı kertenkele",
+    "agirlik": "Yaklaşık 5–7 ton",
+    "grup": "Thyreophora · Stegosauria",
+    "adlandirma": "1877 · Othniel Charles Marsh",
+    "detay": [
+      "Stegosaurus'un sırtında iki sıra hâlinde dizilmiş 17 kadar kemik plaka vardı. Bu plakaların gösteriş için ve belki de vücut ısısını ayarlamak için kullanıldığı düşünülüyor.",
+      "Kuyruğunun ucundaki dört sivri diken gerçek bir silahtı: bir Allosaurus omurunda bu dikenlere uyan bir delik bulunmuştur. Beyni ise yaklaşık bir limon büyüklüğündeydi."
+    ]
   },
   {
     "id": "diplodocus",
@@ -92,7 +124,15 @@
     "canlandirma": "img/diplodocus-canli.jpg",
     "canlandirmaAciklama": "Diplodocus canlandırma çizimi – canlının yaşarkenki tahmini görünümü",
     "canlandirmaKaynak": "Çizim: Fred Wierum · CC BY-SA 4.0",
-    "canlandirmaBaglanti": "https://commons.wikimedia.org/wiki/File:Diplodocus_carnegii.jpg"
+    "canlandirmaBaglanti": "https://commons.wikimedia.org/wiki/File:Diplodocus_carnegii.jpg",
+    "adAnlami": "çift kirişli",
+    "agirlik": "Yaklaşık 12–15 ton",
+    "grup": "Sauropoda · Diplodocidae",
+    "adlandirma": "1878 · Othniel Charles Marsh",
+    "detay": [
+      "Diplodocus, uzunluğuna göre oldukça hafif yapılı bir sauropoddu. Vücudunun büyük kısmını çok uzun boynu ve yaklaşık 80 omurdan oluşan kuyruğu oluşturuyordu.",
+      "Adı, kuyruk omurlarının altındaki çift kirişli kemiklerden gelir. Kalem gibi ince dişleriyle dalları sıyırarak yaprak topladığı düşünülüyor."
+    ]
   },
   {
     "id": "allosaurus",
@@ -111,7 +151,15 @@
     "canlandirma": "img/allosaurus-canli.jpg",
     "canlandirmaAciklama": "Allosaurus canlandırma çizimi – canlının yaşarkenki tahmini görünümü",
     "canlandirmaKaynak": "Çizim: Fred Wierum · CC BY-SA 4.0",
-    "canlandirmaBaglanti": "https://commons.wikimedia.org/wiki/File:Allosaurus_Revised.jpg"
+    "canlandirmaBaglanti": "https://commons.wikimedia.org/wiki/File:Allosaurus_Revised.jpg",
+    "adAnlami": "farklı kertenkele",
+    "agirlik": "Yaklaşık 1,5–2,5 ton",
+    "grup": "Theropoda · Allosauridae",
+    "adlandirma": "1877 · Othniel Charles Marsh",
+    "detay": [
+      "Allosaurus, Geç Jura'da Kuzey Amerika'nın en sık rastlanan büyük yırtıcısıydı. Utah'taki tek bir kazı alanında 40'tan fazla bireyin kemikleri bulundu.",
+      "Gözlerinin üstünde kısa kemik çıkıntıları, ellerinde üç iri pençe vardı. Çenesini çok geniş açabildiği ve üst çenesini balta gibi kullanarak avını yaraladığı öne sürülüyor."
+    ]
   },
   {
     "id": "ceratosaurus",
@@ -130,7 +178,15 @@
     "canlandirma": "img/ceratosaurus-canli.jpg",
     "canlandirmaAciklama": "Ceratosaurus canlandırma çizimi – canlının yaşarkenki tahmini görünümü",
     "canlandirmaKaynak": "Çizim: Connor Ashbridge · CC BY 4.0",
-    "canlandirmaBaglanti": "https://commons.wikimedia.org/wiki/File:Life_reconstruction_of_Ceratosaurus_nasicornis.png"
+    "canlandirmaBaglanti": "https://commons.wikimedia.org/wiki/File:Life_reconstruction_of_Ceratosaurus_nasicornis.png",
+    "adAnlami": "boynuzlu kertenkele",
+    "agirlik": "Yaklaşık 600–1.000 kg",
+    "grup": "Theropoda · Ceratosauridae",
+    "adlandirma": "1884 · Othniel Charles Marsh",
+    "detay": [
+      "Ceratosaurus, burnunun üstündeki bıçak gibi boynuz ve gözlerinin önündeki iki küçük çıkıntıyla diğer Jura yırtıcılarından kolayca ayrılır.",
+      "Sırtı boyunca küçük kemik plakalardan oluşan bir sıra uzanıyordu; bu, etçil dinozorlarda ender görülen bir özelliktir. Allosaurus ile aynı ortamı paylaşıyor, ondan daha küçük avlara yöneldiği düşünülüyor."
+    ]
   },
   {
     "id": "velociraptor",
@@ -149,7 +205,15 @@
     "canlandirma": "img/velociraptor-canli.jpg",
     "canlandirmaAciklama": "Velociraptor canlandırma çizimi – canlının yaşarkenki tahmini görünümü",
     "canlandirmaKaynak": "Çizim: Fred Wierum · CC BY-SA 4.0",
-    "canlandirmaBaglanti": "https://commons.wikimedia.org/wiki/File:Velociraptor_Restoration.png"
+    "canlandirmaBaglanti": "https://commons.wikimedia.org/wiki/File:Velociraptor_Restoration.png",
+    "adAnlami": "hızlı hırsız",
+    "agirlik": "Yaklaşık 15–20 kg",
+    "grup": "Theropoda · Dromaeosauridae",
+    "adlandirma": "1924 · Henry Fairfield Osborn",
+    "detay": [
+      "Gerçek Velociraptor, filmlerdekinin aksine bir hindi büyüklüğündeydi. Ön kol kemiğinde tüy saplarının tutunduğu çıkıntılar bulunması, vücudunun tüylerle kaplı olduğunu kanıtlıyor.",
+      "Arka ayaklarının ikinci parmağında, yürürken yukarıda tuttuğu orak biçimli bir pençe vardı. Moğolistan'da bulunan 'Dövüşen Dinozorlar' fosilinde bir Velociraptor, Protoceratops ile boğuşurken korunmuştur."
+    ]
   },
   {
     "id": "spinosaurus",
@@ -168,7 +232,15 @@
     "canlandirma": "img/spinosaurus-canli.jpg",
     "canlandirmaAciklama": "Spinosaurus canlandırma çizimi – canlının yaşarkenki tahmini görünümü",
     "canlandirmaKaynak": "Çizim: Connor Ashbridge · CC BY-SA 4.0",
-    "canlandirmaBaglanti": "https://commons.wikimedia.org/wiki/File:Life_reconstruction_of_Spinosaurus_aegyptiacus.png"
+    "canlandirmaBaglanti": "https://commons.wikimedia.org/wiki/File:Life_reconstruction_of_Spinosaurus_aegyptiacus.png",
+    "adAnlami": "dikenli kertenkele",
+    "agirlik": "Yaklaşık 7–8 ton",
+    "grup": "Theropoda · Spinosauridae",
+    "adlandirma": "1915 · Ernst Stromer",
+    "detay": [
+      "Spinosaurus, bilinen en uzun etçil dinozorlardan biridir. Sırtındaki yelken, boyu 1,5 metreyi aşan omur dikenlerinden oluşuyordu.",
+      "Timsahı andıran uzun çenesi, konik dişleri ve kürek gibi yassı kuyruğu, zamanının çoğunu suda balık avlayarak geçirdiğini düşündürüyor. İlk fosilleri İkinci Dünya Savaşı'nda Münih'in bombalanması sırasında yok oldu."
+    ]
   },
   {
     "id": "ankylosaurus",
@@ -187,7 +259,15 @@
     "canlandirma": "img/ankylosaurus-canli.jpg",
     "canlandirmaAciklama": "Ankylosaurus canlandırma çizimi – canlının yaşarkenki tahmini görünümü",
     "canlandirmaKaynak": "Çizim: Emily Willoughby · CC BY-SA 3.0",
-    "canlandirmaBaglanti": "https://commons.wikimedia.org/wiki/File:Ankylosaurus_magniventris_reconstruction.png"
+    "canlandirmaBaglanti": "https://commons.wikimedia.org/wiki/File:Ankylosaurus_magniventris_reconstruction.png",
+    "adAnlami": "kaynaşmış kertenkele",
+    "agirlik": "Yaklaşık 5–8 ton",
+    "grup": "Thyreophora · Ankylosauridae",
+    "adlandirma": "1908 · Barnum Brown",
+    "detay": [
+      "Ankylosaurus'un sırtı ve yanları, derisine gömülü kemik plakalarla kaplıydı; göz kapaklarında bile kemik vardı. Yere yakın, geniş gövdesi onu canlı bir tanka benzetiyordu.",
+      "Kuyruğunun ucundaki ağır kemik topuzu savurarak saldırganların bacak kemiklerini kırabildiği hesaplanıyor. Adı, kafatası kemiklerinin birbirine kaynaşmış olmasından gelir."
+    ]
   },
   {
     "id": "parasaurolophus",
@@ -206,7 +286,15 @@
     "canlandirma": "img/parasaurolophus-canli.jpg",
     "canlandirmaAciklama": "Parasaurolophus canlandırma çizimi – canlının yaşarkenki tahmini görünümü",
     "canlandirmaKaynak": "Çizim: Connor Ashbridge · CC BY-SA 4.0",
-    "canlandirmaBaglanti": "https://commons.wikimedia.org/wiki/File:Life_reconstruction_of_Parasaurolophus_walkeri.png"
+    "canlandirmaBaglanti": "https://commons.wikimedia.org/wiki/File:Life_reconstruction_of_Parasaurolophus_walkeri.png",
+    "adAnlami": "Saurolophus’a yakın kertenkele",
+    "agirlik": "Yaklaşık 2,5–5 ton",
+    "grup": "Ornithopoda · Hadrosauridae",
+    "adlandirma": "1922 · William Parks",
+    "detay": [
+      "Parasaurolophus'un başından arkaya uzanan boru biçimli ibiği bir metreyi geçebiliyordu. İbiğin içinde burun deliklerinden başlayıp geri dönen uzun hava kanalları vardı.",
+      "Bu kanalların bir nefesli çalgı gibi çalışarak kalın, uzaklara ulaşan sesler çıkardığı düşünülüyor. Hem dört hem iki ayak üzerinde yürüyebilen bir ördek gagalı dinozordu."
+    ]
   },
   {
     "id": "iguanodon",
@@ -225,7 +313,15 @@
     "canlandirma": "img/iguanodon-canli.jpg",
     "canlandirmaAciklama": "Iguanodon canlandırma çizimi – canlının yaşarkenki tahmini görünümü",
     "canlandirmaKaynak": "Çizim: Davide Bonadonna · CC BY 4.0",
-    "canlandirmaBaglanti": "https://commons.wikimedia.org/wiki/File:Iguanodon_bernissartensis_(Davide_Bonadonna,_cropped).png"
+    "canlandirmaBaglanti": "https://commons.wikimedia.org/wiki/File:Iguanodon_bernissartensis_(Davide_Bonadonna,_cropped).png",
+    "adAnlami": "iguana dişi",
+    "agirlik": "Yaklaşık 3–5 ton",
+    "grup": "Ornithopoda · Iguanodontidae",
+    "adlandirma": "1825 · Gideon Mantell",
+    "detay": [
+      "Iguanodon, bilimsel olarak adlandırılan ikinci dinozordur. Adını, dişlerinin günümüzdeki iguananın dişlerine benzemesinden alır.",
+      "Başparmağındaki sivri kemik çıkıntı ilk canlandırmalarda yanlışlıkla burnuna boynuz olarak yerleştirilmişti. 1878'de Belçika'da bir kömür madeninde 30'dan fazla iskeletin bir arada bulunması, gerçek görünümünü ortaya çıkardı."
+    ]
   },
   {
     "id": "gallimimus",
@@ -244,7 +340,15 @@
     "canlandirma": "img/gallimimus-canli.jpg",
     "canlandirmaAciklama": "Gallimimus canlandırma çizimi – canlının yaşarkenki tahmini görünümü",
     "canlandirmaKaynak": "Çizim: PaleoNeolitic · CC BY 4.0",
-    "canlandirmaBaglanti": "https://commons.wikimedia.org/wiki/File:Gallimimus_Restoration.png"
+    "canlandirmaBaglanti": "https://commons.wikimedia.org/wiki/File:Gallimimus_Restoration.png",
+    "adAnlami": "tavuk taklitçisi",
+    "agirlik": "Yaklaşık 450 kg",
+    "grup": "Theropoda · Ornithomimidae",
+    "adlandirma": "1972 · Osmólska, Roniewicz ve Barsbold",
+    "detay": [
+      "Gallimimus, devekuşuna benzeyen dinozorların en büyüklerinden biriydi. Uzun bacakları ve hafif yapısı, onu döneminin en hızlı koşucularından biri yapıyordu.",
+      "Dişsiz bir gagası vardı; bitki, tohum, böcek ve küçük hayvanlarla beslenen bir hepçil olduğu düşünülüyor. Bu nedenle rehberde beslenme türü 'Hepçil' olarak geçer."
+    ]
   },
   {
     "id": "oviraptor",
@@ -263,7 +367,15 @@
     "canlandirma": "img/oviraptor-canli.jpg",
     "canlandirmaAciklama": "Oviraptor canlandırma çizimi – canlının yaşarkenki tahmini görünümü",
     "canlandirmaKaynak": "Çizim: PaleoNeolitic · CC BY 4.0",
-    "canlandirmaBaglanti": "https://commons.wikimedia.org/wiki/File:Oviraptor_Restoration.png"
+    "canlandirmaBaglanti": "https://commons.wikimedia.org/wiki/File:Oviraptor_Restoration.png",
+    "adAnlami": "yumurta hırsızı",
+    "agirlik": "Yaklaşık 33–40 kg",
+    "grup": "Theropoda · Oviraptoridae",
+    "adlandirma": "1924 · Henry Fairfield Osborn",
+    "detay": [
+      "Oviraptor'un ilk fosili bir yuvanın üstünde bulunduğu için yumurta çalarken öldüğü sanıldı ve ona 'yumurta hırsızı' adı verildi.",
+      "Sonradan yakın akrabalarının yumurtalarının üstünde kuş gibi kuluçkaya yatmış fosilleri bulundu; yani büyük olasılıkla kendi yuvasını koruyordu. Dişsiz, papağanınkine benzeyen güçlü bir gagası vardı."
+    ]
   },
   {
     "id": "coelophysis",
@@ -282,7 +394,15 @@
     "canlandirma": "img/coelophysis-canli.jpg",
     "canlandirmaAciklama": "Coelophysis canlandırma çizimi – canlının yaşarkenki tahmini görünümü",
     "canlandirmaKaynak": "Çizim: Jeff Martz / NPS · Kamu malı",
-    "canlandirmaBaglanti": "https://commons.wikimedia.org/wiki/File:Coelophysis_Jeff_Martz.jpg"
+    "canlandirmaBaglanti": "https://commons.wikimedia.org/wiki/File:Coelophysis_Jeff_Martz.jpg",
+    "adAnlami": "içi boş biçim",
+    "agirlik": "Yaklaşık 15–25 kg",
+    "grup": "Theropoda · Coelophysidae",
+    "adlandirma": "1889 · Edward Drinker Cope",
+    "detay": [
+      "Coelophysis, Triyas'ın sonunda yaşamış ince yapılı, hızlı bir avcıydı. Adı, kuşlardaki gibi içi boş ve hafif olan kemiklerinden gelir.",
+      "New Mexico'daki Ghost Ranch'te yüzlerce Coelophysis iskeleti bir arada bulundu; bunların ani bir sel sırasında birlikte öldüğü düşünülüyor. 1998'de bir kafatası uzay mekiğiyle uzaya götürüldü."
+    ]
   },
   {
     "id": "plateosaurus",
@@ -301,7 +421,15 @@
     "canlandirma": "img/plateosaurus-canli.jpg",
     "canlandirmaAciklama": "Plateosaurus canlandırma çizimi – canlının yaşarkenki tahmini görünümü",
     "canlandirmaKaynak": "Çizim: DBCLS · CC BY 4.0",
-    "canlandirmaBaglanti": "https://commons.wikimedia.org/wiki/File:202010_Plateosaurus_engelhardti.png"
+    "canlandirmaBaglanti": "https://commons.wikimedia.org/wiki/File:202010_Plateosaurus_engelhardti.png",
+    "adAnlami": "geniş kertenkele",
+    "agirlik": "Yaklaşık 600 kg – 4 ton",
+    "grup": "Sauropodomorpha · Plateosauridae",
+    "adlandirma": "1837 · Hermann von Meyer",
+    "detay": [
+      "Plateosaurus, Triyas Avrupa'sının en iyi bilinen dinozorudur; Almanya, İsviçre ve Fransa'da yüzden fazla iskeleti bulundu.",
+      "Dev sauropodların erken bir akrabasıydı, ancak onlardan farklı olarak iki ayağı üzerinde yürüyordu. Yetişkinlerin boyutu bireyden bireye çok değişiyordu; bu, dinozorlarda alışılmadık bir durumdur."
+    ]
   },
   {
     "id": "eoraptor",
@@ -320,7 +448,15 @@
     "canlandirma": "img/eoraptor-canli.jpg",
     "canlandirmaAciklama": "Eoraptor canlandırma çizimi – canlının yaşarkenki tahmini görünümü",
     "canlandirmaKaynak": "",
-    "canlandirmaBaglanti": ""
+    "canlandirmaBaglanti": "",
+    "adAnlami": "şafak hırsızı",
+    "agirlik": "Yaklaşık 10 kg",
+    "grup": "Saurischia · erken dinozor",
+    "adlandirma": "1993 · Paul Sereno ve ekibi",
+    "detay": [
+      "Eoraptor, bilinen en eski dinozorlardan biridir ve Arjantin'deki Ischigualasto ('Ay Vadisi') oluşumunda bulundu.",
+      "Çenesinin önünde yaprak biçimli, arkasında bıçak gibi dişler vardı; bu yüzden hem bitki hem et yediği düşünülüyor. Hangi dinozor grubunun atasına daha yakın olduğu hâlâ tartışılıyor."
+    ]
   },
   {
     "id": "herrerasaurus",
@@ -339,7 +475,15 @@
     "canlandirma": "img/herrerasaurus-canli.jpg",
     "canlandirmaAciklama": "Herrerasaurus canlandırma çizimi – canlının yaşarkenki tahmini görünümü",
     "canlandirmaKaynak": "Çizim: Fred Wierum · CC BY-SA 4.0",
-    "canlandirmaBaglanti": "https://commons.wikimedia.org/wiki/File:Herrerasaurus_ischigualastensis_Illustration.jpg"
+    "canlandirmaBaglanti": "https://commons.wikimedia.org/wiki/File:Herrerasaurus_ischigualastensis_Illustration.jpg",
+    "adAnlami": "Herrera’nın kertenkelesi",
+    "agirlik": "Yaklaşık 200–350 kg",
+    "grup": "Saurischia · Herrerasauridae",
+    "adlandirma": "1963 · Osvaldo Reig",
+    "detay": [
+      "Herrerasaurus, adını fosilini ilk fark eden keçi çobanı Victorino Herrera'dan alır. Triyas ortasında, dinozorların henüz dünyaya hâkim olmadığı bir dönemde yaşadı.",
+      "Yaşadığı ortamın en büyük dinozoruydu, ama ondan çok daha büyük timsah akrabası yırtıcılarla aynı toprakları paylaşıyordu. Alt çenesindeki esnek eklem, avını kavramasını kolaylaştırıyordu."
+    ]
   },
   {
     "id": "giganotosaurus",
@@ -358,7 +502,15 @@
     "canlandirma": "img/giganotosaurus-canli.jpg",
     "canlandirmaAciklama": "Giganotosaurus canlandırma çizimi – canlının yaşarkenki tahmini görünümü",
     "canlandirmaKaynak": "Çizim: Durbed · CC BY-SA 3.0",
-    "canlandirmaBaglanti": "https://commons.wikimedia.org/wiki/File:Giganotosaurus_carolinii_by_durbed.jpg"
+    "canlandirmaBaglanti": "https://commons.wikimedia.org/wiki/File:Giganotosaurus_carolinii_by_durbed.jpg",
+    "adAnlami": "dev güney kertenkelesi",
+    "agirlik": "Yaklaşık 6–8 ton",
+    "grup": "Theropoda · Carcharodontosauridae",
+    "adlandirma": "1995 · Rodolfo Coria ve Leonardo Salgado",
+    "detay": [
+      "Giganotosaurus'un ilk iskeletini 1993'te Patagonya'da amatör fosil avcısı Rubén Carolini buldu; tür adı 'carolinii' onun onuruna verildi.",
+      "Dişleri Tyrannosaurus'unki gibi kemik kırmaya değil, eti dilimlemeye uygundu. Aynı bölgede yaşayan dev sauropodları avladığı düşünülüyor."
+    ]
   },
   {
     "id": "carnotaurus",
@@ -377,7 +529,15 @@
     "canlandirma": "img/carnotaurus-canli.jpg",
     "canlandirmaAciklama": "Carnotaurus canlandırma çizimi – canlının yaşarkenki tahmini görünümü",
     "canlandirmaKaynak": "Çizim: Fred Wierum · CC BY-SA 4.0",
-    "canlandirmaBaglanti": "https://commons.wikimedia.org/wiki/File:Carnotaurus_Reconstruction_(2022).png"
+    "canlandirmaBaglanti": "https://commons.wikimedia.org/wiki/File:Carnotaurus_Reconstruction_(2022).png",
+    "adAnlami": "et yiyen boğa",
+    "agirlik": "Yaklaşık 1,3–2 ton",
+    "grup": "Theropoda · Abelisauridae",
+    "adlandirma": "1985 · José Bonaparte",
+    "detay": [
+      "Carnotaurus, neredeyse eksiksiz tek bir iskeletten bilinir. Bu iskeletle birlikte deri izleri de bulundu: vücudu tüy yerine irili ufaklı pullarla kaplıydı.",
+      "Kolları o kadar körelmişti ki dirseği neredeyse yoktu. Kuyruğundaki çok güçlü kaslar sayesinde kısa mesafede en hızlı koşan büyük etçillerden biri olduğu hesaplanıyor."
+    ]
   },
   {
     "id": "pachycephalosaurus",
@@ -396,7 +556,15 @@
     "canlandirma": "img/pachycephalosaurus-canli.jpg",
     "canlandirmaAciklama": "Pachycephalosaurus canlandırma çizimi – canlının yaşarkenki tahmini görünümü",
     "canlandirmaKaynak": "Çizim: Fred Wierum · CC BY 4.0",
-    "canlandirmaBaglanti": "https://commons.wikimedia.org/wiki/File:Pachycephalosaurus_Reconstruction.jpg"
+    "canlandirmaBaglanti": "https://commons.wikimedia.org/wiki/File:Pachycephalosaurus_Reconstruction.jpg",
+    "adAnlami": "kalın kafalı kertenkele",
+    "agirlik": "Yaklaşık 370–450 kg",
+    "grup": "Marginocephalia · Pachycephalosauridae",
+    "adlandirma": "1943 · Barnum Brown ve Erich Schlaikjer",
+    "detay": [
+      "Pachycephalosaurus, kubbe kafalı dinozorların en büyüğüdür. Kubbesinin çevresi ve burnu küçük kemik dikenlerle süslüydü.",
+      "Kubbelerde iyileşmiş yara izleri bulunması, bu dinozorların birbirine kafa ya da yan darbeleri indirdiği fikrini destekliyor. Dişleri hem yaprak hem de belki küçük hayvanlar yemeye elverişliydi."
+    ]
   },
   {
     "id": "therizinosaurus",
@@ -415,7 +583,15 @@
     "canlandirma": "img/therizinosaurus-canli.jpg",
     "canlandirmaAciklama": "Therizinosaurus canlandırma çizimi – canlının yaşarkenki tahmini görünümü",
     "canlandirmaKaynak": "Çizim: PaleoNeolitic · CC BY 4.0",
-    "canlandirmaBaglanti": "https://commons.wikimedia.org/wiki/File:Therizinosaurus_Restoration.png"
+    "canlandirmaBaglanti": "https://commons.wikimedia.org/wiki/File:Therizinosaurus_Restoration.png",
+    "adAnlami": "tırpan kertenkele",
+    "agirlik": "Yaklaşık 5 ton",
+    "grup": "Theropoda · Therizinosauridae",
+    "adlandirma": "1954 · Evgeny Maleev",
+    "detay": [
+      "Therizinosaurus'un ilk bulunan pençeleri o kadar büyüktü ki dev bir kaplumbağaya ait oldukları sanıldı. Kolları yaklaşık 2,5 metre uzunluğundaydı.",
+      "Etçil dinozorların soyundan gelmesine rağmen bitkiyle besleniyordu. Uzun pençelerini dalları ağzına doğru çekmek ve kendini savunmak için kullandığı düşünülüyor."
+    ]
   },
   {
     "id": "deinonychus",
@@ -434,7 +610,15 @@
     "canlandirma": "img/deinonychus-canli.jpg",
     "canlandirmaAciklama": "Deinonychus canlandırma çizimi – canlının yaşarkenki tahmini görünümü",
     "canlandirmaKaynak": "Çizim: Fred Wierum · CC BY-SA 4.0",
-    "canlandirmaBaglanti": "https://commons.wikimedia.org/wiki/File:Deinonychus_Restoration.png"
+    "canlandirmaBaglanti": "https://commons.wikimedia.org/wiki/File:Deinonychus_Restoration.png",
+    "adAnlami": "korkunç pençe",
+    "agirlik": "Yaklaşık 60–100 kg",
+    "grup": "Theropoda · Dromaeosauridae",
+    "adlandirma": "1969 · John Ostrom",
+    "detay": [
+      "Deinonychus'u inceleyen John Ostrom, onun hızlı ve etkin bir avcı olduğunu göstererek 'Dinozor Rönesansı' denen dönemi başlattı. Kuşların dinozorlardan evrildiği fikri de bu çalışmayla yeniden güç kazandı.",
+      "Filmlerdeki 'raptor'lar boyut olarak aslında Velociraptor'dan çok Deinonychus'a benzer. Kuyruğu, kemik çubuklarla sertleştirilmiş bir denge çubuğu gibi çalışıyordu."
+    ]
   },
   {
     "id": "utahraptor",
@@ -453,7 +637,15 @@
     "canlandirma": "img/utahraptor-canli.jpg",
     "canlandirmaAciklama": "Utahraptor canlandırma çizimi – canlının yaşarkenki tahmini görünümü",
     "canlandirmaKaynak": "Çizim: Fred Wierum · CC BY-SA 4.0",
-    "canlandirmaBaglanti": "https://commons.wikimedia.org/wiki/File:Utahraptor_Restoration.png"
+    "canlandirmaBaglanti": "https://commons.wikimedia.org/wiki/File:Utahraptor_Restoration.png",
+    "adAnlami": "Utah hırsızı",
+    "agirlik": "Yaklaşık 300–500 kg",
+    "grup": "Theropoda · Dromaeosauridae",
+    "adlandirma": "1993 · Kirkland, Gaston ve Burge",
+    "detay": [
+      "Utahraptor, 1991'de Utah'ta bulundu ve iki yıl sonra adlandırıldı; yani 'Jurassic Park' filmiyle aynı yıl bilim dünyasına tanıtıldı.",
+      "Akrabalarına göre daha kalın bacaklı ve ağır yapılıydı; hızdan çok güce dayanan bir avcı olduğu düşünülüyor. Utah'ta bulunan dev bir kumtaşı bloğunun içinde birkaç bireyin bir arada korunduğu belirlendi."
+    ]
   },
   {
     "id": "baryonyx",
@@ -472,7 +664,15 @@
     "canlandirma": "img/baryonyx-canli.jpg",
     "canlandirmaAciklama": "Baryonyx canlandırma çizimi – canlının yaşarkenki tahmini görünümü",
     "canlandirmaKaynak": "Çizim: Connor Ashbridge · CC BY-SA 4.0",
-    "canlandirmaBaglanti": "https://commons.wikimedia.org/wiki/File:Life_reconstruction_of_Baryonyx_walkeri.png"
+    "canlandirmaBaglanti": "https://commons.wikimedia.org/wiki/File:Life_reconstruction_of_Baryonyx_walkeri.png",
+    "adAnlami": "ağır pençe",
+    "agirlik": "Yaklaşık 1,2–1,9 ton",
+    "grup": "Theropoda · Spinosauridae",
+    "adlandirma": "1986 · Alan Charig ve Angela Milner",
+    "detay": [
+      "Baryonyx'in ilk izi, 1983'te İngiltere'de bir kil ocağında amatör fosil toplayıcısı William Walker'ın bulduğu 30 santimetrelik pençedir.",
+      "Midesinin bulunduğu bölgede hem balık pulları hem de genç bir Iguanodon'un kemikleri çıktı. Bu, balık yediği doğrudan kanıtlanan ilk etçil dinozor olmasını sağladı."
+    ]
   },
   {
     "id": "edmontosaurus",
@@ -491,7 +691,15 @@
     "canlandirma": "img/edmontosaurus-canli.jpg",
     "canlandirmaAciklama": "Edmontosaurus canlandırma çizimi – canlının yaşarkenki tahmini görünümü",
     "canlandirmaKaynak": "Çizim: Connor Ashbridge · CC BY 4.0",
-    "canlandirmaBaglanti": "https://commons.wikimedia.org/wiki/File:Edmontosaurus_annectens.png"
+    "canlandirmaBaglanti": "https://commons.wikimedia.org/wiki/File:Edmontosaurus_annectens.png",
+    "adAnlami": "Edmonton kertenkelesi",
+    "agirlik": "Yaklaşık 4–5,5 ton",
+    "grup": "Ornithopoda · Hadrosauridae",
+    "adlandirma": "1917 · Lawrence Lambe",
+    "detay": [
+      "Edmontosaurus'un derisi, kasları ve hatta mide içeriği korunmuş 'mumya' fosilleri bulunmuştur. Bu sayede pullu derisi ve başının üstündeki etli ibik hakkında bilgi sahibiyiz.",
+      "Tyrannosaurus rex ile aynı dönemde ve bölgede yaşadı; bazı kuyruk omurlarında iyileşmiş ısırık izleri vardır. Yüzlerce bireyin bir arada bulunduğu kemik yatakları sürü hâlinde yaşadığını gösteriyor."
+    ]
   },
   {
     "id": "styracosaurus",
@@ -510,7 +718,15 @@
     "canlandirma": "img/styracosaurus-canli.jpg",
     "canlandirmaAciklama": "Styracosaurus canlandırma çizimi – canlının yaşarkenki tahmini görünümü",
     "canlandirmaKaynak": "Çizim: Connor Ashbridge · CC BY 4.0",
-    "canlandirmaBaglanti": "https://commons.wikimedia.org/wiki/File:Styracosaurus_albertensis.png"
+    "canlandirmaBaglanti": "https://commons.wikimedia.org/wiki/File:Styracosaurus_albertensis.png",
+    "adAnlami": "sivri uçlu kertenkele",
+    "agirlik": "Yaklaşık 1,8–2,7 ton",
+    "grup": "Ceratopsia · Ceratopsidae",
+    "adlandirma": "1913 · Lawrence Lambe",
+    "detay": [
+      "Styracosaurus'un yakasından dört ila altı uzun diken çıkıyordu; burnundaki boynuz ise yarım metreyi geçebiliyordu.",
+      "Kanada'nın Alberta eyaletinde bulunan kemik yatakları, sürüler hâlinde dolaştığını düşündürüyor. Yakasındaki dikenlerin savunmadan çok gösteriş için olduğu sanılıyor."
+    ]
   },
   {
     "id": "protoceratops",
@@ -529,7 +745,15 @@
     "canlandirma": "img/protoceratops-canli.jpg",
     "canlandirmaAciklama": "Protoceratops canlandırma çizimi – canlının yaşarkenki tahmini görünümü",
     "canlandirmaKaynak": "Çizim: PaleoNeolitic · CC BY 4.0",
-    "canlandirmaBaglanti": "https://commons.wikimedia.org/wiki/File:Protoceratops_andrewsi_Restoration.png"
+    "canlandirmaBaglanti": "https://commons.wikimedia.org/wiki/File:Protoceratops_andrewsi_Restoration.png",
+    "adAnlami": "ilk boynuzlu yüz",
+    "agirlik": "Yaklaşık 60–180 kg",
+    "grup": "Ceratopsia · Protoceratopsidae",
+    "adlandirma": "1923 · Walter Granger ve William Gregory",
+    "detay": [
+      "Protoceratops, Gobi Çölü'nde o kadar bol bulunur ki ona 'Kretase'nin koyunu' denir. Yavrudan yetişkine her yaştan bireyin fosili bilinir.",
+      "Bazı araştırmacılar, eski çağlarda Orta Asya'da bulunan Protoceratops kafataslarının 'grifon' efsanesine ilham vermiş olabileceğini öne sürmüştür; bu görüş tartışmalıdır."
+    ]
   },
   {
     "id": "argentinosaurus",
@@ -548,7 +772,15 @@
     "canlandirma": "img/argentinosaurus-canli.jpg",
     "canlandirmaAciklama": "Argentinosaurus canlandırma çizimi – canlının yaşarkenki tahmini görünümü",
     "canlandirmaKaynak": "Çizim: Nobu Tamura · CC BY 3.0",
-    "canlandirmaBaglanti": "https://commons.wikimedia.org/wiki/File:Argentinosaurus_BW.jpg"
+    "canlandirmaBaglanti": "https://commons.wikimedia.org/wiki/File:Argentinosaurus_BW.jpg",
+    "adAnlami": "Arjantin kertenkelesi",
+    "agirlik": "Yaklaşık 65–80 ton",
+    "grup": "Sauropoda · Titanosauria",
+    "adlandirma": "1993 · José Bonaparte ve Rodolfo Coria",
+    "detay": [
+      "Argentinosaurus'un ilk kemiğini 1987'de bir çiftçi buldu ve onu taşlaşmış bir ağaç gövdesi sandı. Tek bir sırt omuru yaklaşık 1,6 metre yüksekliğindedir.",
+      "İskeletinin yalnızca küçük bir bölümü bilindiği için boyu ve ağırlığı akraba türlere bakılarak tahmin edilir. Yumurtadan çıkan bir yavrunun yetişkin boyutuna ulaşması onlarca yıl sürmüş olmalıdır."
+    ]
   },
   {
     "id": "apatosaurus",
@@ -567,7 +799,15 @@
     "canlandirma": "img/apatosaurus-canli.jpg",
     "canlandirmaAciklama": "Apatosaurus canlandırma çizimi – canlının yaşarkenki tahmini görünümü",
     "canlandirmaKaynak": "Çizim: Connor Ashbridge · CC BY 4.0",
-    "canlandirmaBaglanti": "https://commons.wikimedia.org/wiki/File:Apatosaurus_louisae.png"
+    "canlandirmaBaglanti": "https://commons.wikimedia.org/wiki/File:Apatosaurus_louisae.png",
+    "adAnlami": "aldatıcı kertenkele",
+    "agirlik": "Yaklaşık 16–22 ton",
+    "grup": "Sauropoda · Diplodocidae",
+    "adlandirma": "1877 · Othniel Charles Marsh",
+    "detay": [
+      "Apatosaurus iskeletine uzun yıllar yanlışlıkla bir Camarasaurus kafatası takıldı; hata ancak 1970'lerde düzeltildi.",
+      "Marsh'ın 1879'da adlandırdığı Brontosaurus bir süre Apatosaurus ile aynı sayıldı. 2015'te yapılan kapsamlı bir çalışma, ikisinin ayrı cinsler olarak kabul edilebileceğini öne sürdü."
+    ]
   },
   {
     "id": "dilophosaurus",
@@ -586,7 +826,15 @@
     "canlandirma": "img/dilophosaurus-canli.jpg",
     "canlandirmaAciklama": "Dilophosaurus canlandırma çizimi – canlının yaşarkenki tahmini görünümü",
     "canlandirmaKaynak": "Çizim: Connor Ashbridge · CC BY 4.0",
-    "canlandirmaBaglanti": "https://commons.wikimedia.org/wiki/File:Life_reconstruction_of_Dilophosaurus_wetherilli.png"
+    "canlandirmaBaglanti": "https://commons.wikimedia.org/wiki/File:Life_reconstruction_of_Dilophosaurus_wetherilli.png",
+    "adAnlami": "çift ibikli kertenkele",
+    "agirlik": "Yaklaşık 400 kg",
+    "grup": "Theropoda · Dilophosauridae",
+    "adlandirma": "1970 · Samuel Welles",
+    "detay": [
+      "Dilophosaurus, Erken Jura'da Kuzey Amerika'nın en büyük kara yırtıcılarından biriydi. İlk iskeletleri 1940'ta Arizona'da Navajo topraklarında bulundu.",
+      "Başındaki iki ince ibik dövüşmek için fazla kırılgandı; büyük olasılıkla gösteriş amaçlıydı. Filmdeki zehir tükürme ve açılan boyun yakası tamamen hayal ürünüdür; ayrıca gerçek hayvan filmdekinden çok daha büyüktü."
+    ]
   },
   {
     "id": "compsognathus",
@@ -605,7 +853,15 @@
     "canlandirma": "img/compsognathus-canli.jpg",
     "canlandirmaAciklama": "Compsognathus canlandırma çizimi – canlının yaşarkenki tahmini görünümü",
     "canlandirmaKaynak": "Çizim: Nobu Tamura · CC BY 2.5",
-    "canlandirmaBaglanti": "https://commons.wikimedia.org/wiki/File:Compsognathus_BW.jpg"
+    "canlandirmaBaglanti": "https://commons.wikimedia.org/wiki/File:Compsognathus_BW.jpg",
+    "adAnlami": "zarif çene",
+    "agirlik": "Yaklaşık 2,5–3,5 kg",
+    "grup": "Theropoda · Compsognathidae",
+    "adlandirma": "1859 · Johann Andreas Wagner",
+    "detay": [
+      "Compsognathus, neredeyse eksiksiz iskeleti bulunan ilk etçil dinozordur. Uzun yıllar 'bilinen en küçük dinozor' olarak anıldı.",
+      "Yalnızca iki iskeleti bilinir: biri Almanya'dan, daha büyüğü Fransa'dan. İlk kuş Archaeopteryx ile aynı adalarda, aynı dönemde yaşadı."
+    ]
   },
   {
     "id": "kentrosaurus",
@@ -624,7 +880,15 @@
     "canlandirma": "img/kentrosaurus-canli.jpg",
     "canlandirmaAciklama": "Kentrosaurus canlandırma çizimi – canlının yaşarkenki tahmini görünümü",
     "canlandirmaKaynak": "Çizim: Connor Ashbridge · CC BY-SA 4.0",
-    "canlandirmaBaglanti": "https://commons.wikimedia.org/wiki/File:Kentrosaurus_aethiopicus.png"
+    "canlandirmaBaglanti": "https://commons.wikimedia.org/wiki/File:Kentrosaurus_aethiopicus.png",
+    "adAnlami": "dikenli kertenkele",
+    "agirlik": "Yaklaşık 1–1,5 ton",
+    "grup": "Thyreophora · Stegosauria",
+    "adlandirma": "1915 · Edwin Hennig",
+    "detay": [
+      "Kentrosaurus, Tanzanya'daki Tendaguru kazılarında bulundu; bu kazılarda binden fazla kemiği çıkarıldı. Omuzlarından da yana doğru uzun birer diken çıkıyordu.",
+      "Kuyruğu çok esnekti; dikenli ucunu geniş bir yay çizerek savurabildiği hesaplanıyor. Berlin'deki fosillerinin bir bölümü İkinci Dünya Savaşı'nda kayboldu."
+    ]
   },
   {
     "id": "camarasaurus",
@@ -643,7 +907,15 @@
     "canlandirma": "img/camarasaurus-canli.jpg",
     "canlandirmaAciklama": "Camarasaurus canlandırma çizimi – canlının yaşarkenki tahmini görünümü",
     "canlandirmaKaynak": "Çizim: Connor Ashbridge · CC BY 4.0",
-    "canlandirmaBaglanti": "https://commons.wikimedia.org/wiki/File:Camarasaurus_supremus_life_reconstruction.png"
+    "canlandirmaBaglanti": "https://commons.wikimedia.org/wiki/File:Camarasaurus_supremus_life_reconstruction.png",
+    "adAnlami": "odacıklı kertenkele",
+    "agirlik": "Yaklaşık 15–20 ton",
+    "grup": "Sauropoda · Camarasauridae",
+    "adlandirma": "1877 · Edward Drinker Cope",
+    "detay": [
+      "Camarasaurus'un adı, omurlarındaki ağırlığı azaltan boşluklardan (odacıklardan) gelir. Diplodocus'a göre daha kısa boyunlu ve daha tıknaz bir sauropoddu.",
+      "Güçlü, kaşık biçimli dişleri sert bitkileri koparmaya uygundu. Yetişkin ve gençlerin bir arada bulunduğu fosil alanları, sürü hâlinde dolaştığını düşündürüyor."
+    ]
   },
   {
     "id": "giraffatitan",
@@ -662,7 +934,15 @@
     "canlandirma": "img/giraffatitan-canli.jpg",
     "canlandirmaAciklama": "Giraffatitan canlandırma çizimi – canlının yaşarkenki tahmini görünümü",
     "canlandirmaKaynak": "Çizim: Connor Ashbridge · CC BY 4.0",
-    "canlandirmaBaglanti": "https://commons.wikimedia.org/wiki/File:Giraffatitan_brancai.png"
+    "canlandirmaBaglanti": "https://commons.wikimedia.org/wiki/File:Giraffatitan_brancai.png",
+    "adAnlami": "dev zürafa",
+    "agirlik": "Yaklaşık 30–40 ton",
+    "grup": "Sauropoda · Brachiosauridae",
+    "adlandirma": "1988 · Gregory Paul (tür: Werner Janensch, 1914)",
+    "detay": [
+      "Giraffatitan'ın kemikleri 1909–1912 arasında Tanzanya'daki Tendaguru'da çıkarıldı. Yüzlerce işçi, tonlarca fosili limana kadar yürüyerek taşıdı.",
+      "Uzun süre Afrika'da yaşamış bir Brachiosaurus türü sayıldı; iskeletlerindeki farklar nedeniyle ayrı bir cins olarak kabul ediliyor. Burun delikleri, başının tepesindeki yüksek bir kemik kemerin üzerindeydi."
+    ]
   },
   {
     "id": "mamenchisaurus",
@@ -681,7 +961,15 @@
     "canlandirma": "img/mamenchisaurus-canli.jpg",
     "canlandirmaAciklama": "Mamenchisaurus canlandırma çizimi – canlının yaşarkenki tahmini görünümü",
     "canlandirmaKaynak": "Çizim: Connor Ashbridge · CC BY 4.0",
-    "canlandirmaBaglanti": "https://commons.wikimedia.org/wiki/File:Mamenchisaurus_sanjiangensis.png"
+    "canlandirmaBaglanti": "https://commons.wikimedia.org/wiki/File:Mamenchisaurus_sanjiangensis.png",
+    "adAnlami": "Mamenchi kertenkelesi",
+    "agirlik": "Yaklaşık 15–20 ton",
+    "grup": "Sauropoda · Mamenchisauridae",
+    "adlandirma": "1954 · Yang Zhongjian (C. C. Young)",
+    "detay": [
+      "Mamenchisaurus'un ilk fosilleri 1952'de Çin'in Sichuan eyaletinde bir yol yapımı sırasında bulundu.",
+      "Boyun omurları içi boşluklu ve hafifti; ayrıca uzun kemik çubuklarla destekleniyordu. Bu yüzden boynunu çok yukarı kaldırmak yerine geniş bir alanı tarayacak şekilde yatay kullandığı düşünülüyor."
+    ]
   },
   {
     "id": "microraptor",
@@ -700,7 +988,15 @@
     "canlandirma": "img/microraptor-canli.jpg",
     "canlandirmaAciklama": "Microraptor canlandırma çizimi – canlının yaşarkenki tahmini görünümü",
     "canlandirmaKaynak": "Çizim: Durbed · CC BY-SA 3.0",
-    "canlandirmaBaglanti": "https://commons.wikimedia.org/wiki/File:Microraptor_by_durbed.jpg"
+    "canlandirmaBaglanti": "https://commons.wikimedia.org/wiki/File:Microraptor_by_durbed.jpg",
+    "adAnlami": "küçük hırsız",
+    "agirlik": "Yaklaşık 1 kg",
+    "grup": "Theropoda · Dromaeosauridae",
+    "adlandirma": "2000 · Xu Xing, Zhou Zhonghe ve Wang Xiaolin",
+    "detay": [
+      "Microraptor, Çin'in Liaoning eyaletindeki ince taneli kayaçlarda tüyleriyle birlikte korunmuş yüzlerce fosilden bilinir.",
+      "Dört kanadıyla ağaçtan ağaca süzüldüğü, belki de kısa mesafelerde kanat çırparak uçabildiği düşünülüyor. Mide bölgesinde kuş, balık ve kertenkele kalıntıları bulunmuştur."
+    ]
   },
   {
     "id": "liliensternus",
@@ -719,6 +1015,203 @@
     "canlandirma": "img/liliensternus-canli.jpg",
     "canlandirmaAciklama": "Liliensternus canlandırma çizimi – canlının yaşarkenki tahmini görünümü",
     "canlandirmaKaynak": "",
-    "canlandirmaBaglanti": ""
+    "canlandirmaBaglanti": "",
+    "adAnlami": "Lilienstern’in kertenkelesi",
+    "agirlik": "Yaklaşık 130 kg",
+    "grup": "Theropoda · Coelophysoidea",
+    "adlandirma": "1984 · Samuel Welles (tür: Friedrich von Huene, 1934)",
+    "detay": [
+      "Liliensternus, adını Alman hekim ve amatör paleontolog Hugo Rühle von Lilienstern'den alır. Bilinen fosilleri Almanya'nın Thüringen bölgesinden gelir.",
+      "Coelophysis'in daha iri bir akrabasıydı. Aynı dönemde yaşayan Plateosaurus gibi otçulları avlamış olabileceği düşünülüyor."
+    ]
+  },
+  {
+    "id": "carcharodontosaurus",
+    "ad": "Carcharodontosaurus",
+    "donem": "Kretase",
+    "zaman": "99–94 milyon yıl önce",
+    "beslenme": "Etçil",
+    "uzunlukMetre": 12,
+    "karsilastirma": "Yaklaşık 1 belediye otobüsü uzunluğunda",
+    "bolge": "Fas, Cezayir, Mısır, Nijer",
+    "gorsel": "img/carcharodontosaurus.jpg",
+    "ozet": "Afrika'nın en büyük yırtıcılarından biri. Köpekbalığınınkine benzeyen tırtıklı dişleriyle dev otçulları avlıyordu.",
+    "gorselAciklama": "Sergide gösterilen Carcharodontosaurus kafatası",
+    "gorselKaynak": "Foto: Matthew Deery · CC BY 2.0",
+    "gorselBaglanti": "https://commons.wikimedia.org/wiki/File:Ultimate_Dinosaurs_Carcharodontosaurus.jpg",
+    "canlandirma": "img/carcharodontosaurus-canli.jpg",
+    "canlandirmaAciklama": "Carcharodontosaurus canlandırma çizimi – canlının yaşarkenki tahmini görünümü",
+    "canlandirmaKaynak": "Çizim: Fred Wierum · CC BY-SA 4.0",
+    "canlandirmaBaglanti": "https://commons.wikimedia.org/wiki/File:Carcharodontosaurus.png",
+    "adAnlami": "köpekbalığı dişli kertenkele",
+    "agirlik": "Yaklaşık 5–7 ton",
+    "grup": "Theropoda · Carcharodontosauridae",
+    "adlandirma": "1931 · Ernst Stromer",
+    "detay": [
+      "Carcharodontosaurus'un 20 santimetreye varan, kenarları tırtıklı dişleri büyük beyaz köpekbalığının dişlerini andırır; adı da buradan gelir.",
+      "Spinosaurus ile aynı dönemde Kuzey Afrika'da yaşadı; biri karada, diğeri su kıyısında avlanarak aynı bölgeyi paylaştıkları düşünülüyor. İlk fosilleri İkinci Dünya Savaşı'nda yok oldu; 1995'te Fas'ta yeni bir kafatası bulundu."
+    ]
+  },
+  {
+    "id": "amargasaurus",
+    "ad": "Amargasaurus",
+    "donem": "Kretase",
+    "zaman": "129–122 milyon yıl önce",
+    "beslenme": "Otçul",
+    "uzunlukMetre": 10,
+    "karsilastirma": "Bir belediye otobüsünden biraz kısa",
+    "bolge": "Arjantin",
+    "gorsel": "img/amargasaurus.jpg",
+    "ozet": "Boynundan sırtına uzanan çift sıra uzun dikenle tanınan küçük bir sauropod. Dikenlerin ne işe yaradığı hâlâ tartışılıyor.",
+    "gorselAciklama": "Prag Ulusal Müzesi'nde sergilenen Amargasaurus iskeleti",
+    "gorselKaynak": "Foto: Jan Helebrant · CC0",
+    "gorselBaglanti": "https://commons.wikimedia.org/wiki/File:Amargasaurus_in_Prague_National_Museum.jpg",
+    "canlandirma": "img/amargasaurus-canli.jpg",
+    "canlandirmaAciklama": "Amargasaurus canlandırma çizimi – canlının yaşarkenki tahmini görünümü",
+    "canlandirmaKaynak": "Çizim: Fred Wierum · CC BY-SA 4.0",
+    "canlandirmaBaglanti": "https://commons.wikimedia.org/wiki/File:Amargasaurus_Reconstruction_Fred_Wierum.png",
+    "adAnlami": "La Amarga kertenkelesi",
+    "agirlik": "Yaklaşık 2,5–4 ton",
+    "grup": "Sauropoda · Dicraeosauridae",
+    "adlandirma": "1991 · Leonardo Salgado ve José Bonaparte",
+    "detay": [
+      "Amargasaurus, sauropodlar arasında küçük sayılır. Boynu ve sırtı boyunca çift sıra hâlinde uzanan, 60 santimetreyi bulan omur dikenleriyle tanınır.",
+      "Bu dikenlerin arasında deriden bir yelken mi olduğu, yoksa boynuz gibi keratinle mi kaplı olduğu tartışılıyor. Bilinen tek iskeleti Arjantin'in Neuquén eyaletinde bulundu."
+    ]
+  },
+  {
+    "id": "albertosaurus",
+    "ad": "Albertosaurus",
+    "donem": "Kretase",
+    "zaman": "71–68 milyon yıl önce",
+    "beslenme": "Etçil",
+    "uzunlukMetre": 9,
+    "karsilastirma": "Yaklaşık 2 otomobil uç uca",
+    "bolge": "Kanada",
+    "gorsel": "img/albertosaurus.jpg",
+    "ozet": "Tyrannosaurus rex'in daha hafif ve çevik bir akrabası. Bir kazı alanında 20'den fazla bireyin bir arada bulunması, grup hâlinde yaşamış olabileceğini gösteriyor.",
+    "gorselAciklama": "Milwaukee Halk Müzesi'nde sergilenen Albertosaurus iskelet kopyası",
+    "gorselKaynak": "Foto: WehaveaTrex · CC BY-SA 4.0",
+    "gorselBaglanti": "https://commons.wikimedia.org/wiki/File:Albertosaurus_sarcophagus_cast.jpg",
+    "canlandirma": "img/albertosaurus-canli.jpg",
+    "canlandirmaAciklama": "Albertosaurus canlandırma çizimi – canlının yaşarkenki tahmini görünümü",
+    "canlandirmaKaynak": "Çizim: Connor Ashbridge · CC BY 4.0",
+    "canlandirmaBaglanti": "https://commons.wikimedia.org/wiki/File:Albertosaurus_sarcophagus.png",
+    "adAnlami": "Alberta kertenkelesi",
+    "agirlik": "Yaklaşık 2 ton",
+    "grup": "Theropoda · Tyrannosauridae",
+    "adlandirma": "1905 · Henry Fairfield Osborn",
+    "detay": [
+      "Albertosaurus, Tyrannosaurus rex'in daha eski ve daha hafif yapılı bir akrabasıdır. Uzun bacakları onu akrabasından daha çevik bir koşucu yapıyordu.",
+      "Kanada'daki Dry Island alanında farklı yaşlardan 20'den fazla bireyin kemikleri bir arada bulundu. Bu, tiranozorların zaman zaman gruplar hâlinde yaşamış olabileceğine dair en güçlü işaretlerden biridir."
+    ]
+  },
+  {
+    "id": "suchomimus",
+    "ad": "Suchomimus",
+    "donem": "Kretase",
+    "zaman": "125–112 milyon yıl önce",
+    "beslenme": "Etçil",
+    "uzunlukMetre": 11,
+    "karsilastirma": "Bir belediye otobüsünden biraz kısa",
+    "bolge": "Nijer",
+    "gorsel": "img/suchomimus.jpg",
+    "ozet": "Timsaha benzeyen uzun çenesiyle balık avlayan büyük bir yırtıcı. Baryonyx'in yakın akrabasıdır ve sırtında alçak bir yelken taşır.",
+    "gorselAciklama": "Chicago Çocuk Müzesi'nde sergilenen Suchomimus iskeleti",
+    "gorselKaynak": "Foto: Zissoudisctrucker · CC BY-SA 4.0",
+    "gorselBaglanti": "https://commons.wikimedia.org/wiki/File:CCM_Suchomimus_2018.jpg",
+    "canlandirma": "img/suchomimus-canli.jpg",
+    "canlandirmaAciklama": "Suchomimus canlandırma çizimi – canlının yaşarkenki tahmini görünümü",
+    "canlandirmaKaynak": "Çizim: Connor Ashbridge · CC BY-SA 4.0",
+    "canlandirmaBaglanti": "https://commons.wikimedia.org/wiki/File:Life_reconstruction_of_Suchomimus_tenerensis.png",
+    "adAnlami": "timsah taklitçisi",
+    "agirlik": "Yaklaşık 2,5–4 ton",
+    "grup": "Theropoda · Spinosauridae",
+    "adlandirma": "1998 · Paul Sereno ve ekibi",
+    "detay": [
+      "Suchomimus, 1997'de Nijer'deki Sahra Çölü'nde bulundu. Uzun ve dar çenesinde geriye kıvrık yüzden fazla diş vardı.",
+      "Baryonyx'in yakın akrabasıdır ve onun gibi başparmağında iri bir pençe taşır. Sırtındaki alçak yelken, Spinosaurus'unkinden çok daha kısaydı."
+    ]
+  },
+  {
+    "id": "ouranosaurus",
+    "ad": "Ouranosaurus",
+    "donem": "Kretase",
+    "zaman": "Yaklaşık 115 milyon yıl önce",
+    "beslenme": "Otçul",
+    "uzunlukMetre": 7,
+    "karsilastirma": "Yaklaşık 1,5 otomobil uzunluğunda",
+    "bolge": "Nijer",
+    "gorsel": "img/ouranosaurus.jpg",
+    "ozet": "Sırtında yelkene ya da hörgüce benzeyen yüksek bir çıkıntı taşıyan otçul. Iguanodon'un Afrika'da yaşamış bir akrabasıdır.",
+    "gorselAciklama": "Venedik Doğa Tarihi Müzesi'ndeki Ouranosaurus iskeleti",
+    "gorselKaynak": "Foto: Bertozzo ve ark. · CC BY 4.0",
+    "gorselBaglanti": "https://commons.wikimedia.org/wiki/File:Ouranosaurus_MSNVE_3714.png",
+    "canlandirma": "img/ouranosaurus-canli.jpg",
+    "canlandirmaAciklama": "Ouranosaurus canlandırma çizimi – canlının yaşarkenki tahmini görünümü",
+    "canlandirmaKaynak": "Çizim: Connor Ashbridge · CC BY 4.0",
+    "canlandirmaBaglanti": "https://commons.wikimedia.org/wiki/File:Ouranosaurus_nigeriensis.png",
+    "adAnlami": "cesur kertenkele",
+    "agirlik": "Yaklaşık 2–2,5 ton",
+    "grup": "Ornithopoda · Iguanodontia",
+    "adlandirma": "1976 · Philippe Taquet",
+    "detay": [
+      "Ouranosaurus, Iguanodon'un Afrikalı bir akrabasıdır. Sırtındaki uzun omur dikenleri bir yelkeni ya da bizonunki gibi bir hörgücü destekliyordu.",
+      "Adındaki 'ourane' sözcüğü Tuareg dilinde bir çöl varanının adıdır ve cesaretle ilişkilendirilir. Geniş, ördek gagasını andıran ağzıyla alçak bitkilerle besleniyordu."
+    ]
+  },
+  {
+    "id": "cryolophosaurus",
+    "ad": "Cryolophosaurus",
+    "donem": "Jura",
+    "zaman": "Yaklaşık 190 milyon yıl önce",
+    "beslenme": "Etçil",
+    "uzunlukMetre": 6.5,
+    "karsilastirma": "Yaklaşık 1,5 otomobil uzunluğunda",
+    "bolge": "Antarktika",
+    "gorsel": "img/cryolophosaurus.jpg",
+    "ozet": "Antarktika'da bulunan ilk etçil dinozor. Başındaki tarağa benzeyen enine ibik nedeniyle 'Elvisaurus' lakabıyla da anılır.",
+    "gorselAciklama": "Chicago Field Müzesi'ndeki Antarktika Dinozorları sergisinde Cryolophosaurus iskeleti",
+    "gorselKaynak": "Foto: Jens Lallensack · CC BY-SA 4.0",
+    "gorselBaglanti": "https://commons.wikimedia.org/wiki/File:Cryolophosaurus_skeletal_mount.jpg",
+    "canlandirma": "img/cryolophosaurus-canli.jpg",
+    "canlandirmaAciklama": "Cryolophosaurus canlandırma çizimi – canlının yaşarkenki tahmini görünümü",
+    "canlandirmaKaynak": "Çizim: Danny Cicchetti · CC BY-SA 3.0",
+    "canlandirmaBaglanti": "https://commons.wikimedia.org/wiki/File:Cryolophosaurus_restoration.jpg",
+    "adAnlami": "donmuş ibikli kertenkele",
+    "agirlik": "Yaklaşık 350–465 kg",
+    "grup": "Theropoda · erken tetanuran akrabası",
+    "adlandirma": "1994 · William Hammer ve William Hickerson",
+    "detay": [
+      "Cryolophosaurus, Antarktika'da bulunup bilimsel olarak adlandırılan ilk etçil dinozordur. Fosili, Güney Kutbu'na yaklaşık 650 kilometre uzaklıktaki Kirkpatrick Dağı'nda, 4.000 metre yükseklikte çıkarıldı.",
+      "Başındaki ibik, diğer dinozorlardan farklı olarak enine duruyor ve bir tarağı andırıyordu. Yaşadığı dönemde Antarktika buzla kaplı değil, ormanlık ve ılıman bir yerdi."
+    ]
+  },
+  {
+    "id": "staurikosaurus",
+    "ad": "Staurikosaurus",
+    "donem": "Triyas",
+    "zaman": "Yaklaşık 233 milyon yıl önce",
+    "beslenme": "Etçil",
+    "uzunlukMetre": 2.2,
+    "karsilastirma": "Yaklaşık bir yetişkin insan boyundan biraz uzun",
+    "bolge": "Brezilya",
+    "gorsel": "img/staurikosaurus.jpg",
+    "ozet": "Bilinen en eski dinozorlardan biri. Hafif yapılı, iki ayağı üzerinde koşan küçük bir avcıydı.",
+    "gorselAciklama": "Müzede sergilenen Staurikosaurus iskelet kopyası",
+    "gorselKaynak": "Foto: Kabacchi · CC BY 2.0",
+    "gorselBaglanti": "https://commons.wikimedia.org/wiki/File:Staurikosaurus_pricei.jpg",
+    "canlandirma": "img/staurikosaurus-canli.jpg",
+    "canlandirmaAciklama": "Staurikosaurus canlandırma çizimi – canlının yaşarkenki tahmini görünümü",
+    "canlandirmaKaynak": "Çizim: JohnnyMingau · CC BY-SA 4.0",
+    "canlandirmaBaglanti": "https://commons.wikimedia.org/wiki/File:Staurikosaurus-mingau-colour.png",
+    "adAnlami": "Güney Haçı kertenkelesi",
+    "agirlik": "Yaklaşık 30 kg",
+    "grup": "Saurischia · Herrerasauridae",
+    "adlandirma": "1970 · Edwin Colbert",
+    "detay": [
+      "Staurikosaurus, Brezilya'da bulunan en eski dinozorlardan biridir. Adını, yalnızca güney yarımküreden görülebilen Güney Haçı takımyıldızından alır.",
+      "Herrerasaurus'un küçük bir akrabasıydı; hafif gövdesi ve uzun bacaklarıyla hızlı bir avcıydı. Yalnızca tek ve eksik bir iskeletten bilinir."
+    ]
   }
 ]

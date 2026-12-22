@@ -16,6 +16,7 @@
    9. Alt bilgi (footer) ve bildirim
    10. Animasyonlar
    11. Medya sorguları (tablet ve masaüstü)
+   12. Tür ayrıntı sayfası (tur.html)
    ========================================================= */
 
 /* ---------- 1. Tema değişkenleri ---------- */
@@ -1527,5 +1528,201 @@ textarea {
 
   .filtre-grubu {
     flex: 0 0 auto;
+  }
+}
+
+/* ---------- 12. Tür ayrıntı sayfası (tur.html) ---------- */
+
+/* Kartlardaki tür adı, ayrıntı sayfasına giden bağlantıdır */
+.dino-ad-baglanti {
+  color: inherit;
+  text-decoration: underline dashed 1px;
+  text-underline-offset: 5px;
+  transition: color var(--gecis-suresi) ease;
+}
+
+.dino-ad-baglanti::after {
+  content: " →";
+  font-family: var(--font-daktilo);
+  font-size: 0.5em;
+  color: var(--renk-ikincil);
+}
+
+.dino-ad-baglanti:hover,
+.dino-ad-baglanti:focus-visible {
+  color: var(--renk-ikincil);
+}
+
+.geri-baglanti {
+  font-family: var(--font-daktilo);
+  font-weight: 700;
+  color: var(--renk-metin);
+}
+
+/* Kayıt fişi: tek büyük defter sayfası */
+.tur-detay {
+  display: flex;
+  flex-direction: column;
+  gap: 2.25rem;
+  padding: 1.5rem 1.25rem 1.75rem;
+  background-color: var(--renk-yuzey);
+  border: 2px solid var(--renk-metin);
+  box-shadow: var(--golge-buyuk);
+}
+
+.tur-ust {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 2px dashed var(--renk-kenar);
+}
+
+.tur-ad {
+  margin-bottom: 0.15em;
+  overflow-wrap: anywhere;
+}
+
+.tur-anlam {
+  margin-bottom: 0.9rem;
+  font-style: italic;
+  color: var(--renk-metin-soluk);
+}
+
+/* Fotoğraflar: mobilde alt alta, tablette yan yana (bkz. alttaki medya sorgusu) */
+.tur-fotograflar {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+.tur-foto {
+  position: relative;
+  padding: 0.6rem 0.6rem 0.2rem;
+  background-color: var(--renk-yuzey);
+  border: 1px solid var(--renk-kenar);
+  box-shadow: var(--golge);
+  rotate: -0.8deg;
+}
+
+.tur-foto:nth-child(even) {
+  rotate: 1deg;
+}
+
+.tur-foto::before {
+  content: "";
+  position: absolute;
+  top: -13px;
+  left: 50%;
+  z-index: 2;
+  width: 100px;
+  height: 26px;
+  background-color: var(--renk-bant);
+  transform: translateX(-50%) rotate(-3deg);
+}
+
+.tur-foto-baslik {
+  margin: 0.45rem 0 0.3rem;
+  font-family: var(--font-baslik);
+  font-size: 1.5rem;
+  line-height: 1;
+  text-align: center;
+}
+
+.tur-govde {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+.tur-notlar p {
+  max-width: 62ch;
+}
+
+.tur-ozet {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+/* Kimlik fişi: sarı yapışkan not üzerinde "başlık .... değer" satırları */
+.kimlik-fisi {
+  padding: 1.4rem 1.25rem 1.1rem;
+  background-color: var(--renk-not);
+  color: var(--renk-not-metin);
+  box-shadow: var(--golge);
+  rotate: 0.6deg;
+}
+
+.kimlik-listesi {
+  margin: 0;
+}
+
+.kimlik-satiri {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.1rem 1rem;
+  padding: 0.45rem 0;
+  border-bottom: 1px dashed currentColor;
+}
+
+.kimlik-satiri:last-child {
+  border-bottom: 0;
+}
+
+.kimlik-satiri dt {
+  font-family: var(--font-daktilo);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.kimlik-satiri dd {
+  margin: 0;
+  font-size: 0.95rem;
+  text-align: right;
+}
+
+.tur-gezinme {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: 1.25rem;
+  border-top: 2px dashed var(--renk-kenar);
+}
+
+.tur-gezinme-baglanti {
+  font-family: var(--font-daktilo);
+  font-weight: 700;
+  color: var(--renk-metin);
+}
+
+.tur-gezinme-baglanti:hover,
+.tur-gezinme-baglanti:focus-visible {
+  color: var(--renk-ikincil);
+}
+
+/* Ayrıntı sayfasının durum mesajı (yükleniyor / bulunamadı) çerçevesiz durur */
+.tur-detay > .durum-mesaji {
+  border: 0;
+}
+
+@media (min-width: 760px) {
+  .tur-detay {
+    padding: 2.25rem 2.5rem 2.5rem;
+  }
+
+  .tur-fotograflar {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .tur-govde {
+    grid-template-columns: 1.6fr 1fr;
+    gap: 3rem;
   }
 }

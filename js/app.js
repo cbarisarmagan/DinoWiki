@@ -360,7 +360,7 @@ function dinozorKartiOlustur(dinozor, enUzunMetre, siraNo = 0) {
   const ustSatir = ogeOlustur('div', 'dino-kart-ust');
   const baslikAlani = ogeOlustur('div');
   baslikAlani.append(
-    ogeOlustur('h3', 'dino-ad', dinozor.ad),
+    turBasligiOlustur(dinozor),
     ogeOlustur('p', 'dino-alt-bilgi', `${dinozor.zaman} · ${dinozor.bolge}`)
   );
 
@@ -782,7 +782,173 @@ function iletisimSayfasiniHazirla() {
 }
 
 
-/* ---------- 11. Başlatıcı ---------- */
+/* ---------- 11. Tür ayrıntı sayfası (tur.html?id=...) ---------- */
+
+function turAdresiOlustur(dinozorId) {
+  return `tur.html?id=${encodeURIComponent(dinozorId)}`;
+}
+
+/** Kart başlığı: türün adı, ayrıntı sayfasına giden bir bağlantıdır. */
+function turBasligiOlustur(dinozor) {
+  const baslik = ogeOlustur('h3', 'dino-ad');
+  const baglanti = ogeOlustur('a', 'dino-ad-baglanti', dinozor.ad);
+  baglanti.href = turAdresiOlustur(dinozor.id);
+  baglanti.title = `${dinozor.ad} kayıt fişini aç`;
+  baslik.append(baglanti);
+  return baslik;
+}
+
+/** Kimlik fişine "başlık – değer" satırı ekler; değer yoksa satırı atlar. */
+function kimlikSatiriEkle(liste, baslik, deger) {
+  if (!deger) return;
+  const satir = ogeOlustur('div', 'kimlik-satiri');
+  satir.append(ogeOlustur('dt', '', baslik), ogeOlustur('dd', '', deger));
+  liste.append(satir);
+}
+
+/** Ayrıntı sayfasındaki bantlı fotoğraf: görsel, başlığı ve kaynak notu. */
+function turFotografiOlustur(dinozor, gorunum, baslik) {
+  const cerceve = ogeOlustur('div', 'tur-foto');
+  const gorselAlani = ogeOlustur('figure', 'dino-gorsel');
+  gorselAlani.dataset.basHarf = dinozor.ad.charAt(0);
+
+  const gorsel = document.createElement('img');
+  gorsel.width = 800;
+  gorsel.height = 500;
+  gorsel.addEventListener('error', () => gorselAlani.classList.add('gorsel-yok'));
+
+  const kaynakNotu = ogeOlustur('figcaption', 'gorsel-kaynak');
+  const kaynakBaglantisi = ogeOlustur('a');
+  kaynakBaglantisi.target = '_blank';
+  kaynakBaglantisi.rel = 'noopener noreferrer';
+  kaynakNotu.append(kaynakBaglantisi);
+
+  gorselAlani.append(gorsel, kaynakNotu);
+  gorselGorunumunuUygula(gorselAlani, gorunum);
+  cerceve.append(gorselAlani, ogeOlustur('p', 'tur-foto-baslik', baslik));
+  return cerceve;
+}
+
+/** Önceki / sonraki türe giden bağlantıyı oluşturur. */
+function turGezinmeBaglantisiOlustur(dinozor, yon) {
+  const metin = yon === 'onceki' ? `← ${dinozor.ad}` : `${dinozor.ad} →`;
+  const baglanti = ogeOlustur('a', `tur-gezinme-baglanti tur-gezinme-${yon}`, metin);
+  baglanti.href = turAdresiOlustur(dinozor.id);
+  baglanti.setAttribute('aria-label', `${yon === 'onceki' ? 'Önceki' : 'Sonraki'} tür: ${dinozor.ad}`);
+  return baglanti;
+}
+
+/** Seçilen türün kayıt fişini (başlık, fotoğraflar, kimlik bilgileri, notlar) çizer. */
+function turDetayiniCiz(kapsayici, dinozorlar, dinozor) {
+  const sira = dinozorlar.indexOf(dinozor);
+  document.title = `${dinozor.ad} | DinoWiki`;
+
+  // Başlık alanı
+  const ust = ogeOlustur('header', 'tur-ust');
+  const baslikAlani = ogeOlustur('div');
+  const kayitNo = String(sira + 1).padStart(2, '0');
+  baslikAlani.append(
+    ogeOlustur('p', 'ust-baslik', `Kayıt No. ${kayitNo} · ${dinozor.donem} dönemi`),
+    ogeOlustur('h1', 'tur-ad', dinozor.ad)
+  );
+  if (dinozor.adAnlami) {
+    baslikAlani.append(ogeOlustur('p', 'tur-anlam', `Adının anlamı: “${dinozor.adAnlami}”`));
+  }
+
+  const etiketler = ogeOlustur('ul', 'etiket-listesi');
+  etiketler.setAttribute('aria-label', 'Özellikler');
+  [dinozor.donem, dinozor.beslenme].forEach((ozellik) => {
+    const etiketOgesi = ogeOlustur('li');
+    etiketOgesi.append(ogeOlustur('span', `etiket etiket-${sinifAdinaCevir(ozellik)}`, ozellik));
+    etiketler.append(etiketOgesi);
+  });
+  baslikAlani.append(etiketler);
+
+  const favoriDugmesi = ogeOlustur('button', 'favori-dugmesi');
+  favoriDugmesi.type = 'button';
+  favoriDugmesi.dataset.dinozorId = dinozor.id;
+  favoriDugmesi.dataset.dinozorAdi = dinozor.ad;
+  favoriDugmesiniGuncelle(favoriDugmesi, favorideMi(dinozor.id), dinozor.ad);
+  ust.append(baslikAlani, favoriDugmesi);
+
+  // Fotoğraflar: canlandırma çizimi ve iskelet yan yana
+  const gorunumler = gorselGorunumleriniBul(dinozor);
+  const fotoBasliklari = gorunumler.length > 1 ? ['Canlandırma çizimi', 'İskelet fotoğrafı'] : ['İskelet fotoğrafı'];
+  const fotograflar = ogeOlustur('div', 'tur-fotograflar');
+  gorunumler.forEach((gorunum, gorunumSirasi) => {
+    fotograflar.append(turFotografiOlustur(dinozor, gorunum, fotoBasliklari[gorunumSirasi]));
+  });
+
+  // Kimlik fişi
+  const kimlik = ogeOlustur('section', 'kimlik-fisi');
+  kimlik.append(ogeOlustur('h2', '', 'Kimlik fişi'));
+  const kimlikListesi = ogeOlustur('dl', 'kimlik-listesi');
+  kimlikSatiriEkle(kimlikListesi, 'Dönem', dinozor.donem);
+  kimlikSatiriEkle(kimlikListesi, 'Yaşadığı zaman', dinozor.zaman);
+  kimlikSatiriEkle(kimlikListesi, 'Beslenme', dinozor.beslenme);
+  kimlikSatiriEkle(kimlikListesi, 'Uzunluk', `${sayiyiBicimlendir(dinozor.uzunlukMetre)} m (${dinozor.karsilastirma})`);
+  kimlikSatiriEkle(kimlikListesi, 'Ağırlık', dinozor.agirlik);
+  kimlikSatiriEkle(kimlikListesi, 'Fosil bölgesi', dinozor.bolge);
+  kimlikSatiriEkle(kimlikListesi, 'Grup', dinozor.grup);
+  kimlikSatiriEkle(kimlikListesi, 'Adlandırılma', dinozor.adlandirma);
+  kimlik.append(kimlikListesi);
+
+  // Saha notları: kısa özet ve ayrıntı paragrafları
+  const notlar = ogeOlustur('section', 'tur-notlar');
+  notlar.append(ogeOlustur('h2', '', 'Saha notları'), ogeOlustur('p', 'tur-ozet', dinozor.ozet));
+  (Array.isArray(dinozor.detay) ? dinozor.detay : []).forEach((paragraf) => {
+    notlar.append(ogeOlustur('p', '', paragraf));
+  });
+
+  const govde = ogeOlustur('div', 'tur-govde');
+  govde.append(notlar, kimlik);
+
+  // Önceki / sonraki tür (liste başa ve sona sarar)
+  const gezinme = ogeOlustur('nav', 'tur-gezinme');
+  gezinme.setAttribute('aria-label', 'Diğer türler');
+  const onceki = dinozorlar[(sira - 1 + dinozorlar.length) % dinozorlar.length];
+  const sonraki = dinozorlar[(sira + 1) % dinozorlar.length];
+  gezinme.append(turGezinmeBaglantisiOlustur(onceki, 'onceki'), turGezinmeBaglantisiOlustur(sonraki, 'sonraki'));
+
+  kapsayici.setAttribute('aria-busy', 'false');
+  kapsayici.replaceChildren(ust, fotograflar, govde, gezinme);
+}
+
+/** Adresteki ?id= değerine göre türü bulup çizer. "Tekrar dene" de bu fonksiyonu çağırır. */
+async function turVerisiniYukle() {
+  const kapsayici = document.getElementById('tur-detay');
+  durumMesajiGoster(kapsayici, 'yukleniyor', 'Yükleniyor... Kayıt fişi arşivden getiriliyor.');
+
+  try {
+    const dinozorlar = await dinozorlariGetir();
+    const arananId = new URLSearchParams(window.location.search).get('id');
+    const dinozor = dinozorlar.find((aday) => aday.id === arananId);
+
+    if (!dinozor) {
+      durumMesajiGoster(kapsayici, 'bos', 'Bu kayıt arşivde bulunamadı. Rehberden bir tür seçebilirsin.', {
+        metin: 'Rehbere dön',
+        calistir: () => { window.location.href = 'turler.html'; }
+      });
+      return;
+    }
+
+    turDetayiniCiz(kapsayici, dinozorlar, dinozor);
+  } catch (hata) {
+    console.error(hata);
+    durumMesajiGoster(kapsayici, 'hata', hataMesajiOlustur(hata), {
+      metin: 'Tekrar dene',
+      calistir: turVerisiniYukle
+    });
+  }
+}
+
+function turSayfasiniHazirla() {
+  favoriTiklamalariniDinle(document.getElementById('tur-detay'));
+  turVerisiniYukle();
+}
+
+
+/* ---------- 12. Başlatıcı ---------- */
 
 // Tema, sayfa yüklenir yüklenmez uygulanır (script "defer" ile yüklendiği için DOM hazırdır)
 temayiUygula(baslangicTemasiniBul());
@@ -795,6 +961,7 @@ function uygulamayiBaslat() {
   if (sayfa === 'ana-sayfa') anaSayfayiHazirla();
   if (sayfa === 'turler') rehberSayfasiniHazirla();
   if (sayfa === 'iletisim') iletisimSayfasiniHazirla();
+  if (sayfa === 'tur') turSayfasiniHazirla();
 }
 
 uygulamayiBaslat();
