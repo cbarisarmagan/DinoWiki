@@ -174,7 +174,7 @@ Uzunluk ve ağırlıklar yaklaşık değerlerdir ve popüler bilim kaynaklarınd
 | Cryolophosaurus | Jens Lallensack | CC BY-SA 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Cryolophosaurus_skeletal_mount.jpg) |
 | Staurikosaurus | Kabacchi | CC BY 2.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Staurikosaurus_pricei.jpg) |
 
-**Canlandırma çizimleri:** Kartlar yalnızca iskelet göstermesin diye her türe, canlının yaşarkenki tahmini görünümünü gösteren bir çizim de eklenmiştir (`img/…-canli.jpg`). Kartta önce çizim görünür; görselin sol üstündeki düğme iskelet fotoğrafıyla çizim arasında geçiş yapar. Film kareleri telif hakkıyla korunduğu için kullanılmamış, bunun yerine Wikimedia Commons'taki serbest lisanslı paleosanat çizimleri seçilmiştir. Çizimler de 16:10 oranına getirilmiş, kenarlar beyazla doldurulmuştur. İstisnalar Eoraptor ve Liliensternus çizimleridir: bu iki görsel proje sahibi tarafından eklenmiştir ve kaynakları belirtilmemiştir.
+**Canlandırma çizimleri:** Kartlar yalnızca iskelet göstermesin diye her türe, canlının yaşarkenki tahmini görünümünü gösteren bir çizim de eklenmiştir (`img/…-canli.jpg`). Kartta önce çizim görünür; görselin sol üstündeki düğme iskelet fotoğrafıyla çizim arasında geçiş yapar. Film kareleri telif hakkıyla korunduğu için kullanılmamış, bunun yerine Wikimedia Commons'taki serbest lisanslı paleosanat çizimleri seçilmiştir. Çizimler de 16:10 oranına getirilmiş, kenarlar beyazla doldurulmuştur. İstisnalar Eoraptor, Liliensternus ve Microraptor görselleridir: bu üç görsel proje sahibi tarafından eklenmiştir ve kaynakları belirtilmemiştir.
 
 | Dinozor | Çizer | Lisans | Kaynak |
 |---|---|---|---|
@@ -214,7 +214,7 @@ Uzunluk ve ağırlıklar yaklaşık değerlerdir ve popüler bilim kaynaklarınd
 | Camarasaurus | Connor Ashbridge | CC BY 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Camarasaurus_supremus_life_reconstruction.png) |
 | Giraffatitan | Connor Ashbridge | CC BY 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Giraffatitan_brancai.png) |
 | Mamenchisaurus | Connor Ashbridge | CC BY 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Mamenchisaurus_sanjiangensis.png) |
-| Microraptor | Durbed | CC BY-SA 3.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Microraptor_by_durbed.jpg) |
+| Microraptor | Proje sahibi tarafından eklendi (model fotoğrafı) | Kaynak belirtilmedi | – |
 | Liliensternus | Proje sahibi tarafından eklendi | Kaynak belirtilmedi | – |
 | Carcharodontosaurus | Fred Wierum | CC BY-SA 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Carcharodontosaurus.png) |
 | Amargasaurus | Fred Wierum | CC BY-SA 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Amargasaurus_Reconstruction_Fred_Wierum.png) |
