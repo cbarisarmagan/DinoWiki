@@ -12,7 +12,9 @@
 
 DinoWiki, Mezozoik Çağ'ın üç döneminde (Triyas, Jura, Kretase) yaşamış dinozorları tanıtan, çok sayfalı, duyarlı (responsive) ve etkileşimli bir rehber sitesidir. Ziyaretçi dinozorları adına göre arayabilir; döneme ve beslenme türüne göre süzebilir; beğendiklerini favorilerine ekleyebilir ve rehbere eklenmesini istediği yeni bir türü form aracılığıyla önerebilir.
 
-Site **hiçbir framework veya kütüphane kullanmadan**, yalnızca HTML5, CSS3 ve saf (vanilla) JavaScript ile yazılmıştır. Dışarıdan yalnızca Google Fonts (Fraunces ve Nunito Sans) kullanılmıştır.
+Site **hiçbir framework veya kütüphane kullanmadan**, yalnızca HTML5, CSS3 ve saf (vanilla) JavaScript ile yazılmıştır. Dışarıdan yalnızca Google Fonts (Caveat, Courier Prime ve Lora) kullanılmıştır.
+
+**Tasarım fikri:** Site, bir paleontoloğun **kazı defteri** gibi tasarlanmıştır: kareli kâğıt zemin, deftere bantla yapıştırılmış fotoğraflar, el yazısı başlıklar, daktilo yazısı etiketler, mühür şeklinde dönem/beslenme damgaları, cetvel görünümlü boyut çubuğu ve işaretleme kutucuğu (☐/☒) biçiminde filtreler.
 
 ## 2. Sayfalar
 
@@ -58,17 +60,18 @@ DinoWiki/
 | Gereksinim | Satır |
 |---|---|
 | Tek harici stil dosyası | Tüm sayfalar yalnızca `css/style.css` dosyasını kullanır (HTML satır 11) |
-| CSS değişkenleri (`:root`) | 18 (Orman/aydınlık tema), 54 (`:root.muze-modu`, karanlık tema) |
-| Flexbox | 284 (`.header-ic`), 358 (`.ana-nav`), 809 (`.filtre-paneli`), 581 (`.dino-kart`) |
-| CSS Grid | 444 (`.hero-ic`), 506 (`.donem-grid`), 575 (`.kart-grid`), 955 (`.iletisim-duzen`) |
-| En az 2 kırılma noktalı medya sorgusu | 1167 (tablet, 640px), 1197 (menü genişliği, 860px), 1227 (masaüstü, 1024px) |
-| Mobilde açılıp kapanan menü | 321 (`.menu-dugmesi`), 358 ve 376 (`.ana-nav`, `.menu-acik .ana-nav`) |
-| Transition / animasyon | `transition`: 98 ve sonrası birçok yerde; `@keyframes`: 1120 (`yukselerek-gel`), 1131 (`cubuk-dol`), 1140 (`don`, yükleniyor çarkı), 1146 (`nabiz`) |
-| `:hover` ve `:focus` durumları | 136, 146 (genel odak çerçevesi), 215 (butonlar), 593 (kart), 854 (`input:focus`) |
-| Ek: Görsel yüklenemezse yedek görünüm | 600 (`.dino-gorsel`, sabit `aspect-ratio`), 623 ve sonrası (`.gorsel-yok`) |
-| Ek: Fotoğraf sahibi/lisans notu | 624 (`.gorsel-kaynak`) |
-| Ek: Hareket azaltma tercihi | 1153 (`prefers-reduced-motion`) |
-| Ek: Canlandırma / iskelet geçiş düğmesi | 1271 (`.gorunum-dugmesi`) |
+| CSS değişkenleri (`:root`) | 22 (Orman/gündüz teması), 66 (`:root.muze-modu`, gece teması) |
+| Flexbox | 326 (`.header-ic`), 402 (`.ana-nav`), 985 (`.filtre-paneli`), 659 (`.dino-kart`) |
+| CSS Grid | 488 (`.hero-ic`), 571 (`.donem-grid`), 650 (`.kart-grid`), 1171 (`.iletisim-duzen`) |
+| En az 2 kırılma noktalı medya sorgusu | 1429 (tablet, 640px), 1460 (menü genişliği, 860px), 1490 (masaüstü, 1024px) |
+| Mobilde açılıp kapanan menü | 366 (`.menu-dugmesi`), 402 ve 419 (`.ana-nav`, `.menu-acik .ana-nav`) |
+| Transition / animasyon | `transition`: 121 ve sonrası birçok yerde; `@keyframes`: 1382 (`yukselerek-gel`), 1393 (`cubuk-dol`), 1402 (`don`, yükleniyor çarkı), 1408 (`nabiz`) |
+| `:hover` ve `:focus` durumları | 160, 170 (genel odak çerçevesi), 247 (butonlar), 681 (kart), 1050 (`input:focus`) |
+| Ek: Görsel yüklenemezse yedek görünüm | 706 (`.dino-gorsel`, sabit `aspect-ratio`), 733 ve sonrası (`.gorsel-yok`) |
+| Ek: Fotoğraf sahibi/lisans notu | 739 (`.gorsel-kaynak`) |
+| Ek: Hareket azaltma tercihi | 1415 (`prefers-reduced-motion`) |
+| Ek: Canlandırma / iskelet geçiş düğmesi | 768 (`.gorunum-dugmesi`) |
+| Ek: CSS sayacıyla kart numarası (`KAYIT No. 01`) | 654 (`counter-reset`), 820 (`counter()`) |
 
 ### JavaScript – DOM ve olaylar (`js/app.js`)
 
@@ -178,12 +181,13 @@ Uzunluklar yaklaşık değerlerdir ve popüler bilim kaynaklarındaki ortalama t
 
 ## 7. Yapay zekâ kullanım beyanı
 
-> *Taslak – kendi kullanımına göre düzenle.*
-
 Bu projede **Claude (Anthropic)** yapay zekâ aracından yararlanılmıştır:
 
 - **Fikir aşaması:** Proje konusu seçilirken farklı konu önerileri alındı; DinoWiki konusu tarafımdan seçildi.
 - **Kod:** Sayfa yapısı, `css/style.css` ve `js/app.js` dosyalarının ilk sürümü, tarafımdan hazırlanan ayrıntılı bir istem (gereksinim listesi) doğrultusunda yapay zekâ ile oluşturuldu.
-- **Görseller:** Uygun lisanslı fotoğrafların Wikimedia Commons'ta bulunması, indirilmesi ve kart oranına getirilmesi yapay zekâ yardımıyla yapıldı.
-- **Veri:** `data.json` içindeki dinozor bilgilerinin ilk metinleri yapay zekâ ile yazıldı;(https://en.wikipedia.org/wiki/Dinosaur) ile karşılaştırıldı.
+- **Görseller:** Uygun lisanslı iskelet fotoğraflarının Wikimedia Commons'ta bulunması, indirilmesi ve kart oranına getirilmesi yapay zekâ yardımıyla yapıldı.
+- **Canlandırma çizimleri ve geçiş düğmesi:** Kartlara canlandırma çizimi eklenmesi ve iskelet/çizim geçiş düğmesi fikri ile çizimlerin seçimi bana aittir; düğmenin kodu ve çizimlerin hazırlanması yapay zekâ yardımıyla yapıldı.
+- **Veri:** `data.json` içindeki dinozor bilgilerinin ilk metinleri yapay zekâ ile yazıldı; [Wikipedia – Dinosaur](https://en.wikipedia.org/wiki/Dinosaur) ile karşılaştırıldı.
 - **Benim katkım:**site fikrinin bulunması ,görsellerin seçilmesi, renk ve metin düzenlemeleri, eklediğin/değiştirdiğin özellikler, test, GitHub ve yayına alma.
+
+Kodun tamamını okudum, her bölümün ne yaptığını anlıyorum ve gerekirse açıklayabilirim.
