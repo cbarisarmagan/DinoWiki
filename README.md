@@ -49,10 +49,10 @@ DinoWiki/
 | Gereksinim | Dosya ve satır |
 |---|---|
 | En az 3 ayrı sayfa | `index.html`, `turler.html`, `iletisim.html` |
-| Tüm sayfalarda ortak gezinme menüsü | Her üç HTML dosyasında, satır 17–47 (`<header>` + `<nav>`) |
-| Anlamsal etiketler (`header`, `nav`, `main`, `section`, `article`, `footer`) | `index.html` 17 (header), 35 (nav), 49 (main), 50/85/120 (section), 93/101/109 (article), 131 (footer). Dinozor kartları JS'de `<article>` olarak oluşturulur (`js/app.js` 318) |
+| Tüm sayfalarda ortak gezinme menüsü | Her üç HTML dosyasında, satır 18–48 (`<header>` + `<nav>`) |
+| Anlamsal etiketler (`header`, `nav`, `main`, `section`, `article`, `footer`) | `index.html` 18 (header), 36 (nav), 50 (main), 51/86/121 (section), 94/102/110 (article), 132 (footer). Dinozor kartları JS'de `<article>` olarak oluşturulur (`js/app.js` 318) |
 | Meta viewport etiketi | Her üç HTML dosyasında satır 5 |
-| Doğrulama nitelikleri olan form | `iletisim.html` 61–126: `required`, `type="email"` (73), `minlength`/`maxlength` (66, 84, 105) |
+| Doğrulama nitelikleri olan form | `iletisim.html` 62–127: `required`, `type="email"` (74), `minlength`/`maxlength` (67, 85, 106) |
 | Görsellerde anlamlı alt metni | Dinozor görselleri JS ile oluşturulur: `js/app.js` 305 (alt metni `data.json`'daki `gorselAciklama` ve `canlandirmaAciklama` alanlarından gelir, örn. "Carnegie Doğa Tarihi Müzesi'nde sergilenen Tyrannosaurus rex iskeleti"). Logodaki dekoratif SVG `aria-hidden="true"` ile gizlenmiştir. |
 
 ### CSS (`css/style.css`)
