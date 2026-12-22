@@ -21,7 +21,7 @@ Site **hiçbir framework veya kütüphane kullanmadan**, yalnızca HTML5, CSS3 v
 | Sayfa | Açıklama |
 |---|---|
 | `index.html` – Ana Sayfa | Giriş bölümü; toplam tür, favori sayısı ve en uzun dinozoru gösteren özet kartı; Triyas/Jura/Kretase dönem kartları (her birinde o dönemdeki tür sayısı ve rehberi o döneme göre süzülmüş açan bağlantı); `data.json`'dan çekilen 3 öne çıkan dinozor. |
-| `turler.html` – Dinozor Rehberi | `data.json`'daki 18 dinozorun kart listesi; anlık isim araması; dönem ve beslenme filtreleri; "Sadece Favorilerim" filtresi; sonuç sayısı; boş sonuç ve hata durumları. `turler.html?donem=Jura` gibi adreslerle açıldığında filtre otomatik seçilir. |
+| `turler.html` – Dinozor Rehberi | `data.json`'daki 38 dinozorun kart listesi; anlık isim araması; dönem ve beslenme filtreleri; "Sadece Favorilerim" filtresi; sonuç sayısı; boş sonuç ve hata durumları. `turler.html?donem=Jura` gibi adreslerle açıldığında filtre otomatik seçilir. |
 | `iletisim.html` – Yeni Tür Öner | Ad Soyad, E-posta, Önerilen Dinozor Adı, Dönem, Açıklama ve onay kutusundan oluşan doğrulamalı form. Hatalar alanın altında gösterilir; yazılanlar taslak olarak otomatik saklanır. |
 
 **Klasör yapısı**
@@ -114,13 +114,13 @@ DinoWiki/
 
 ## 4. Veri kaynağı
 
-Tüm dinozor bilgileri projedeki **`data.json`** dosyasındadır (18 tür). Her kayıtta şu alanlar vardır:
+Tüm dinozor bilgileri projedeki **`data.json`** dosyasındadır (38 tür). Her kayıtta şu alanlar vardır:
 
 `id`, `ad`, `donem`, `zaman`, `beslenme`, `uzunlukMetre`, `karsilastirma`, `bolge`, `gorsel`, `gorselAciklama`, `gorselKaynak`, `gorselBaglanti`, `canlandirma`, `canlandirmaAciklama`, `canlandirmaKaynak`, `canlandirmaBaglanti`, `ozet`
 
 Uzunluklar yaklaşık değerlerdir ve popüler bilim kaynaklarındaki ortalama tahminlere dayanır.
 
-**Fotoğraflar:** `img/` klasöründeki 18 iskelet fotoğrafı, ilgili Wikipedia maddelerinde kullanılan ana görsellerdir ve **Wikimedia Commons**'tan alınmıştır. Görseller kart oranına (16:10) sığdırılmak için yeniden boyutlandırılmış, boş kalan kenarlar görselin bulanık hâli veya beyazla doldurulmuştur. Her kartın köşesinde fotoğrafın yazarı ve lisansı yazar (lisansların istediği atıf); tam liste aşağıdadır. Görsel yüklenemezse kart, dinozorun baş harfini gösteren yedek bir görünüm kullanır.
+**Fotoğraflar:** `img/` klasöründeki 38 iskelet fotoğrafı, ilgili Wikipedia maddelerinde kullanılan ana görsellerdir ve **Wikimedia Commons**'tan alınmıştır. Görseller kart oranına (16:10) sığdırılmak için yeniden boyutlandırılmış, boş kalan kenarlar görselin bulanık hâli veya beyazla doldurulmuştur. Her kartın köşesinde fotoğrafın yazarı ve lisansı yazar (lisansların istediği atıf); tam liste aşağıdadır. Görsel yüklenemezse kart, dinozorun baş harfini gösteren yedek bir görünüm kullanır.
 
 | Dinozor | Fotoğraf sahibi | Lisans | Kaynak |
 |---|---|---|---|
@@ -142,8 +142,28 @@ Uzunluklar yaklaşık değerlerdir ve popüler bilim kaynaklarındaki ortalama t
 | Plateosaurus | FunkMonk | CC BY-SA 3.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Plateosaurus_Skelett_2.jpg) |
 | Eoraptor | Rjcastillo | CC BY-SA 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Eoraptor_Lunensis_20250105.jpg) |
 | Herrerasaurus | ★Kumiko★ | CC BY-SA 2.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Herrerasaurus_skeleton.jpg) |
+| Giganotosaurus | Jonathan Chen | CC BY-SA 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Giganotosaurus_at_Fernbank.jpg) |
+| Carnotaurus | Packa | CC BY-SA 3.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Carnotaurus,_Chlup%C3%A1%C4%8D_Museum,_Prague-2.jpg) |
+| Pachycephalosaurus | IJReid | CC BY 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Pachycephalosaurus_wyomingensis_ROM.jpg) |
+| Therizinosaurus | Yuya Tamai | CC BY 2.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Therizinosaurus_arms.jpg) |
+| Deinonychus | AbstractionBlue | CC BY 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Deinonychus_cast.jpg) |
+| Utahraptor | Jaren Wilkey | CC BY-SA 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:BYU_Utahraptor_skeletal_mount.jpg) |
+| Baryonyx | ★Kumiko★ | CC BY-SA 2.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Baryonyx_walkeri_mount_NMNS.jpg) |
+| Edmontosaurus | MCDinosaurhunter | CC BY-SA 3.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Edmontosaurus_Family_Clean.png) |
+| Styracosaurus | LittleLazyLass | CC BY-SA 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:StyracosaurCMN2.jpg) |
+| Protoceratops | Tadek Kurpaski | CC BY 2.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Andrewsi.jpg) |
+| Argentinosaurus | Sellers ve ark. | CC BY 2.5 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Argentinosaurus_skeleton,_PLoS_ONE.png) |
+| Apatosaurus | AbstractionBlue | CC BY-SA 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Apatosaurus_louisae_-_CM.jpg) |
+| Dilophosaurus | Eduard Solà | CC BY-SA 3.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:DilophosaurusROM1.JPG) |
+| Compsognathus | Zach Tirrell | CC BY-SA 2.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Compy.jpg) |
+| Kentrosaurus | LoKiLeCh | CC BY 3.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Berlin_Naturkundemuseum_Dino_Eingangshalle.jpg) |
+| Camarasaurus | James St. John | CC BY 2.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Camarasaurus_lentus_Carnegie.jpg) |
+| Giraffatitan | Shadowgate | CC BY 2.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Museum_f%C3%BCr_Naturkunde_(36556352434).jpg) |
+| Mamenchisaurus | Zhangzhugang | CC BY-SA 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Zigong_Dinosaur_Museum_Mamenchisaurus_hochuanensis.jpg) |
+| Microraptor | Hone ve ark. | CC BY 2.5 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Microraptor_gui_holotype.png) |
+| Liliensternus | Ghedoghedo | CC BY-SA 3.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Liliensternus_liliensterni.JPG) |
 
-**Canlandırma çizimleri:** Kartlar yalnızca iskelet göstermesin diye her türe, canlının yaşarkenki tahmini görünümünü gösteren bir çizim de eklenmiştir (`img/…-canli.jpg`). Kartta önce çizim görünür; görselin sol üstündeki düğme iskelet fotoğrafıyla çizim arasında geçiş yapar. Film kareleri telif hakkıyla korunduğu için kullanılmamış, bunun yerine Wikimedia Commons'taki serbest lisanslı paleosanat çizimleri seçilmiştir. Çizimler de 16:10 oranına getirilmiş, kenarlar beyazla doldurulmuştur.
+**Canlandırma çizimleri:** Kartlar yalnızca iskelet göstermesin diye her türe, canlının yaşarkenki tahmini görünümünü gösteren bir çizim de eklenmiştir (`img/…-canli.jpg`). Kartta önce çizim görünür; görselin sol üstündeki düğme iskelet fotoğrafıyla çizim arasında geçiş yapar. Film kareleri telif hakkıyla korunduğu için kullanılmamış, bunun yerine Wikimedia Commons'taki serbest lisanslı paleosanat çizimleri seçilmiştir. Çizimler de 16:10 oranına getirilmiş, kenarlar beyazla doldurulmuştur. Tek istisna Eoraptor çizimidir: bu görsel proje sahibi tarafından eklenmiştir ve kaynağı belirtilmemiştir.
 
 | Dinozor | Çizer | Lisans | Kaynak |
 |---|---|---|---|
@@ -163,8 +183,28 @@ Uzunluklar yaklaşık değerlerdir ve popüler bilim kaynaklarındaki ortalama t
 | Oviraptor | PaleoNeolitic | CC BY 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Oviraptor_Restoration.png) |
 | Coelophysis | Jeff Martz / NPS | Kamu malı | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Coelophysis_Jeff_Martz.jpg) |
 | Plateosaurus | DBCLS | CC BY 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:202010_Plateosaurus_engelhardti.png) |
-| Eoraptor | Conty | CC BY 3.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Eoraptor_resto._01.png) |
+| Eoraptor | Proje sahibi tarafından eklendi | Kaynak belirtilmedi | – |
 | Herrerasaurus | Fred Wierum | CC BY-SA 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Herrerasaurus_ischigualastensis_Illustration.jpg) |
+| Giganotosaurus | Durbed | CC BY-SA 3.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Giganotosaurus_carolinii_by_durbed.jpg) |
+| Carnotaurus | Fred Wierum | CC BY-SA 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Carnotaurus_Reconstruction_(2022).png) |
+| Pachycephalosaurus | Fred Wierum | CC BY 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Pachycephalosaurus_Reconstruction.jpg) |
+| Therizinosaurus | PaleoNeolitic | CC BY 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Therizinosaurus_Restoration.png) |
+| Deinonychus | Fred Wierum | CC BY-SA 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Deinonychus_Restoration.png) |
+| Utahraptor | Fred Wierum | CC BY-SA 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Utahraptor_Restoration.png) |
+| Baryonyx | Connor Ashbridge | CC BY-SA 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Life_reconstruction_of_Baryonyx_walkeri.png) |
+| Edmontosaurus | Connor Ashbridge | CC BY 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Edmontosaurus_annectens.png) |
+| Styracosaurus | Connor Ashbridge | CC BY 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Styracosaurus_albertensis.png) |
+| Protoceratops | PaleoNeolitic | CC BY 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Protoceratops_andrewsi_Restoration.png) |
+| Argentinosaurus | Nobu Tamura | CC BY 3.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Argentinosaurus_BW.jpg) |
+| Apatosaurus | Connor Ashbridge | CC BY 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Apatosaurus_louisae.png) |
+| Dilophosaurus | Connor Ashbridge | CC BY 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Life_reconstruction_of_Dilophosaurus_wetherilli.png) |
+| Compsognathus | Conty | CC BY-SA 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Compsognathus_Conty.png) |
+| Kentrosaurus | Connor Ashbridge | CC BY-SA 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Kentrosaurus_aethiopicus.png) |
+| Camarasaurus | Connor Ashbridge | CC BY 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Camarasaurus_supremus_life_reconstruction.png) |
+| Giraffatitan | Connor Ashbridge | CC BY 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Giraffatitan_brancai.png) |
+| Mamenchisaurus | Connor Ashbridge | CC BY 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Mamenchisaurus_sanjiangensis.png) |
+| Microraptor | Durbed | CC BY-SA 3.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Microraptor_by_durbed.jpg) |
+| Liliensternus | ABelov2014 | CC BY-SA 3.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Liliensternus_abelov2014.jpg) |
 
 ## 5. Yerelde çalıştırma
 
