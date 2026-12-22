@@ -163,7 +163,7 @@ Uzunluklar yaklaşık değerlerdir ve popüler bilim kaynaklarındaki ortalama t
 | Microraptor | Hone ve ark. | CC BY 2.5 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Microraptor_gui_holotype.png) |
 | Liliensternus | Ghedoghedo | CC BY-SA 3.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Liliensternus_liliensterni.JPG) |
 
-**Canlandırma çizimleri:** Kartlar yalnızca iskelet göstermesin diye her türe, canlının yaşarkenki tahmini görünümünü gösteren bir çizim de eklenmiştir (`img/…-canli.jpg`). Kartta önce çizim görünür; görselin sol üstündeki düğme iskelet fotoğrafıyla çizim arasında geçiş yapar. Film kareleri telif hakkıyla korunduğu için kullanılmamış, bunun yerine Wikimedia Commons'taki serbest lisanslı paleosanat çizimleri seçilmiştir. Çizimler de 16:10 oranına getirilmiş, kenarlar beyazla doldurulmuştur. Tek istisna Eoraptor çizimidir: bu görsel proje sahibi tarafından eklenmiştir ve kaynağı belirtilmemiştir.
+**Canlandırma çizimleri:** Kartlar yalnızca iskelet göstermesin diye her türe, canlının yaşarkenki tahmini görünümünü gösteren bir çizim de eklenmiştir (`img/…-canli.jpg`). Kartta önce çizim görünür; görselin sol üstündeki düğme iskelet fotoğrafıyla çizim arasında geçiş yapar. Film kareleri telif hakkıyla korunduğu için kullanılmamış, bunun yerine Wikimedia Commons'taki serbest lisanslı paleosanat çizimleri seçilmiştir. Çizimler de 16:10 oranına getirilmiş, kenarlar beyazla doldurulmuştur. İstisnalar Eoraptor ve Liliensternus çizimleridir: bu iki görsel proje sahibi tarafından eklenmiştir ve kaynakları belirtilmemiştir.
 
 | Dinozor | Çizer | Lisans | Kaynak |
 |---|---|---|---|
@@ -198,13 +198,13 @@ Uzunluklar yaklaşık değerlerdir ve popüler bilim kaynaklarındaki ortalama t
 | Argentinosaurus | Nobu Tamura | CC BY 3.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Argentinosaurus_BW.jpg) |
 | Apatosaurus | Connor Ashbridge | CC BY 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Apatosaurus_louisae.png) |
 | Dilophosaurus | Connor Ashbridge | CC BY 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Life_reconstruction_of_Dilophosaurus_wetherilli.png) |
-| Compsognathus | Conty | CC BY-SA 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Compsognathus_Conty.png) |
+| Compsognathus | Nobu Tamura | CC BY 2.5 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Compsognathus_BW.jpg) |
 | Kentrosaurus | Connor Ashbridge | CC BY-SA 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Kentrosaurus_aethiopicus.png) |
 | Camarasaurus | Connor Ashbridge | CC BY 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Camarasaurus_supremus_life_reconstruction.png) |
 | Giraffatitan | Connor Ashbridge | CC BY 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Giraffatitan_brancai.png) |
 | Mamenchisaurus | Connor Ashbridge | CC BY 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Mamenchisaurus_sanjiangensis.png) |
 | Microraptor | Durbed | CC BY-SA 3.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Microraptor_by_durbed.jpg) |
-| Liliensternus | ABelov2014 | CC BY-SA 3.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Liliensternus_abelov2014.jpg) |
+| Liliensternus | Proje sahibi tarafından eklendi | Kaynak belirtilmedi | – |
 
 ## 5. Yerelde çalıştırma
 
