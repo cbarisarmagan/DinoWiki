@@ -3,17 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="DinoWiki: seçilen dinozorun ayrıntılı kayıt fişi.">
+  <meta name="description" content="DinoWiki tür kaydı: seçilen dinozorun görselleri, kimlik bilgileri ve ayrıntılı notları.">
   <title>DinoWiki | Tür Kaydı</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Courier+Prime:wght@400;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <script src="js/app.js" defer></script>
   <link rel="icon" type="image/png" href="img/favicon.png">
+  <meta name="theme-color" content="#0b0d12">
 </head>
 <body data-sayfa="tur">
   <a class="icerige-atla" href="#ana-icerik">İçeriğe atla</a>
+  <div class="kaydirma-cubugu" aria-hidden="true"></div>
 
   <header class="site-header">
     <div class="kapsayici header-ic">
@@ -36,19 +38,22 @@
       <nav class="ana-nav" id="ana-menu" aria-label="Ana menü">
         <ul class="nav-liste">
           <li><a href="index.html" class="nav-baglanti">Ana Sayfa</a></li>
-          <li><a href="turler.html" class="nav-baglanti aktif" aria-current="page">Dinozor Rehberi</a></li>
+          <li><a href="turler.html" class="nav-baglanti aktif" aria-current="page">Rehber</a></li>
+          <li><a href="donemler.html" class="nav-baglanti">Dönemler</a></li>
+          <li><a href="zaman.html" class="nav-baglanti">Zaman Çizelgesi</a></li>
+          <li><a href="karsilastir.html" class="nav-baglanti">Karşılaştır</a></li>
           <li><a href="iletisim.html" class="nav-baglanti">Tür Öner</a></li>
         </ul>
         <button class="tema-dugmesi" type="button" aria-pressed="false">
-          <span class="tema-ikon" aria-hidden="true">🏛️</span>
-          <span class="tema-yazi">Müze Modu</span>
+          <span class="tema-ikon" aria-hidden="true">☀️</span>
+          <span class="tema-yazi">Işıkları Aç</span>
         </button>
       </nav>
     </div>
   </header>
 
   <main id="ana-icerik">
-    <section class="sayfa-basligi" aria-label="Sayfa yolu">
+    <section class="sayfa-basligi sayfa-basligi-dar" aria-label="Sayfa yolu">
       <div class="kapsayici">
         <a class="geri-baglanti" href="turler.html"><span aria-hidden="true">←</span> Rehbere dön</a>
       </div>
@@ -59,12 +64,34 @@
         <article class="tur-detay" id="tur-detay" aria-live="polite"></article>
       </div>
     </section>
+
+    <section class="bolum bolum-vurgulu" aria-labelledby="benzer-baslik" id="benzer-bolumu" hidden>
+      <div class="kapsayici">
+        <header class="bolum-basligi">
+          <p class="ust-baslik">Aynı salondan</p>
+          <h2 id="benzer-baslik">Aynı dönemde yaşayanlar</h2>
+        </header>
+        <div class="mini-grid" id="benzer-liste"></div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
     <div class="kapsayici footer-ic">
-      <p><strong>DinoWiki</strong> · CEN303 Web Mobil Programlama Final Projesi</p>
-      <p>© 2026 Cihangir Barış Armağan · Bilgiler eğitim amaçlıdır.</p>
+      <div class="footer-tanitim">
+        <p class="footer-logo">Dino<strong>Wiki</strong></p>
+        <p>Mezozoik Çağ'ın dinozorlarını tanıtan gece müzesi. CEN303 Web Mobil Programlama final projesi.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Alt menü">
+        <ul>
+          <li><a href="turler.html">Dinozor Rehberi</a></li>
+          <li><a href="donemler.html">Dönemler</a></li>
+          <li><a href="zaman.html">Zaman Çizelgesi</a></li>
+          <li><a href="karsilastir.html">Karşılaştır</a></li>
+          <li><a href="iletisim.html">Tür Öner</a></li>
+        </ul>
+      </nav>
+      <p class="footer-telif">© 2026 Cihangir Barış Armağan · Bilgiler eğitim amaçlıdır.</p>
     </div>
   </footer>
 </body>

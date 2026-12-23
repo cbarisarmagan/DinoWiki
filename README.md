@@ -10,19 +10,24 @@
 
 ## 1. Sitenin amacı
 
-DinoWiki, Mezozoik Çağ'ın üç döneminde (Triyas, Jura, Kretase) yaşamış dinozorları tanıtan, çok sayfalı, duyarlı (responsive) ve etkileşimli bir rehber sitesidir. Ziyaretçi dinozorları adına göre arayabilir; döneme ve beslenme türüne göre süzebilir; beğendiklerini favorilerine ekleyebilir ve rehbere eklenmesini istediği yeni bir türü form aracılığıyla önerebilir.
+DinoWiki, Mezozoik Çağ'ın üç döneminde (Triyas, Jura, Kretase) yaşamış dinozorları tanıtan, çok sayfalı, duyarlı (responsive) ve etkileşimli bir rehber sitesidir. Ziyaretçi dinozorları adına göre arayabilir; döneme ve beslenme türüne göre süzüp sıralayabilir; beğendiklerini favorilerine ekleyebilir; dönemleri okuyabilir; türleri bir zaman çizelgesinde görebilir; iki türü yan yana karşılaştırabilir ve rehbere eklenmesini istediği yeni bir türü form aracılığıyla önerebilir.
 
-Site **hiçbir framework veya kütüphane kullanmadan**, yalnızca HTML5, CSS3 ve saf (vanilla) JavaScript ile yazılmıştır. Dışarıdan yalnızca Google Fonts (Caveat, Courier Prime ve Lora) kullanılmıştır.
+Site **hiçbir framework veya kütüphane kullanmadan**, yalnızca HTML5, CSS3 ve saf (vanilla) JavaScript ile yazılmıştır. Dışarıdan yalnızca Google Fonts (Cormorant Garamond, Cinzel ve Source Sans 3) kullanılmıştır.
 
-**Tasarım fikri:** Site, bir paleontoloğun **kazı defteri** gibi tasarlanmıştır: kareli kâğıt zemin, deftere bantla yapıştırılmış fotoğraflar, el yazısı başlıklar, daktilo yazısı etiketler, mühür şeklinde dönem/beslenme damgaları, cetvel görünümlü boyut çubuğu ve işaretleme kutucuğu (☐/☒) biçiminde filtreler.
+**Tasarım fikri:** Site, kapanış saatinden sonra gezilen bir doğa tarihi müzesi, yani bir **gece müzesi** gibi tasarlanmıştır: koyu salon, spot ışığı altında duran sergi panoları (görseller açık renkli, aydınlatılmış bir pano üzerinde durur), pirinç plakaları andıran altın renkli küçük başlıklar ve her dönem için ayrı bir renk (Triyas kiremit, Jura yeşil, Kretase mavi). Üst menüdeki "Işıkları Aç" düğmesi aynı tasarımın açık renkli gündüz modunu açar.
+
+**Animasyonlar ve geçişler:** Sayfalar arası geçişte eski sayfa solarken yenisi belirir (CSS `@view-transition`); bölümler ve kartlar ekrana girdikçe sırayla belirir (`IntersectionObserver` + CSS animasyonu); ana sayfadaki vitrin birkaç saniyede bir yumuşak geçişle tür değiştirir; spot ışığı fare imlecini izler; istatistikler sıfırdan sayarak yazılır; boyut ve zaman çubukları soldan dolar; sayfanın üstünde kaydırma ilerleme çubuğu vardır. İşletim sisteminde "hareketi azalt" tercihi açıksa bu animasyonların hepsi kapatılır.
 
 ## 2. Sayfalar
 
 | Sayfa | Açıklama |
 |---|---|
-| `index.html` – Ana Sayfa | Giriş bölümü; toplam tür, favori sayısı ve en uzun dinozoru gösteren özet kartı; Triyas/Jura/Kretase dönem kartları (her birinde o dönemdeki tür sayısı ve rehberi o döneme göre süzülmüş açan bağlantı); `data.json`'dan çekilen 3 öne çıkan dinozor. |
-| `turler.html` – Dinozor Rehberi | `data.json`'daki 60 dinozorun kart listesi; anlık isim araması; dönem ve beslenme filtreleri; "Sadece Favorilerim" filtresi; sonuç sayısı; boş sonuç ve hata durumları. `turler.html?donem=Jura` gibi adreslerle açıldığında filtre otomatik seçilir. |
-| `tur.html` – Tür Kaydı | Rehberdeki bir kartın adına tıklanınca açılan ayrıntı sayfası (`tur.html?id=tyrannosaurus`). Seçilen türün canlandırma çizimi ve iskelet fotoğrafı yan yana, kimlik fişi (dönem, zaman, beslenme, uzunluk, ağırlık, fosil bölgesi, grup, adlandırılma, adının anlamı), ayrıntılı "saha notları", favori düğmesi ve önceki/sonraki tür bağlantıları. İçerik `data.json`'dan JS ile oluşturulur; geçersiz `id` için "kayıt bulunamadı" mesajı gösterilir. |
+| `index.html` – Ana Sayfa | Giriş bölümü ve türlerin sırayla göründüğü vitrin; toplam tür, favori sayısı ve en uzun dinozoru gösteren istatistik şeridi; Triyas/Jura/Kretase dönem kartları; `data.json`'dan çekilen 3 öne çıkan dinozor; veriden hesaplanan "Rehberin En'leri" (en uzun, en kısa, en eski, en son yaşayan tür); diğer sayfalara giden "müze planı". |
+| `turler.html` – Dinozor Rehberi | `data.json`'daki 60 dinozorun kart listesi; anlık isim araması; dönem ve beslenme filtreleri; sıralama (ada, uzunluğa, yaşadığı zamana göre); "Sadece Favorilerim" filtresi; sonuç sayısı; boş sonuç ve hata durumları. `turler.html?donem=Jura` gibi adreslerle açıldığında filtre otomatik seçilir. |
+| `tur.html` – Tür Kaydı | Rehberdeki bir kartın adına tıklanınca açılan ayrıntı sayfası (`tur.html?id=tyrannosaurus`). Seçilen türün canlandırma çizimi ve iskelet fotoğrafı yan yana, kimlik fişi (dönem, zaman, beslenme, uzunluk, ağırlık, fosil bölgesi, grup, adlandırılma, adının anlamı), ayrıntılı "saha notları", favori ve karşılaştır düğmeleri, önceki/sonraki tür bağlantıları ve aynı dönemde yaşamış dört tür. İçerik `data.json`'dan JS ile oluşturulur; geçersiz `id` için "kayıt bulunamadı" mesajı gösterilir. |
+| `donemler.html` – Dönemler | Triyas, Jura ve Kretase için ayrı "salonlar": dönemin iklimi, kıtaların durumu, bitki örtüsü ve nasıl sona erdiğini anlatan metin, dönem künyesi ve o döneme ait rehberdeki türlerin (eskiden yeniye sıralı) küçük kartları. Sonunda dinozorların kuşlarla süren soyunu anlatan kısa bir bölüm. |
+| `zaman.html` – Zaman Çizelgesi | Rehberdeki her türün yaşadığı zaman aralığını 252–66 milyon yıl ölçeğinde çubuklarla gösteren çizelge. Çubukların konumu `data.json`'daki `zaman` metninden JS ile hesaplanır; beslenme türüne göre süzülebilir. |
+| `karsilastir.html` – Karşılaştır | İki dinozor seçilir; yan yana sergi kartları, bir insan ve bir otobüsle aynı ölçekte uzunluk çubukları, satır satır künye tablosu ve veriden üretilen sonuç cümleleri gösterilir. Seçim adres çubuğuna yazılır (`karsilastir.html?a=velociraptor&b=argentinosaurus`). |
 | `iletisim.html` – Yeni Tür Öner | Ad Soyad, E-posta, Önerilen Dinozor Adı, Dönem, Açıklama ve onay kutusundan oluşan doğrulamalı form. Hatalar alanın altında gösterilir; yazılanlar taslak olarak otomatik saklanır. |
 
 **Klasör yapısı**
@@ -32,6 +37,9 @@ DinoWiki/
 ├── index.html
 ├── turler.html
 ├── tur.html
+├── donemler.html
+├── zaman.html
+├── karsilastir.html
 ├── iletisim.html
 ├── data.json
 ├── README.md
@@ -50,71 +58,78 @@ DinoWiki/
 
 | Gereksinim | Dosya ve satır |
 |---|---|
-| En az 3 ayrı sayfa | `index.html`, `turler.html`, `iletisim.html` ve ek olarak `tur.html` (tür ayrıntı sayfası) |
-| Tüm sayfalarda ortak gezinme menüsü | Dört HTML dosyasının hepsinde, satır 18–48 (`<header>` + `<nav>`) |
-| Anlamsal etiketler (`header`, `nav`, `main`, `section`, `article`, `footer`) | `index.html` 18 (header), 36 (nav), 50 (main), 51/86/121 (section), 94/102/110 (article), 132 (footer). Dinozor kartları JS'de `<article>` olarak oluşturulur (`js/app.js` 318) |
-| Meta viewport etiketi | Dört HTML dosyasının hepsinde satır 5 |
-| Doğrulama nitelikleri olan form | `iletisim.html` 62–127: `required`, `type="email"` (74), `minlength`/`maxlength` (67, 85, 106) |
-| Görsellerde anlamlı alt metni | Dinozor görselleri JS ile oluşturulur: `js/app.js` 305 (alt metni `data.json`'daki `gorselAciklama` ve `canlandirmaAciklama` alanlarından gelir, örn. "Carnegie Doğa Tarihi Müzesi'nde sergilenen Tyrannosaurus rex iskeleti"). Logodaki dekoratif SVG `aria-hidden="true"` ile gizlenmiştir. |
+| En az 3 ayrı sayfa | 7 sayfa: `index.html`, `turler.html`, `tur.html`, `donemler.html`, `zaman.html`, `karsilastir.html`, `iletisim.html` |
+| Tüm sayfalarda ortak gezinme menüsü | Yedi HTML dosyasının hepsinde, satır 20–53 (`<header>` + `<nav>`) |
+| Anlamsal etiketler (`header`, `nav`, `main`, `section`, `article`, `footer`) | `index.html` 20 (header), 38 (nav), 55 (main), 56/100/136/147/158 (section), 109/117/125 (article), 190 (footer). Dinozor kartları JS'de `<article>` olarak oluşturulur (`js/app.js` 479) |
+| Meta viewport etiketi | Yedi HTML dosyasının hepsinde satır 5 |
+| Doğrulama nitelikleri olan form | `iletisim.html` 67–132: `required`, `type="email"` (79), `minlength`/`maxlength` (72, 90, 111) |
+| Görsellerde anlamlı alt metni | Dinozor görselleri JS ile oluşturulur: `js/app.js` 466 (alt metni `data.json`'daki `gorselAciklama` ve `canlandirmaAciklama` alanlarından gelir, örn. "Carnegie Doğa Tarihi Müzesi'nde sergilenen Tyrannosaurus rex iskeleti"). Adı hemen yanında yazan küçük kart görselleri süs sayıldığı için boş `alt` alır (418). Logodaki dekoratif SVG `aria-hidden="true"` ile gizlenmiştir. |
 
 ### CSS (`css/style.css`)
 
 | Gereksinim | Satır |
 |---|---|
 | Tek harici stil dosyası | Tüm sayfalar yalnızca `css/style.css` dosyasını kullanır (HTML satır 11) |
-| CSS değişkenleri (`:root`) | 23 (Orman/gündüz teması), 67 (`:root.muze-modu`, gece teması) |
-| Flexbox | 327 (`.header-ic`), 403 (`.ana-nav`), 986 (`.filtre-paneli`), 660 (`.dino-kart`) |
-| CSS Grid | 489 (`.hero-ic`), 572 (`.donem-grid`), 651 (`.kart-grid`), 1172 (`.iletisim-duzen`), 1595 (`.tur-fotograflar`) |
-| En az 2 kırılma noktalı medya sorgusu | 1430 (tablet, 640px), 1461 (menü genişliği, 860px), 1491 (masaüstü, 1024px), 1715 (tür sayfası, 760px) |
-| Mobilde açılıp kapanan menü | 367 (`.menu-dugmesi`), 403 ve 420 (`.ana-nav`, `.menu-acik .ana-nav`) |
-| Transition / animasyon | `transition`: 122 ve sonrası birçok yerde; `@keyframes`: 1383 (`yukselerek-gel`), 1394 (`cubuk-dol`), 1403 (`don`, yükleniyor çarkı), 1409 (`nabiz`) |
-| `:hover` ve `:focus` durumları | 161, 171 (genel odak çerçevesi), 248 (butonlar), 682 (kart), 1051 (`input:focus`) |
-| Ek: Görsel yüklenemezse yedek görünüm | 707 (`.dino-gorsel`, sabit `aspect-ratio`), 734 ve sonrası (`.gorsel-yok`) |
-| Ek: Fotoğraf sahibi/lisans notu | 740 (`.gorsel-kaynak`) |
-| Ek: Hareket azaltma tercihi | 1416 (`prefers-reduced-motion`) |
-| Ek: Canlandırma / iskelet geçiş düğmesi | 769 (`.gorunum-dugmesi`) |
-| Ek: CSS sayacıyla kart numarası (`KAYIT No. 01`) | 655 (`counter-reset`), 821 (`counter()`) |
-| Ek: Tür ayrıntı sayfası stilleri | 1563 (`.tur-detay`), 1651 (`.kimlik-fisi`) |
+| CSS değişkenleri (`:root`) | 29 (gece modu, varsayılan), 75 (`:root.gunduz-modu`, gündüz modu) |
+| Flexbox | 359 (`.header-ic`), 431 (`.ana-nav`), 1397 (`.filtre-paneli`), 1096 (`.dino-kart`), 1334 (`.mini-kart`) |
+| CSS Grid | 673 (`.hero-ic`), 937 (`.donem-grid`), 1091 (`.kart-grid`), 1584 (`.iletisim-duzen`), 1770 (`.tur-fotograflar`), 2074 (`.zaman-satir`), 2187 (`.duello`) |
+| En az 2 kırılma noktalı medya sorgusu | 2422 (tablet, 640px), 2474 (iki sütunlu düzenler, 760px), 2524 (masaüstü, 1024px) |
+| Mobilde açılıp kapanan menü | 399 (`.menu-dugmesi`), 431 ve 447 (`.ana-nav`, `.menu-acik .ana-nav`); çizgilerin çarpıya dönüşmesi 426 |
+| Transition / animasyon | `transition`: 131 ve sonrası birçok yerde; `@keyframes`: 260 (`yukselerek-gel`), 294 (`sayfa-giris`), 302 (`don`, yükleniyor çarkı), 306 (`nabiz`), 311 (`cubuk-dol`), 316 (`isik-titre`), 325 (`toz-suzul`), 330 (`salla`), 335 (`parla`) |
+| `:hover` ve `:focus` durumları | 175, 192 (genel odak çerçevesi), 529 (butonlar), 1106 (kart), 1439 (`input:focus`) |
+| Ek: Sayfalar arası geçiş animasyonu | 274 (`@view-transition`), 278 (`::view-transition-old/new`) |
+| Ek: Ekrana girince beliren öğeler | 251 (`.js .belir`, `.gorundu`); sınıfları JS ekler (`js/app.js` 189) |
+| Ek: Vitrin (sırayla değişen sergi) | 713 (`.vitrin`), 751 (`.vitrin-kare`, `.etkin`) |
+| Ek: Görsel yüklenemezse yedek görünüm | 1114 (`.dino-gorsel`, sabit `aspect-ratio`), 1144 ve sonrası (`.gorsel-yok`) |
+| Ek: Fotoğraf sahibi/lisans notu | 1166 (`.gorsel-kaynak`) |
+| Ek: Canlandırma / iskelet geçiş düğmesi | 1189 (`.gorunum-dugmesi`) |
+| Ek: Yeni sayfaların stilleri | 1734 (tür kaydı), 1903 (dönemler), 1999 (zaman çizelgesi), 2159 (karşılaştır) |
+| Ek: Hareket azaltma tercihi | 2609 (`prefers-reduced-motion`) |
 
 ### JavaScript – DOM ve olaylar (`js/app.js`)
 
 | Gereksinim | Satır |
 |---|---|
 | Harici .js dosyası, satır içi olay yok | Tüm HTML dosyalarında `<script src="js/app.js" defer>`; hiçbir HTML'de `onclick`/`onsubmit` yoktur |
-| `addEventListener` ile en az 3 farklı olay | `click` 124, 146, 152, 206, 254, 348, 583 · `input` 577, 733 · `submit` 755 · `change` 742 · `focusout` 747 · `keydown` 156 · `error` 329 |
-| Diziden `createElement` ile dinamik öğe oluşturma | 35 (`ogeOlustur` yardımcı fonksiyonu), 317 (`dinozorKartiOlustur`) |
-| Arama / filtreleme | 519 (`dinozorlariFiltrele`), 571 (`rehberOlaylariniBagla`) |
-| `classList` ile görünüm değiştirme | 110, 141, 192, 495, 502, 680 (tema, mobil menü, favori düğmesi, aktif filtreler, hatalı alan) |
+| `addEventListener` ile en az 3 farklı olay | `click` 140, 162, 168, 317, 365, 509, 646, 869, 1387, 1631, 1636 · `input` 863, 1025 · `change` 892, 1034, 1628 · `submit` 1047, 1629 · `focusout` 666, 1039 · `keydown` 172 · `scroll` 231 · `pointermove` 245 · `error` 420, 490, 1109 |
+| Diziden `createElement` ile dinamik öğe oluşturma | 54 (`ogeOlustur` yardımcı fonksiyonu), 478 (`dinozorKartiOlustur`), 408 (`miniKartOlustur`), 1341 (`zamanSatiriOlustur`), 1524 (`karsilastirmayiCiz`, tablo ve çubuklar) |
+| Arama / filtreleme | 803 (`dinozorlariFiltrele`), 769 (`dinozorlariSirala`), 857 (`rehberOlaylariniBagla`); zaman çizelgesi filtresi 1367 |
+| `classList` ile görünüm değiştirme | 126 (tema), 157 (mobil menü), 205 (ekrana girince belirme), 224 (üst bölüm), 303 (favori düğmesi), 636 (vitrin), 779 (aktif filtreler), 972 (hatalı alan) |
+| Ek: `IntersectionObserver` ile giriş animasyonu | 189 (`belirmeyeEkle`) |
+| Ek: Kaydırma ilerleme çubuğu ve spot ışığı | 215 (`kaydirmaEfektleriniHazirla`), 241 (`heroIsiginiHazirla`), 253 (`sayiyiSaydir`) |
+| Ek: Zamanlayıcıyla değişen vitrin | 591 (`vitriniHazirla`, `setInterval`) |
 
 ### JavaScript – veri
 
 | Gereksinim | Satır |
 |---|---|
-| `fetch` + `async/await` ile `data.json` okuma | 222 (`dinozorlariGetir`) |
-| Ek: Adres parametresiyle (`tur.html?id=...`) ayrıntı sayfası | 842 (`turDetayiniCiz`), 918 (`turVerisiniYukle`, `URLSearchParams`); kart başlığındaki bağlantı 792 (`turBasligiOlustur`) |
-| Yükleniyor ve hata durumlarının gösterilmesi | 240 (`durumMesajiGoster`), 263 (`hataMesajiOlustur`), 442 ve 618 (sayfa yükleyicileri, "Tekrar dene" düğmesi) |
-| `localStorage` kullanımı | 61/71 (okuma-yazma yardımcıları); tema 120; favoriler 167–190; form taslağı 697–722 |
+| `fetch` + `async/await` ile `data.json` okuma | 333 (`dinozorlariGetir`) |
+| Yükleniyor ve hata durumlarının gösterilmesi | 351 (`durumMesajiGoster`), 374 (`hataMesajiOlustur`); sayfa yükleyicileri ve "Tekrar dene" düğmesi: 708, 910, 1236, 1273, 1397, 1598 |
+| `localStorage` kullanımı | 80/90 (okuma-yazma yardımcıları); tema 136; favoriler 278–300; form taslağı 989–1013 |
+| Ek: Adres parametreleri (`URLSearchParams`) | Rehber filtresi 791; tür kaydı 1236 (`tur.html?id=...`); karşılaştırma 1598 ve 1531 (`?a=...&b=...`) |
+| Ek: Veriden hesaplanan içerik | 386 (`zamanAraliginiBul`: metinden zaman aralığı), 671 (`rekorlariCiz`), 1418 (`agirligiKgOlarakBul`), 1487 (`sonucCumleleriniOlustur`) |
 
 ### JavaScript – form
 
 | Gereksinim | Satır |
 |---|---|
-| Gönderimde JS doğrulaması (`preventDefault`) | 755–756 |
-| Hata mesajının ilgili alanın yanında gösterilmesi | 642 (`alanHatasiniBul`), 677 (`alanHatasiniGoster`, alanın altındaki `<p>` öğesine yazar) |
-| Başarılı gönderimde geri bildirim | 769 (teşekkür mesajı), ardından form sıfırlanır |
+| Gönderimde JS doğrulaması (`preventDefault`) | 1047–1048 |
+| Hata mesajının ilgili alanın yanında gösterilmesi | 934 (`alanHatasiniBul`), 969 (`alanHatasiniGoster`, alanın altındaki `<p>` öğesine yazar) |
+| Başarılı gönderimde geri bildirim | 1061 (teşekkür mesajı), ardından form sıfırlanır |
 
 ### Güvenli kodlama
 
 | Gereksinim | Açıklama |
 |---|---|
-| Kullanıcı girdisi `textContent` ile yazılır | Projede hiçbir yerde `innerHTML` kullanılmaz. Form teşekkür mesajı (769), hata mesajları (677) ve tüm kart metinleri `textContent` ile atanır. |
+| Kullanıcı girdisi `textContent` ile yazılır | Projede hiçbir yerde `innerHTML` kullanılmaz. Form teşekkür mesajı (1061), hata mesajları (969) ve tüm kart, tablo ve çizelge metinleri `textContent` ile atanır. Adres çubuğundan gelen `id`, `a`, `b` değerleri yalnızca veri dizisinde aranır; sayfaya yazılmaz. |
 | API anahtarı | Dış API kullanılmadı; veri projedeki `data.json` dosyasından okunur, dolayısıyla gizlenecek anahtar yoktur. |
 
 ### Kod yönetimi
 
 - Düzenli klasör yapısı: `css/`, `js/`, `img/`
 - Değişken ve fonksiyon adları Türkçe ve açıklayıcıdır (`dinozorKartiOlustur`, `favoriDurumunuDegistir`, `alanHatasiniGoster` vb.)
-- `js/app.js` bölümlere ayrılmıştır: sabitler, yardımcılar, tema, menü, favoriler, veri, kartlar, ana sayfa, rehber, form, başlatıcı
+- `js/app.js` 16 bölüme ayrılmıştır: sabitler, yardımcılar, tema, menü, hareket efektleri, favoriler, veri, kartlar, ana sayfa, rehber, form, tür kaydı, dönemler, zaman çizelgesi, karşılaştırma, başlatıcı
+- `css/style.css` 18 bölüme ayrılmıştır; dosyanın başında içindekiler listesi vardır
 
 ## 4. Veri kaynağı
 
@@ -265,8 +280,11 @@ Uzunluk ve ağırlıklar yaklaşık değerlerdir ve popüler bilim kaynaklarınd
 | Ana Sayfa | ![Ana sayfa masaüstü](img/ekran/ana-sayfa-masaustu.png) | ![Ana sayfa telefon](img/ekran/ana-sayfa-telefon.png) |
 | Dinozor Rehberi | ![Rehber masaüstü](img/ekran/rehber-masaustu.png) | ![Rehber telefon](img/ekran/rehber-telefon.png) |
 | Tür Kaydı | ![Tür kaydı masaüstü](img/ekran/tur-kaydi-masaustu.png) | ![Tür kaydı telefon](img/ekran/tur-kaydi-telefon.png) |
+| Dönemler | ![Dönemler masaüstü](img/ekran/donemler-masaustu.png) | ![Dönemler telefon](img/ekran/donemler-telefon.png) |
+| Zaman Çizelgesi | ![Zaman çizelgesi masaüstü](img/ekran/zaman-masaustu.png) | ![Zaman çizelgesi telefon](img/ekran/zaman-telefon.png) |
+| Karşılaştır | ![Karşılaştır masaüstü](img/ekran/karsilastir-masaustu.png) | ![Karşılaştır telefon](img/ekran/karsilastir-telefon.png) |
 | Tür Öner | ![Form masaüstü](img/ekran/form-masaustu.png) | ![Form telefon](img/ekran/form-telefon.png) |
-| Müze (karanlık) modu | ![Karanlık mod](img/ekran/muze-modu.png) | |
+| Gündüz modu (ışıklar açık) | ![Gündüz modu](img/ekran/gunduz-modu.png) | |
 
 ## 7. Yapay zekâ kullanım beyanı
 

@@ -7,13 +7,15 @@
   <title>DinoWiki | Ana Sayfa</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Courier+Prime:wght@400;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <script src="js/app.js" defer></script>
   <link rel="icon" type="image/png" href="img/favicon.png">
+  <meta name="theme-color" content="#0b0d12">
 </head>
 <body data-sayfa="ana-sayfa">
   <a class="icerige-atla" href="#ana-icerik">İçeriğe atla</a>
+  <div class="kaydirma-cubugu" aria-hidden="true"></div>
 
   <header class="site-header">
     <div class="kapsayici header-ic">
@@ -36,12 +38,15 @@
       <nav class="ana-nav" id="ana-menu" aria-label="Ana menü">
         <ul class="nav-liste">
           <li><a href="index.html" class="nav-baglanti aktif" aria-current="page">Ana Sayfa</a></li>
-          <li><a href="turler.html" class="nav-baglanti">Dinozor Rehberi</a></li>
+          <li><a href="turler.html" class="nav-baglanti">Rehber</a></li>
+          <li><a href="donemler.html" class="nav-baglanti">Dönemler</a></li>
+          <li><a href="zaman.html" class="nav-baglanti">Zaman Çizelgesi</a></li>
+          <li><a href="karsilastir.html" class="nav-baglanti">Karşılaştır</a></li>
           <li><a href="iletisim.html" class="nav-baglanti">Tür Öner</a></li>
         </ul>
         <button class="tema-dugmesi" type="button" aria-pressed="false">
-          <span class="tema-ikon" aria-hidden="true">🏛️</span>
-          <span class="tema-yazi">Müze Modu</span>
+          <span class="tema-ikon" aria-hidden="true">☀️</span>
+          <span class="tema-yazi">Işıkları Aç</span>
         </button>
       </nav>
     </div>
@@ -49,70 +54,80 @@
 
   <main id="ana-icerik">
     <section class="hero" aria-labelledby="hero-baslik">
+      <div class="hero-isik" aria-hidden="true"></div>
       <div class="kapsayici hero-ic">
         <div class="hero-metin">
           <p class="ust-baslik">Mezozoik Çağ · 252–66 milyon yıl önce</p>
-          <h1 id="hero-baslik">Dünyaya 186 milyon yıl hükmeden devleri tanı.</h1>
+          <h1 id="hero-baslik">Işıklar söndü. <em>Devler uyanıyor.</em></h1>
           <p class="hero-aciklama">
-            DinoWiki; Triyas, Jura ve Kretase dönemlerinde yaşamış dinozorları boyutları,
-            beslenme biçimleri ve yaşadıkları bölgelerle birlikte tanıtan küçük bir rehber.
-            Beğendiklerini favorilerine ekle, yeni bir tür öner.
+            DinoWiki, kapanış saatinden sonra gezilen bir doğa tarihi müzesi gibi tasarlandı.
+            Triyas, Jura ve Kretase dönemlerinde yaşamış dinozorları boyutları, beslenme biçimleri
+            ve bulundukları bölgelerle tanı; beğendiklerini favorilerine ekle, ikisini yan yana karşılaştır.
           </p>
           <div class="hero-butonlar">
             <a href="turler.html" class="buton buton-ana">Rehberi Keşfet</a>
-            <a href="iletisim.html" class="buton buton-ikincil">Yeni Tür Öner</a>
+            <a href="zaman.html" class="buton buton-ikincil">Zaman Çizelgesi</a>
           </div>
         </div>
 
-        <aside class="istatistik-kart" aria-label="Rehber özeti">
-          <ul class="istatistik-liste">
-            <li>
-              <span class="istatistik-sayi" id="toplam-tur">…</span>
-              <span class="istatistik-etiket">Rehberdeki tür</span>
-            </li>
-            <li>
-              <span class="istatistik-sayi" id="favori-sayisi">0</span>
-              <span class="istatistik-etiket">Favori dinozorun</span>
-            </li>
-            <li>
-              <span class="istatistik-sayi" id="en-uzun-tur">…</span>
-              <span class="istatistik-etiket" id="en-uzun-etiket">Rehberin en uzunu</span>
-            </li>
-          </ul>
-        </aside>
+        <div class="vitrin" id="vitrin" aria-label="Öne çıkan sergiler" aria-live="off">
+          <p class="vitrin-bekleme">Sergi salonu aydınlatılıyor…</p>
+        </div>
+      </div>
+
+      <div class="kapsayici">
+        <ul class="istatistik-liste" aria-label="Rehber özeti">
+          <li>
+            <span class="istatistik-sayi" id="toplam-tur">…</span>
+            <span class="istatistik-etiket">Rehberdeki tür</span>
+          </li>
+          <li>
+            <span class="istatistik-sayi" id="favori-sayisi">0</span>
+            <span class="istatistik-etiket">Favori dinozorun</span>
+          </li>
+          <li>
+            <span class="istatistik-sayi" id="en-uzun-tur">…</span>
+            <span class="istatistik-etiket" id="en-uzun-etiket">Rehberin en uzunu</span>
+          </li>
+          <li>
+            <span class="istatistik-sayi">186</span>
+            <span class="istatistik-etiket">Milyon yıllık hükümdarlık</span>
+          </li>
+        </ul>
       </div>
     </section>
 
     <section class="bolum" aria-labelledby="donemler-baslik">
       <div class="kapsayici">
-        <header class="bolum-basligi">
+        <header class="bolum-basligi" data-belir>
+          <p class="ust-baslik">Üç salon</p>
           <h2 id="donemler-baslik">Mezozoik'in Üç Dönemi</h2>
           <p>Dinozorlar tek bir zamanda yaşamadı. Stegosaurus ile Tyrannosaurus arasındaki zaman farkı, Tyrannosaurus ile bizim aramızdakinden daha fazla.</p>
         </header>
 
         <div class="donem-grid">
-          <article class="donem-kart donem-triyas">
+          <article class="donem-kart donem-triyas" data-belir>
             <p class="donem-zaman">252–201 milyon yıl önce</p>
             <h3>Triyas</h3>
             <p>İlk dinozorların ortaya çıktığı dönem. Kıtalar Pangea adlı tek bir süper kıtada birleşikti ve iklim sıcak, kurak geçiyordu.</p>
             <p class="donem-sayi" data-donem-sayi="Triyas">Türler sayılıyor…</p>
-            <a href="turler.html?donem=Triyas" class="donem-baglanti">Triyas türlerini gör <span aria-hidden="true">→</span></a>
+            <a href="donemler.html#triyas" class="donem-baglanti">Triyas salonuna gir <span aria-hidden="true">→</span></a>
           </article>
 
-          <article class="donem-kart donem-jura">
+          <article class="donem-kart donem-jura" data-belir>
             <p class="donem-zaman">201–145 milyon yıl önce</p>
             <h3>Jura</h3>
             <p>Pangea'nın bölünmeye başladığı dönem. Nemli iklimde ormanlar genişledi ve uzun boyunlu dev otçullar yayıldı.</p>
             <p class="donem-sayi" data-donem-sayi="Jura">Türler sayılıyor…</p>
-            <a href="turler.html?donem=Jura" class="donem-baglanti">Jura türlerini gör <span aria-hidden="true">→</span></a>
+            <a href="donemler.html#jura" class="donem-baglanti">Jura salonuna gir <span aria-hidden="true">→</span></a>
           </article>
 
-          <article class="donem-kart donem-kretase">
+          <article class="donem-kart donem-kretase" data-belir>
             <p class="donem-zaman">145–66 milyon yıl önce</p>
             <h3>Kretase</h3>
             <p>Çiçekli bitkilerin ortaya çıktığı, en tanınmış dinozorların yaşadığı ve bir asteroit çarpmasıyla sona eren dönem.</p>
             <p class="donem-sayi" data-donem-sayi="Kretase">Türler sayılıyor…</p>
-            <a href="turler.html?donem=Kretase" class="donem-baglanti">Kretase türlerini gör <span aria-hidden="true">→</span></a>
+            <a href="donemler.html#kretase" class="donem-baglanti">Kretase salonuna gir <span aria-hidden="true">→</span></a>
           </article>
         </div>
       </div>
@@ -120,19 +135,74 @@
 
     <section class="bolum bolum-vurgulu" aria-labelledby="one-cikan-baslik">
       <div class="kapsayici">
-        <header class="bolum-basligi">
+        <header class="bolum-basligi" data-belir>
+          <p class="ust-baslik">Ana salon</p>
           <h2 id="one-cikan-baslik">Öne Çıkan Dinozorlar</h2>
           <p>Herkesin tanıdığı üç ikon. Tamamı için <a href="turler.html">Dinozor Rehberi</a>'ne göz at.</p>
         </header>
         <div class="kart-grid" id="one-cikan-liste" aria-live="polite"></div>
       </div>
     </section>
+
+    <section class="bolum" aria-labelledby="rekor-baslik">
+      <div class="kapsayici">
+        <header class="bolum-basligi" data-belir>
+          <p class="ust-baslik">Rekorlar vitrini</p>
+          <h2 id="rekor-baslik">Rehberin En'leri</h2>
+          <p>Bu liste elle yazılmadı: rehberdeki türler arasından JavaScript ile hesaplanıyor. Yeni tür eklendikçe kendiliğinden güncellenir.</p>
+        </header>
+        <div class="rekor-grid" id="rekor-listesi" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="bolum bolum-vurgulu" aria-labelledby="gezi-baslik">
+      <div class="kapsayici">
+        <header class="bolum-basligi" data-belir>
+          <p class="ust-baslik">Müze planı</p>
+          <h2 id="gezi-baslik">Geziye nereden başlamak istersin?</h2>
+        </header>
+        <div class="gezi-grid">
+          <a class="gezi-kart" href="turler.html" data-belir>
+            <span class="gezi-ikon" aria-hidden="true">🦖</span>
+            <h3>Dinozor Rehberi</h3>
+            <p>Tüm türleri ara, döneme ve beslenmeye göre süz, sırala.</p>
+          </a>
+          <a class="gezi-kart" href="donemler.html" data-belir>
+            <span class="gezi-ikon" aria-hidden="true">🌋</span>
+            <h3>Dönemler</h3>
+            <p>Triyas, Jura ve Kretase'de iklim, kıtalar ve yaşam nasıldı?</p>
+          </a>
+          <a class="gezi-kart" href="zaman.html" data-belir>
+            <span class="gezi-ikon" aria-hidden="true">⏳</span>
+            <h3>Zaman Çizelgesi</h3>
+            <p>Hangi dinozor ne zaman yaşadı? 186 milyon yılı tek şeritte gör.</p>
+          </a>
+          <a class="gezi-kart" href="karsilastir.html" data-belir>
+            <span class="gezi-ikon" aria-hidden="true">⚖️</span>
+            <h3>Karşılaştır</h3>
+            <p>İki dinozoru seç; boyutlarını, ağırlıklarını ve dönemlerini yan yana koy.</p>
+          </a>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
     <div class="kapsayici footer-ic">
-      <p><strong>DinoWiki</strong> · CEN303 Web Mobil Programlama Final Projesi</p>
-      <p>© 2026 Cihangir Barış Armağan · Bilgiler eğitim amaçlıdır.</p>
+      <div class="footer-tanitim">
+        <p class="footer-logo">Dino<strong>Wiki</strong></p>
+        <p>Mezozoik Çağ'ın dinozorlarını tanıtan gece müzesi. CEN303 Web Mobil Programlama final projesi.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Alt menü">
+        <ul>
+          <li><a href="turler.html">Dinozor Rehberi</a></li>
+          <li><a href="donemler.html">Dönemler</a></li>
+          <li><a href="zaman.html">Zaman Çizelgesi</a></li>
+          <li><a href="karsilastir.html">Karşılaştır</a></li>
+          <li><a href="iletisim.html">Tür Öner</a></li>
+        </ul>
+      </nav>
+      <p class="footer-telif">© 2026 Cihangir Barış Armağan · Bilgiler eğitim amaçlıdır.</p>
     </div>
   </footer>
 </body>

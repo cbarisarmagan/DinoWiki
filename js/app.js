@@ -9,6 +9,10 @@
 
 'use strict';
 
+// Giriş animasyonları içeriği yalnızca JavaScript çalışıyorsa gizler (CSS'te ".js .belir")
+document.documentElement.classList.add('js');
+const hareketAzaltilsin = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 /* ---------- 1. Sabitler ---------- */
 const VERI_DOSYASI = 'data.json';
 
@@ -18,9 +22,24 @@ const DEPOLAMA_ANAHTARLARI = {
   formTaslagi: 'dinowiki-form-taslagi'
 };
 
-const TEMALAR = { orman: 'orman', muze: 'muze' };
+const TEMALAR = { gece: 'gece', gunduz: 'gunduz' };
 
 const ONE_CIKAN_DINOZOR_IDLERI = ['tyrannosaurus', 'triceratops', 'brachiosaurus'];
+const VITRIN_DINOZOR_IDLERI = ['tyrannosaurus', 'spinosaurus', 'triceratops', 'stegosaurus', 'velociraptor', 'brachiosaurus'];
+const VITRIN_SURESI_MS = 4500;
+
+// Mezozoik Çağ'ın sınırları (milyon yıl önce); zaman çizelgesinin ölçeği bunlara göre kurulur
+const MEZOZOIK = { baslangic: 252, bitis: 66 };
+const DONEM_SINIRLARI = [
+  { ad: 'Triyas', baslangic: 252, bitis: 201 },
+  { ad: 'Jura', baslangic: 201, bitis: 145 },
+  { ad: 'Kretase', baslangic: 145, bitis: 66 }
+];
+const ZAMAN_ISARETLERI = [250, 225, 200, 175, 150, 125, 100, 75];
+
+// Karşılaştırma sayfasındaki ölçek çiziminde kullanılan tanıdık boyutlar
+const INSAN_BOYU_METRE = 1.8;
+const OTOBUS_UZUNLUGU_METRE = 12;
 
 const GECERLI_DONEMLER = ['Triyas', 'Jura', 'Kretase'];
 const GECERLI_BESLENMELER = ['Etçil', 'Otçul', 'Hepçil'];
@@ -93,28 +112,25 @@ function anlikBildirimGoster(mesaj) {
 }
 
 
-/* ---------- 3. Tema (Orman / Müze modu) ---------- */
+/* ---------- 3. Tema (Gece müzesi / Gündüz modu) ---------- */
 
-/** Kayıtlı temayı döndürür; kayıt yoksa işletim sisteminin tercihine bakar. */
+/** Kayıtlı temayı döndürür; kayıt yoksa müzenin varsayılanı olan gece modunu seçer. */
 function baslangicTemasiniBul() {
   const kayitliTema = depodanOku(DEPOLAMA_ANAHTARLARI.tema, null);
-  if (kayitliTema === TEMALAR.orman || kayitliTema === TEMALAR.muze) return kayitliTema;
-
-  const karanlikTercihEdiliyor = window.matchMedia('(prefers-color-scheme: dark)').matches;
-  return karanlikTercihEdiliyor ? TEMALAR.muze : TEMALAR.orman;
+  return kayitliTema === TEMALAR.gunduz ? TEMALAR.gunduz : TEMALAR.gece;
 }
 
 /** Temayı classList ile uygular ve tema düğmesinin metnini günceller. */
 function temayiUygula(tema) {
-  const muzeModuAcik = tema === TEMALAR.muze;
-  document.documentElement.classList.toggle('muze-modu', muzeModuAcik);
+  const isiklarAcik = tema === TEMALAR.gunduz;
+  document.documentElement.classList.toggle('gunduz-modu', isiklarAcik);
 
   const temaDugmesi = document.querySelector('.tema-dugmesi');
   if (!temaDugmesi) return;
 
-  temaDugmesi.setAttribute('aria-pressed', String(muzeModuAcik));
-  temaDugmesi.querySelector('.tema-ikon').textContent = muzeModuAcik ? '🌿' : '🏛️';
-  temaDugmesi.querySelector('.tema-yazi').textContent = muzeModuAcik ? 'Orman Modu' : 'Müze Modu';
+  temaDugmesi.setAttribute('aria-pressed', String(isiklarAcik));
+  temaDugmesi.querySelector('.tema-ikon').textContent = isiklarAcik ? '🌙' : '☀️';
+  temaDugmesi.querySelector('.tema-yazi').textContent = isiklarAcik ? 'Işıkları Kapat' : 'Işıkları Aç';
 }
 
 function temaDugmesiniHazirla() {
@@ -122,8 +138,8 @@ function temaDugmesiniHazirla() {
   if (!temaDugmesi) return;
 
   temaDugmesi.addEventListener('click', () => {
-    const muzeModuAcik = document.documentElement.classList.contains('muze-modu');
-    const yeniTema = muzeModuAcik ? TEMALAR.orman : TEMALAR.muze;
+    const isiklarAcik = document.documentElement.classList.contains('gunduz-modu');
+    const yeniTema = isiklarAcik ? TEMALAR.gece : TEMALAR.gunduz;
     temayiUygula(yeniTema);
     depoyaYaz(DEPOLAMA_ANAHTARLARI.tema, yeniTema);
   });
@@ -162,7 +178,102 @@ function mobilMenuyuHazirla() {
 }
 
 
-/* ---------- 5. Favoriler (localStorage) ---------- */
+/* ---------- 5. Hareket ve geçiş efektleri ---------- */
+
+let belirmeGozlemcisi = null;
+
+/**
+ * Verilen öğeleri, ekrana girdiklerinde "gorundu" sınıfı alacak şekilde izlemeye alır.
+ * Asıl animasyon CSS'tedir; JavaScript yalnızca sınıfı ve sıralı gecikmeyi ayarlar.
+ */
+function belirmeyeEkle(ogeler) {
+  const liste = Array.from(ogeler);
+  liste.forEach((oge) => oge.classList.add('belir'));
+
+  if (hareketAzaltilsin || !('IntersectionObserver' in window)) {
+    liste.forEach((oge) => oge.classList.add('gorundu'));
+    return;
+  }
+
+  if (!belirmeGozlemcisi) {
+    belirmeGozlemcisi = new IntersectionObserver((girdiler) => {
+      // Aynı anda ekrana giren öğeler sırayla belirsin diye her birine küçük bir gecikme verilir
+      girdiler
+        .filter((girdi) => girdi.isIntersecting)
+        .forEach((girdi, sira) => {
+          girdi.target.style.setProperty('--belirme-gecikmesi', `${Math.min(sira, 8) * 70}ms`);
+          girdi.target.classList.add('gorundu');
+          belirmeGozlemcisi.unobserve(girdi.target);
+        });
+    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.05 });
+  }
+
+  liste.forEach((oge) => belirmeGozlemcisi.observe(oge));
+}
+
+/** Sayfa kaydırıldıkça üst bölümü küçültür ve en üstteki ilerleme çubuğunu doldurur. */
+function kaydirmaEfektleriniHazirla() {
+  const ustBolum = document.querySelector('.site-header');
+  const ilerlemeCubugu = document.querySelector('.kaydirma-cubugu');
+  let kareBekleniyor = false;
+
+  const guncelle = () => {
+    kareBekleniyor = false;
+    const kaydirilan = window.scrollY;
+    const toplam = document.documentElement.scrollHeight - window.innerHeight;
+    if (ustBolum) ustBolum.classList.toggle('kaydirildi', kaydirilan > 12);
+    if (ilerlemeCubugu) {
+      ilerlemeCubugu.style.transform = `scaleX(${toplam > 0 ? Math.min(1, kaydirilan / toplam) : 0})`;
+    }
+  };
+
+  // scroll olayı çok sık tetiklenir; hesap her kare için en fazla bir kez yapılır
+  window.addEventListener('scroll', () => {
+    if (kareBekleniyor) return;
+    kareBekleniyor = true;
+    requestAnimationFrame(guncelle);
+  }, { passive: true });
+
+  guncelle();
+}
+
+/** Ana sayfadaki spot ışığı, fare imlecini takip eder (konum CSS değişkenlerine yazılır). */
+function heroIsiginiHazirla() {
+  const hero = document.querySelector('.hero');
+  if (!hero || hareketAzaltilsin) return;
+
+  hero.addEventListener('pointermove', (olay) => {
+    const kutu = hero.getBoundingClientRect();
+    hero.style.setProperty('--isik-x', `${((olay.clientX - kutu.left) / kutu.width) * 100}%`);
+    hero.style.setProperty('--isik-y', `${((olay.clientY - kutu.top) / kutu.height) * 100}%`);
+  });
+}
+
+/** Bir sayıyı sıfırdan hedef değere doğru sayarak yazar (ör. 0 → 60). */
+function sayiyiSaydir(oge, hedef, sonEk = '') {
+  if (!oge) return;
+  if (hareketAzaltilsin) {
+    oge.textContent = `${sayiyiBicimlendir(hedef)}${sonEk}`;
+    return;
+  }
+
+  const SURE_MS = 900;
+  const tamSayiMi = Number.isInteger(hedef);
+  const baslangicAni = performance.now();
+
+  const kareCiz = (simdi) => {
+    const ilerleme = Math.min(1, (simdi - baslangicAni) / SURE_MS);
+    const yumusatilmis = 1 - Math.pow(1 - ilerleme, 3);
+    const deger = hedef * yumusatilmis;
+    oge.textContent = `${sayiyiBicimlendir(tamSayiMi ? Math.round(deger) : deger)}${sonEk}`;
+    if (ilerleme < 1) requestAnimationFrame(kareCiz);
+  };
+
+  requestAnimationFrame(kareCiz);
+}
+
+
+/* ---------- 6. Favoriler (localStorage) ---------- */
 
 function favorileriGetir() {
   const favoriler = depodanOku(DEPOLAMA_ANAHTARLARI.favoriler, []);
@@ -217,7 +328,7 @@ function favoriTiklamalariniDinle(kartKapsayici, degisinceCalistir) {
 }
 
 
-/* ---------- 6. Veri çekme (fetch + async/await) ---------- */
+/* ---------- 7. Veri çekme (fetch + async/await) ---------- */
 
 async function dinozorlariGetir() {
   if (dinozorOnbellegi) return dinozorOnbellegi;
@@ -269,7 +380,57 @@ function hataMesajiOlustur(hata) {
 }
 
 
-/* ---------- 7. Dinozor kartı oluşturma ---------- */
+/* ---------- 8. Dinozor kartı ve ortak parçalar ---------- */
+
+/** "72–68 milyon yıl önce" gibi bir metinden başlangıç ve bitişi (milyon yıl önce) sayı olarak çıkarır. */
+function zamanAraliginiBul(dinozor) {
+  const sayilar = (dinozor.zaman.match(/\d+(?:[.,]\d+)?/g) || []).map((sayi) => Number(sayi.replace(',', '.')));
+  if (sayilar.length === 0) return null;
+
+  const baslangic = Math.max(...sayilar);
+  const bitis = Math.min(...sayilar);
+  return { baslangic, bitis, orta: (baslangic + bitis) / 2 };
+}
+
+/** Dönem ve beslenme etiketlerini (renkli plakalar) liste olarak oluşturur. */
+function etiketListesiOlustur(dinozor) {
+  const etiketler = ogeOlustur('ul', 'etiket-listesi');
+  etiketler.setAttribute('aria-label', 'Özellikler');
+  [dinozor.donem, dinozor.beslenme].forEach((ozellik) => {
+    const etiketOgesi = ogeOlustur('li');
+    etiketOgesi.append(ogeOlustur('span', `etiket etiket-${sinifAdinaCevir(ozellik)}`, ozellik));
+    etiketler.append(etiketOgesi);
+  });
+  return etiketler;
+}
+
+/** Küçük sergi kartı: görsel, ad ve tek satırlık bilgi. Tıklanınca türün kaydına gider. */
+function miniKartOlustur(dinozor, altBilgi = '') {
+  const kart = ogeOlustur('a', 'mini-kart');
+  kart.href = turAdresiOlustur(dinozor.id);
+
+  const gorselAlani = ogeOlustur('span', 'mini-gorsel');
+  gorselAlani.dataset.basHarf = dinozor.ad.charAt(0);
+  const gorsel = document.createElement('img');
+  gorsel.loading = 'lazy';
+  gorsel.width = 800;
+  gorsel.height = 500;
+  gorsel.alt = ''; // ad hemen yanında yazdığı için görsel süs sayılır
+  gorsel.src = dinozor.canlandirma || dinozor.gorsel;
+  gorsel.addEventListener('error', () => gorselAlani.classList.add('gorsel-yok'));
+  gorselAlani.append(gorsel);
+
+  const metin = ogeOlustur('span', 'mini-metin');
+  metin.append(
+    ogeOlustur('span', 'mini-ad', dinozor.ad),
+    ogeOlustur('span', 'mini-bilgi', altBilgi || `${dinozor.donem} · ${sayiyiBicimlendir(dinozor.uzunlukMetre)} m`)
+  );
+
+  kart.append(gorselAlani, metin);
+  belirmeyeEkle([kart]);
+  return kart;
+}
+
 
 /**
  * Bir dinozorun kartta gösterilebilecek görsellerini sırayla döndürür.
@@ -314,9 +475,9 @@ function gorselGorunumunuUygula(gorselAlani, gorunum) {
  * Bir dinozor nesnesinden kart öğesi oluşturur.
  * enUzunMetre: boyut çubuğunun oranını hesaplamak için listedeki en uzun dinozorun boyu.
  */
-function dinozorKartiOlustur(dinozor, enUzunMetre, siraNo = 0) {
+function dinozorKartiOlustur(dinozor, enUzunMetre) {
   const kart = ogeOlustur('article', 'dino-kart');
-  kart.style.animationDelay = `${Math.min(siraNo, 12) * 60}ms`;
+  belirmeyeEkle([kart]);
 
   // Görsel alanı: görsel yüklenemezse "gorsel-yok" sınıfı yedek görünümü açar
   const gorselAlani = ogeOlustur('figure', 'dino-gorsel');
@@ -372,15 +533,7 @@ function dinozorKartiOlustur(dinozor, enUzunMetre, siraNo = 0) {
 
   ustSatir.append(baslikAlani, favoriDugmesi);
 
-  // Dönem ve beslenme etiketleri
-  const etiketler = ogeOlustur('ul', 'etiket-listesi');
-  etiketler.setAttribute('aria-label', 'Özellikler');
-  [dinozor.donem, dinozor.beslenme].forEach((ozellik) => {
-    const etiketOgesi = ogeOlustur('li');
-    etiketOgesi.append(ogeOlustur('span', `etiket etiket-${sinifAdinaCevir(ozellik)}`, ozellik));
-    etiketler.append(etiketOgesi);
-  });
-
+  const etiketler = etiketListesiOlustur(dinozor);
   const ozet = ogeOlustur('p', 'dino-ozet', dinozor.ozet);
 
   // Boyut karşılaştırması
@@ -417,7 +570,7 @@ function enUzunDinozoruBul(dinozorlar) {
 }
 
 
-/* ---------- 8. Ana sayfa ---------- */
+/* ---------- 9. Ana sayfa ---------- */
 
 function sayiyiGuncelle(oge, yeniMetin) {
   if (!oge) return;
@@ -431,25 +584,138 @@ function favoriSayaciniGuncelle() {
   sayiyiGuncelle(document.getElementById('favori-sayisi'), String(favorileriGetir().length));
 }
 
+/**
+ * Giriş bölümündeki vitrin: seçilmiş türlerin çizimleri birkaç saniyede bir yumuşak geçişle değişir.
+ * Üzerine gelindiğinde ya da klavyeyle odaklanıldığında bekler.
+ */
+function vitriniHazirla(dinozorlar) {
+  const vitrin = document.getElementById('vitrin');
+  if (!vitrin) return;
+
+  const sergilenenler = VITRIN_DINOZOR_IDLERI
+    .map((id) => dinozorlar.find((dinozor) => dinozor.id === id))
+    .filter(Boolean);
+  if (sergilenenler.length === 0) return;
+
+  const kareler = sergilenenler.map((dinozor) => {
+    const kare = ogeOlustur('figure', 'vitrin-kare');
+
+    const gorsel = document.createElement('img');
+    gorsel.width = 800;
+    gorsel.height = 500;
+    gorsel.alt = dinozor.canlandirmaAciklama || `${dinozor.ad} canlandırma çizimi`;
+    gorsel.src = dinozor.canlandirma || dinozor.gorsel;
+
+    const plaka = ogeOlustur('figcaption', 'vitrin-plaka');
+    const adBaglantisi = ogeOlustur('a', 'vitrin-ad', dinozor.ad);
+    adBaglantisi.href = turAdresiOlustur(dinozor.id);
+    plaka.append(
+      adBaglantisi,
+      ogeOlustur('span', 'vitrin-bilgi', `${dinozor.donem} · ${dinozor.beslenme} · ${sayiyiBicimlendir(dinozor.uzunlukMetre)} m`)
+    );
+    if (dinozor.canlandirmaKaynak) plaka.append(ogeOlustur('span', 'vitrin-kaynak', dinozor.canlandirmaKaynak));
+
+    kare.append(gorsel, plaka);
+    return kare;
+  });
+
+  const noktalar = ogeOlustur('div', 'vitrin-noktalar');
+  const noktaDugmeleri = sergilenenler.map((dinozor) => {
+    const dugme = ogeOlustur('button', 'vitrin-nokta');
+    dugme.type = 'button';
+    dugme.setAttribute('aria-label', `${dinozor.ad} sergisini göster`);
+    noktalar.append(dugme);
+    return dugme;
+  });
+
+  let etkinSira = 0;
+  const kareyiGoster = (sira) => {
+    etkinSira = sira;
+    kareler.forEach((kare, kareSirasi) => {
+      const etkinMi = kareSirasi === sira;
+      kare.classList.toggle('etkin', etkinMi);
+      kare.setAttribute('aria-hidden', String(!etkinMi));
+      kare.querySelector('a').tabIndex = etkinMi ? 0 : -1; // gizli karelerin bağlantısına Tab ile gidilmesin
+    });
+    noktaDugmeleri.forEach((dugme, dugmeSirasi) => {
+      dugme.classList.toggle('etkin', dugmeSirasi === sira);
+      dugme.setAttribute('aria-pressed', String(dugmeSirasi === sira));
+    });
+  };
+
+  noktalar.addEventListener('click', (olay) => {
+    const sira = noktaDugmeleri.indexOf(olay.target.closest('.vitrin-nokta'));
+    if (sira !== -1) kareyiGoster(sira);
+  });
+
+  vitrin.replaceChildren(...kareler, noktalar);
+  kareyiGoster(0);
+
+  if (hareketAzaltilsin) return;
+
+  let zamanlayici = null;
+  const baslat = () => {
+    clearInterval(zamanlayici);
+    zamanlayici = setInterval(() => kareyiGoster((etkinSira + 1) % kareler.length), VITRIN_SURESI_MS);
+  };
+  const durdur = () => clearInterval(zamanlayici);
+
+  vitrin.addEventListener('pointerenter', durdur);
+  vitrin.addEventListener('pointerleave', baslat);
+  vitrin.addEventListener('focusin', durdur);
+  vitrin.addEventListener('focusout', baslat);
+  baslat();
+}
+
+/** "Rehberin En'leri": en uzun, en kısa, en eski ve en son yaşayan türü veriden hesaplar. */
+function rekorlariCiz(dinozorlar) {
+  const liste = document.getElementById('rekor-listesi');
+  if (!liste) return;
+
+  const zamanliKayitlar = dinozorlar
+    .map((dinozor) => ({ dinozor, zaman: zamanAraliginiBul(dinozor) }))
+    .filter((kayit) => kayit.zaman);
+
+  const enUzun = enUzunDinozoruBul(dinozorlar);
+  const enKisa = dinozorlar.reduce((kisa, aday) => (aday.uzunlukMetre < kisa.uzunlukMetre ? aday : kisa));
+  const enEski = zamanliKayitlar.reduce((eski, aday) => (aday.zaman.baslangic > eski.zaman.baslangic ? aday : eski));
+  const enSon = zamanliKayitlar.reduce((son, aday) => (aday.zaman.bitis < son.zaman.bitis ? aday : son));
+
+  const rekorlar = [
+    { unvan: 'En uzun', dinozor: enUzun, deger: `${sayiyiBicimlendir(enUzun.uzunlukMetre)} metre` },
+    { unvan: 'En kısa', dinozor: enKisa, deger: `${sayiyiBicimlendir(enKisa.uzunlukMetre)} metre` },
+    { unvan: 'En eski', dinozor: enEski.dinozor, deger: `${sayiyiBicimlendir(enEski.zaman.baslangic)} milyon yıl önce` },
+    { unvan: 'En son yaşayan', dinozor: enSon.dinozor, deger: `${sayiyiBicimlendir(enSon.zaman.bitis)} milyon yıl önce` }
+  ];
+
+  const kartlar = rekorlar.map((rekor) => {
+    const kutu = ogeOlustur('div', 'rekor-kart');
+    kutu.append(ogeOlustur('p', 'rekor-unvan', rekor.unvan), miniKartOlustur(rekor.dinozor, rekor.deger));
+    return kutu;
+  });
+  liste.replaceChildren(...kartlar);
+}
+
 function anaSayfayiHazirla() {
   const oneCikanListe = document.getElementById('one-cikan-liste');
   favoriSayaciniGuncelle();
   favoriTiklamalariniDinle(oneCikanListe, favoriSayaciniGuncelle);
+  heroIsiginiHazirla();
   anaSayfaVerisiniYukle();
 }
 
-/** Veriyi çekip istatistikleri ve öne çıkan kartları doldurur. "Tekrar dene" de bu fonksiyonu çağırır. */
+/** Veriyi çekip istatistikleri, vitrini, rekorları ve öne çıkan kartları doldurur. "Tekrar dene" de bunu çağırır. */
 async function anaSayfaVerisiniYukle() {
   const oneCikanListe = document.getElementById('one-cikan-liste');
-  durumMesajiGoster(oneCikanListe, 'yukleniyor', 'Yükleniyor... Dinozorlar fosil yatağından çıkarılıyor.');
+  durumMesajiGoster(oneCikanListe, 'yukleniyor', 'Yükleniyor... Sergi salonunun ışıkları açılıyor.');
 
   try {
     const dinozorlar = await dinozorlariGetir();
     const enUzun = enUzunDinozoruBul(dinozorlar);
 
-    // Özet istatistikler
-    sayiyiGuncelle(document.getElementById('toplam-tur'), String(dinozorlar.length));
-    sayiyiGuncelle(document.getElementById('en-uzun-tur'), `${sayiyiBicimlendir(enUzun.uzunlukMetre)} m`);
+    // Özet istatistikler (sıfırdan sayarak yazılır)
+    sayiyiSaydir(document.getElementById('toplam-tur'), dinozorlar.length);
+    sayiyiSaydir(document.getElementById('en-uzun-tur'), enUzun.uzunlukMetre, ' m');
     document.getElementById('en-uzun-etiket').textContent = `En uzunu: ${enUzun.ad}`;
 
     // Dönem kartlarındaki tür sayıları
@@ -458,12 +724,15 @@ async function anaSayfaVerisiniYukle() {
       oge.textContent = `Rehberde ${adet} tür`;
     });
 
+    vitriniHazirla(dinozorlar);
+    rekorlariCiz(dinozorlar);
+
     // Öne çıkan dinozor kartları
     const oneCikanlar = ONE_CIKAN_DINOZOR_IDLERI
       .map((id) => dinozorlar.find((dinozor) => dinozor.id === id))
       .filter(Boolean);
 
-    const kartlar = oneCikanlar.map((dinozor, sira) => dinozorKartiOlustur(dinozor, enUzun.uzunlukMetre, sira));
+    const kartlar = oneCikanlar.map((dinozor) => dinozorKartiOlustur(dinozor, enUzun.uzunlukMetre));
     oneCikanListe.replaceChildren(...kartlar);
     oneCikanListe.setAttribute('aria-busy', 'false');
   } catch (hata) {
@@ -478,14 +747,29 @@ async function anaSayfaVerisiniYukle() {
 }
 
 
-/* ---------- 9. Dinozor Rehberi sayfası (arama + filtreleme) ---------- */
+/* ---------- 10. Dinozor Rehberi sayfası (arama + filtreleme + sıralama) ---------- */
 
 const filtreDurumu = {
   aramaMetni: '',
   donem: 'hepsi',
   beslenme: 'hepsi',
-  sadeceFavoriler: false
+  sadeceFavoriler: false,
+  siralama: 'varsayilan'
 };
+
+// Sıralama seçeneklerinin karşılaştırma fonksiyonları ("varsayilan" veri dosyasındaki sırayı korur)
+const SIRALAMA_KARSILASTIRICILARI = {
+  ad: (a, b) => a.ad.localeCompare(b.ad, 'tr'),
+  uzun: (a, b) => b.uzunlukMetre - a.uzunlukMetre,
+  kisa: (a, b) => a.uzunlukMetre - b.uzunlukMetre,
+  eski: (a, b) => (zamanAraliginiBul(b)?.baslangic ?? 0) - (zamanAraliginiBul(a)?.baslangic ?? 0)
+};
+
+/** Listeyi seçili ölçüte göre sıralar; özgün diziyi değiştirmez. */
+function dinozorlariSirala(dinozorlar) {
+  const karsilastirici = SIRALAMA_KARSILASTIRICILARI[filtreDurumu.siralama];
+  return karsilastirici ? [...dinozorlar].sort(karsilastirici) : dinozorlar;
+}
 
 /** Filtre grubundaki düğmelerin görünümünü (aktif/pasif) seçili değere göre ayarlar. */
 function filtreDugmeleriniGuncelle(grupAdi, seciliDeger) {
@@ -534,8 +818,10 @@ function filtreleriSifirla() {
   filtreDurumu.donem = 'hepsi';
   filtreDurumu.beslenme = 'hepsi';
   filtreDurumu.sadeceFavoriler = false;
+  filtreDurumu.siralama = 'varsayilan';
 
   document.getElementById('arama-girdisi').value = '';
+  document.getElementById('siralama-secimi').value = 'varsayilan';
   filtreDugmeleriniGuncelle('donem', 'hepsi');
   filtreDugmeleriniGuncelle('beslenme', 'hepsi');
   favoriFiltresiniGuncelle();
@@ -550,7 +836,7 @@ function rehberListesiniCiz() {
 
   const tumDinozorlar = dinozorOnbellegi;
   const enUzunMetre = enUzunDinozoruBul(tumDinozorlar).uzunlukMetre;
-  const sonuclar = dinozorlariFiltrele(tumDinozorlar);
+  const sonuclar = dinozorlariSirala(dinozorlariFiltrele(tumDinozorlar));
 
   sonucOzeti.textContent = `${tumDinozorlar.length} türden ${sonuclar.length} tanesi gösteriliyor.`;
 
@@ -563,7 +849,7 @@ function rehberListesiniCiz() {
     return;
   }
 
-  const kartlar = sonuclar.map((dinozor, sira) => dinozorKartiOlustur(dinozor, enUzunMetre, sira));
+  const kartlar = sonuclar.map((dinozor) => dinozorKartiOlustur(dinozor, enUzunMetre));
   liste.replaceChildren(...kartlar);
   liste.setAttribute('aria-busy', 'false');
 }
@@ -602,7 +888,13 @@ function rehberOlaylariniBagla() {
     }
   });
 
-  // 3) click: kartlardaki favori düğmeleri. "Sadece Favorilerim" açıkken çıkarılan kart listeden düşer.
+  // 3) change: sıralama seçimi
+  document.getElementById('siralama-secimi').addEventListener('change', (olay) => {
+    filtreDurumu.siralama = olay.target.value;
+    rehberListesiniCiz();
+  });
+
+  // 4) click: kartlardaki favori düğmeleri. "Sadece Favorilerim" açıkken çıkarılan kart listeden düşer.
   favoriTiklamalariniDinle(liste, () => {
     if (filtreDurumu.sadeceFavoriler) rehberListesiniCiz();
   });
@@ -633,7 +925,7 @@ async function rehberVerisiniYukle() {
 }
 
 
-/* ---------- 10. İletişim formu (doğrulama + taslak) ---------- */
+/* ---------- 11. İletişim formu (doğrulama + taslak) ---------- */
 
 const AD_SOYAD_DESENI = /^[A-Za-zÇĞİÖŞÜçğıöşü\s'.-]+$/;
 const E_POSTA_DESENI = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -782,7 +1074,7 @@ function iletisimSayfasiniHazirla() {
 }
 
 
-/* ---------- 11. Tür ayrıntı sayfası (tur.html?id=...) ---------- */
+/* ---------- 12. Tür ayrıntı sayfası (tur.html?id=...) ---------- */
 
 function turAdresiOlustur(dinozorId) {
   return `tur.html?id=${encodeURIComponent(dinozorId)}`;
@@ -806,9 +1098,8 @@ function kimlikSatiriEkle(liste, baslik, deger) {
   liste.append(satir);
 }
 
-/** Ayrıntı sayfasındaki bantlı fotoğraf: görsel, başlığı ve kaynak notu. */
-function turFotografiOlustur(dinozor, gorunum, baslik) {
-  const cerceve = ogeOlustur('div', 'tur-foto');
+/** Vitrin içindeki tek bir görsel: resim ve sahibini/lisansını gösteren kaynak notu. */
+function sergiGorseliOlustur(dinozor, gorunum) {
   const gorselAlani = ogeOlustur('figure', 'dino-gorsel');
   gorselAlani.dataset.basHarf = dinozor.ad.charAt(0);
 
@@ -825,7 +1116,13 @@ function turFotografiOlustur(dinozor, gorunum, baslik) {
 
   gorselAlani.append(gorsel, kaynakNotu);
   gorselGorunumunuUygula(gorselAlani, gorunum);
-  cerceve.append(gorselAlani, ogeOlustur('p', 'tur-foto-baslik', baslik));
+  return gorselAlani;
+}
+
+/** Ayrıntı sayfasındaki çerçeveli görsel: sergi görseli ve altındaki plaka yazısı. */
+function turFotografiOlustur(dinozor, gorunum, baslik) {
+  const cerceve = ogeOlustur('div', 'tur-foto');
+  cerceve.append(sergiGorseliOlustur(dinozor, gorunum), ogeOlustur('p', 'tur-foto-baslik', baslik));
   return cerceve;
 }
 
@@ -855,21 +1152,20 @@ function turDetayiniCiz(kapsayici, dinozorlar, dinozor) {
     baslikAlani.append(ogeOlustur('p', 'tur-anlam', `Adının anlamı: “${dinozor.adAnlami}”`));
   }
 
-  const etiketler = ogeOlustur('ul', 'etiket-listesi');
-  etiketler.setAttribute('aria-label', 'Özellikler');
-  [dinozor.donem, dinozor.beslenme].forEach((ozellik) => {
-    const etiketOgesi = ogeOlustur('li');
-    etiketOgesi.append(ogeOlustur('span', `etiket etiket-${sinifAdinaCevir(ozellik)}`, ozellik));
-    etiketler.append(etiketOgesi);
-  });
-  baslikAlani.append(etiketler);
+  baslikAlani.append(etiketListesiOlustur(dinozor));
 
   const favoriDugmesi = ogeOlustur('button', 'favori-dugmesi');
   favoriDugmesi.type = 'button';
   favoriDugmesi.dataset.dinozorId = dinozor.id;
   favoriDugmesi.dataset.dinozorAdi = dinozor.ad;
   favoriDugmesiniGuncelle(favoriDugmesi, favorideMi(dinozor.id), dinozor.ad);
-  ust.append(baslikAlani, favoriDugmesi);
+
+  const karsilastirBaglantisi = ogeOlustur('a', 'buton buton-ikincil buton-kucuk', '⚖️ Karşılaştır');
+  karsilastirBaglantisi.href = `karsilastir.html?a=${encodeURIComponent(dinozor.id)}`;
+
+  const eylemler = ogeOlustur('div', 'tur-eylemler');
+  eylemler.append(favoriDugmesi, karsilastirBaglantisi);
+  ust.append(baslikAlani, eylemler);
 
   // Fotoğraflar: canlandırma çizimi ve iskelet yan yana
   const gorunumler = gorselGorunumleriniBul(dinozor);
@@ -912,6 +1208,28 @@ function turDetayiniCiz(kapsayici, dinozorlar, dinozor) {
 
   kapsayici.setAttribute('aria-busy', 'false');
   kapsayici.replaceChildren(ust, fotograflar, govde, gezinme);
+  belirmeyeEkle([ust, fotograflar, notlar, kimlik]);
+}
+
+/** Aynı dönemde, zaman olarak en yakın yaşamış dört türü sayfanın altında listeler. */
+function benzerTurleriCiz(dinozorlar, dinozor) {
+  const bolum = document.getElementById('benzer-bolumu');
+  const liste = document.getElementById('benzer-liste');
+  if (!bolum || !liste) return;
+
+  const zamani = zamanAraliginiBul(dinozor);
+  const zamanFarki = (aday) => {
+    const adayZamani = zamanAraliginiBul(aday);
+    return zamani && adayZamani ? Math.abs(adayZamani.orta - zamani.orta) : Infinity;
+  };
+
+  const benzerler = dinozorlar
+    .filter((aday) => aday.donem === dinozor.donem && aday.id !== dinozor.id)
+    .sort((a, b) => zamanFarki(a) - zamanFarki(b))
+    .slice(0, 4);
+
+  bolum.hidden = benzerler.length === 0;
+  liste.replaceChildren(...benzerler.map((benzer) => miniKartOlustur(benzer, `${benzer.beslenme} · ${benzer.zaman}`)));
 }
 
 /** Adresteki ?id= değerine göre türü bulup çizer. "Tekrar dene" de bu fonksiyonu çağırır. */
@@ -933,6 +1251,7 @@ async function turVerisiniYukle() {
     }
 
     turDetayiniCiz(kapsayici, dinozorlar, dinozor);
+    benzerTurleriCiz(dinozorlar, dinozor);
   } catch (hata) {
     console.error(hata);
     durumMesajiGoster(kapsayici, 'hata', hataMesajiOlustur(hata), {
@@ -948,7 +1267,394 @@ function turSayfasiniHazirla() {
 }
 
 
-/* ---------- 12. Başlatıcı ---------- */
+/* ---------- 13. Dönemler sayfası ---------- */
+
+/** Her dönem salonunun altına o döneme ait türleri (eskiden yeniye) küçük kartlarla dizer. */
+async function donemlerSayfasiniHazirla() {
+  const alanlar = Array.from(document.querySelectorAll('[data-donem-turleri]'));
+  alanlar.forEach((alan) => durumMesajiGoster(alan, 'yukleniyor', 'Yükleniyor... Salon hazırlanıyor.'));
+
+  try {
+    const dinozorlar = await dinozorlariGetir();
+
+    alanlar.forEach((alan) => {
+      const donemTurleri = dinozorlar
+        .filter((dinozor) => dinozor.donem === alan.dataset.donemTurleri)
+        .sort(SIRALAMA_KARSILASTIRICILARI.eski);
+
+      const kartlar = donemTurleri.map((dinozor) =>
+        miniKartOlustur(dinozor, `${dinozor.beslenme} · ${sayiyiBicimlendir(dinozor.uzunlukMetre)} m`)
+      );
+      alan.replaceChildren(...kartlar);
+      alan.setAttribute('aria-busy', 'false');
+    });
+
+    document.querySelectorAll('[data-donem-sayi]').forEach((oge) => {
+      const adet = dinozorlar.filter((dinozor) => dinozor.donem === oge.dataset.donemSayi).length;
+      oge.textContent = `(${adet} tür)`;
+    });
+  } catch (hata) {
+    console.error(hata);
+    alanlar.forEach((alan) => {
+      durumMesajiGoster(alan, 'hata', hataMesajiOlustur(hata), {
+        metin: 'Tekrar dene',
+        calistir: donemlerSayfasiniHazirla
+      });
+    });
+  }
+}
+
+
+/* ---------- 14. Zaman çizelgesi sayfası ---------- */
+
+let zamanBeslenmeFiltresi = 'hepsi';
+
+/** "Milyon yıl önce" değerini çizelgedeki yatay konuma (yüzde) çevirir: 252 → %0, 66 → %100. */
+function zamanYuzdesiniBul(milyonYilOnce) {
+  const toplamSure = MEZOZOIK.baslangic - MEZOZOIK.bitis;
+  return ((MEZOZOIK.baslangic - milyonYilOnce) / toplamSure) * 100;
+}
+
+/** Çizelgenin üstündeki eksen: üç dönemin bantları ve 25 milyon yılda bir işaretler. */
+function zamanEkseniniOlustur() {
+  const eksen = ogeOlustur('div', 'zaman-eksen');
+  eksen.setAttribute('aria-hidden', 'true');
+
+  const ray = ogeOlustur('div', 'zaman-eksen-ray');
+  DONEM_SINIRLARI.forEach((donem) => {
+    const bant = ogeOlustur('span', `zaman-bant renk-${sinifAdinaCevir(donem.ad)}`, donem.ad);
+    bant.style.left = `${zamanYuzdesiniBul(donem.baslangic)}%`;
+    bant.style.width = `${zamanYuzdesiniBul(donem.bitis) - zamanYuzdesiniBul(donem.baslangic)}%`;
+    ray.append(bant);
+  });
+  ZAMAN_ISARETLERI.forEach((yil) => {
+    const isaret = ogeOlustur('span', 'zaman-isaret', String(yil));
+    isaret.style.left = `${zamanYuzdesiniBul(yil)}%`;
+    ray.append(isaret);
+  });
+
+  eksen.append(ogeOlustur('span', 'zaman-eksen-etiket', 'milyon yıl önce'), ray);
+  return eksen;
+}
+
+/** Tek bir türün satırı: adı (kaydına bağlantı), yaşadığı zaman ve ölçekli çubuğu. */
+function zamanSatiriOlustur(dinozor, aralik) {
+  const satir = ogeOlustur('li', 'zaman-satir');
+
+  const kunye = ogeOlustur('div', 'zaman-kunye');
+  const ad = ogeOlustur('a', 'zaman-ad', dinozor.ad);
+  ad.href = turAdresiOlustur(dinozor.id);
+  kunye.append(ad, ogeOlustur('span', 'zaman-bilgi', `${dinozor.zaman} · ${dinozor.beslenme}`));
+
+  // Tek bir tarih bilinen türler, görünür olsun diye o tarihin çevresinde kısa bir çubukla çizilir
+  const tekTarih = aralik.baslangic === aralik.bitis;
+  const baslangic = Math.min(MEZOZOIK.baslangic, aralik.baslangic + (tekTarih ? 1.5 : 0));
+  const bitis = Math.max(MEZOZOIK.bitis, aralik.bitis - (tekTarih ? 1.5 : 0));
+
+  const ray = ogeOlustur('div', 'zaman-ray');
+  ray.setAttribute('role', 'img');
+  ray.setAttribute('aria-label', `${dinozor.ad}: ${dinozor.zaman}`);
+  const cubuk = ogeOlustur('span', `zaman-cubuk renk-${sinifAdinaCevir(dinozor.donem)}`);
+  cubuk.style.left = `${zamanYuzdesiniBul(baslangic)}%`;
+  cubuk.style.width = `${Math.max(1.2, zamanYuzdesiniBul(bitis) - zamanYuzdesiniBul(baslangic))}%`;
+  ray.append(cubuk);
+
+  satir.append(kunye, ray);
+  belirmeyeEkle([satir]);
+  return satir;
+}
+
+function zamanCizelgesiniCiz() {
+  const cizelge = document.getElementById('zaman-cizelgesi');
+  const ozet = document.getElementById('zaman-ozeti');
+  if (!dinozorOnbellegi) return;
+
+  const kayitlar = dinozorOnbellegi
+    .filter((dinozor) => zamanBeslenmeFiltresi === 'hepsi' || dinozor.beslenme === zamanBeslenmeFiltresi)
+    .map((dinozor) => ({ dinozor, aralik: zamanAraliginiBul(dinozor) }))
+    .filter((kayit) => kayit.aralik)
+    .sort((a, b) => b.aralik.baslangic - a.aralik.baslangic);
+
+  ozet.textContent = `${kayitlar.length} tür, en eskiden en yeniye sıralı.`;
+
+  const liste = ogeOlustur('ol', 'zaman-liste');
+  liste.append(...kayitlar.map((kayit) => zamanSatiriOlustur(kayit.dinozor, kayit.aralik)));
+  cizelge.setAttribute('aria-busy', 'false');
+  cizelge.replaceChildren(zamanEkseniniOlustur(), liste);
+}
+
+function zamanSayfasiniHazirla() {
+  document.getElementById('zaman-filtreleri').addEventListener('click', (olay) => {
+    const filtreDugmesi = olay.target.closest('.filtre-buton');
+    if (!filtreDugmesi) return;
+    zamanBeslenmeFiltresi = filtreDugmesi.dataset.deger;
+    filtreDugmeleriniGuncelle('zaman-beslenme', zamanBeslenmeFiltresi);
+    zamanCizelgesiniCiz();
+  });
+  zamanVerisiniYukle();
+}
+
+async function zamanVerisiniYukle() {
+  const cizelge = document.getElementById('zaman-cizelgesi');
+  durumMesajiGoster(cizelge, 'yukleniyor', 'Yükleniyor... Zaman şeridi açılıyor.');
+
+  try {
+    await dinozorlariGetir();
+    zamanCizelgesiniCiz();
+  } catch (hata) {
+    console.error(hata);
+    document.getElementById('zaman-ozeti').textContent = '';
+    durumMesajiGoster(cizelge, 'hata', hataMesajiOlustur(hata), {
+      metin: 'Tekrar dene',
+      calistir: zamanVerisiniYukle
+    });
+  }
+}
+
+
+/* ---------- 15. Karşılaştırma sayfası ---------- */
+
+/** "Yaklaşık 600 kg – 4 ton" gibi bir metinden ortalama ağırlığı kilogram olarak tahmin eder. */
+function agirligiKgOlarakBul(metin) {
+  if (!metin) return null;
+
+  // "1.000" → "1000" (binlik ayırıcı), "2,5" → "2.5" (ondalık)
+  const sade = metin.replace(/(\d)\.(\d{3})/g, '$1$2').replace(/,/g, '.');
+  const desen = /(\d+(?:\.\d+)?)(?:\s*[–-]\s*(\d+(?:\.\d+)?))?\s*(kg|ton)/g;
+
+  const degerler = [];
+  let eslesme = desen.exec(sade);
+  while (eslesme !== null) {
+    const altSinir = Number(eslesme[1]);
+    const ustSinir = eslesme[2] ? Number(eslesme[2]) : altSinir;
+    degerler.push(((altSinir + ustSinir) / 2) * (eslesme[3] === 'ton' ? 1000 : 1));
+    eslesme = desen.exec(sade);
+  }
+
+  if (degerler.length === 0) return null;
+  return degerler.reduce((toplam, deger) => toplam + deger, 0) / degerler.length;
+}
+
+/** İki değerin oranını "3,2 kat" gibi okunur bir metne çevirir. */
+function katMetniOlustur(buyuk, kucuk) {
+  const oran = buyuk / kucuk;
+  return `${sayiyiBicimlendir(oran >= 10 ? Math.round(oran) : oran)} kat`;
+}
+
+/** Karşılaştırmanın iki yanındaki sergi kartı. */
+function karsilastirmaKartiOlustur(dinozor) {
+  const kart = ogeOlustur('article', 'duello-kart');
+  const baslik = ogeOlustur('h3', 'duello-ad');
+  const baglanti = ogeOlustur('a', '', dinozor.ad);
+  baglanti.href = turAdresiOlustur(dinozor.id);
+  baslik.append(baglanti);
+
+  kart.append(
+    sergiGorseliOlustur(dinozor, gorselGorunumleriniBul(dinozor)[0]),
+    baslik,
+    ogeOlustur('p', 'tur-anlam', dinozor.adAnlami ? `“${dinozor.adAnlami}”` : ''),
+    etiketListesiOlustur(dinozor)
+  );
+  return kart;
+}
+
+/** Ölçek çizimindeki tek satır: ad, en büyüğe oranlı çubuk ve metre değeri. */
+function olcekSatiriOlustur(ad, metre, enBuyukMetre, renkSinifi) {
+  const satir = ogeOlustur('div', 'olcek-satir');
+  const ray = ogeOlustur('div', 'olcek-ray');
+  const cubuk = ogeOlustur('span', `olcek-cubuk ${renkSinifi}`);
+  cubuk.style.width = `${Math.max(1.5, (metre / enBuyukMetre) * 100)}%`;
+  ray.append(cubuk);
+
+  satir.append(ogeOlustur('span', 'olcek-ad', ad), ray, ogeOlustur('span', 'olcek-deger', `${sayiyiBicimlendir(metre)} m`));
+  return satir;
+}
+
+/** Künye tablosunun bir satırı; ustunSira verilirse (0 ya da 1) o sütun vurgulanır. */
+function karsilastirmaSatiriOlustur(baslik, degerler, ustunSira = -1) {
+  const satir = document.createElement('tr');
+  const baslikHucresi = ogeOlustur('th', '', baslik);
+  baslikHucresi.scope = 'row';
+  satir.append(baslikHucresi);
+
+  degerler.forEach((deger, sira) => {
+    satir.append(ogeOlustur('td', sira === ustunSira ? 'ustun' : '', deger || '–'));
+  });
+  return satir;
+}
+
+/** İki tür hakkında veriden hesaplanan kısa sonuç cümleleri üretir. */
+function sonucCumleleriniOlustur(a, b) {
+  const cumleler = [];
+
+  if (a.uzunlukMetre !== b.uzunlukMetre) {
+    const [uzun, kisa] = a.uzunlukMetre > b.uzunlukMetre ? [a, b] : [b, a];
+    cumleler.push(`${uzun.ad}, ${kisa.ad} ile karşılaştırıldığında ${katMetniOlustur(uzun.uzunlukMetre, kisa.uzunlukMetre)} daha uzun.`);
+  } else {
+    cumleler.push('İkisi de aynı uzunlukta.');
+  }
+
+  const agirlikA = agirligiKgOlarakBul(a.agirlik);
+  const agirlikB = agirligiKgOlarakBul(b.agirlik);
+  if (agirlikA && agirlikB && agirlikA !== agirlikB) {
+    const [agir, hafif, agirKg, hafifKg] = agirlikA > agirlikB ? [a, b, agirlikA, agirlikB] : [b, a, agirlikB, agirlikA];
+    cumleler.push(`Tahmini ağırlıklara göre ${agir.ad}, ${hafif.ad} ile karşılaştırıldığında yaklaşık ${katMetniOlustur(agirKg, hafifKg)} daha ağır.`);
+  }
+
+  const zamanA = zamanAraliginiBul(a);
+  const zamanB = zamanAraliginiBul(b);
+  if (zamanA && zamanB) {
+    const cakisiyor = zamanA.baslangic >= zamanB.bitis && zamanB.baslangic >= zamanA.bitis;
+    if (cakisiyor) {
+      cumleler.push('Yaşadıkları zaman aralıkları çakışıyor; aynı çağın canlılarıydılar.');
+    } else {
+      const [eski, yeni, eskiZaman, yeniZaman] = zamanA.baslangic > zamanB.baslangic ? [a, b, zamanA, zamanB] : [b, a, zamanB, zamanA];
+      const fark = sayiyiBicimlendir(eskiZaman.bitis - yeniZaman.baslangic);
+      cumleler.push(`Hiç karşılaşmadılar: ${eski.ad} ortadan kalktıktan yaklaşık ${fark} milyon yıl sonra ${yeni.ad} ortaya çıktı.`);
+    }
+  }
+
+  const beslenmeA = a.beslenme.toLocaleLowerCase('tr-TR');
+  const beslenmeB = b.beslenme.toLocaleLowerCase('tr-TR');
+  cumleler.push(beslenmeA === beslenmeB ? `İkisi de ${beslenmeA}.` : `${a.ad} ${beslenmeA}, ${b.ad} ise ${beslenmeB}.`);
+
+  return cumleler;
+}
+
+function karsilastirmayiCiz(dinozorlar) {
+  const sonucAlani = document.getElementById('karsilastir-sonuc');
+  const a = dinozorlar.find((dinozor) => dinozor.id === document.getElementById('secim-a').value);
+  const b = dinozorlar.find((dinozor) => dinozor.id === document.getElementById('secim-b').value);
+  if (!a || !b) return;
+
+  // Seçim adres çubuğuna yazılır; böylece bağlantı paylaşılabilir ve sayfa yenilenince korunur
+  history.replaceState(null, '', `?a=${encodeURIComponent(a.id)}&b=${encodeURIComponent(b.id)}`);
+
+  if (a.id === b.id) {
+    durumMesajiGoster(sonucAlani, 'bos', 'Aynı dinozoru iki kez seçtin. Karşılaştırmak için farklı bir tür seç.');
+    return;
+  }
+
+  // 1) Yan yana sergi kartları
+  const duello = ogeOlustur('div', 'duello');
+  const ayirac = ogeOlustur('span', 'duello-ayirac', 'VS');
+  ayirac.setAttribute('aria-hidden', 'true');
+  duello.append(karsilastirmaKartiOlustur(a), ayirac, karsilastirmaKartiOlustur(b));
+
+  // 2) Aynı ölçekte uzunluklar (insan ve otobüs, boyutu gözde canlandırmak için)
+  const olcek = ogeOlustur('section', 'olcek');
+  olcek.append(ogeOlustur('h3', '', 'Aynı ölçekte'));
+  const enBuyukMetre = Math.max(a.uzunlukMetre, b.uzunlukMetre, OTOBUS_UZUNLUGU_METRE);
+  olcek.append(
+    olcekSatiriOlustur(a.ad, a.uzunlukMetre, enBuyukMetre, `renk-${sinifAdinaCevir(a.donem)}`),
+    olcekSatiriOlustur(b.ad, b.uzunlukMetre, enBuyukMetre, `renk-${sinifAdinaCevir(b.donem)}`),
+    olcekSatiriOlustur('Belediye otobüsü', OTOBUS_UZUNLUGU_METRE, enBuyukMetre, 'renk-notr'),
+    olcekSatiriOlustur('Yetişkin insan', INSAN_BOYU_METRE, enBuyukMetre, 'renk-notr')
+  );
+
+  // 3) Künye tablosu
+  const agirlikA = agirligiKgOlarakBul(a.agirlik);
+  const agirlikB = agirligiKgOlarakBul(b.agirlik);
+  const buyukOlan = (ilk, ikinci) => (ilk === ikinci || !ilk || !ikinci ? -1 : ilk > ikinci ? 0 : 1);
+
+  const tablo = ogeOlustur('table', 'karsilastir-tablo');
+  tablo.append(ogeOlustur('caption', 'gorsel-gizli', `${a.ad} ve ${b.ad} künye karşılaştırması`));
+  const tabloBasi = document.createElement('thead');
+  const baslikSatiri = document.createElement('tr');
+  ['Özellik', a.ad, b.ad].forEach((metin) => {
+    const hucre = ogeOlustur('th', '', metin);
+    hucre.scope = 'col';
+    baslikSatiri.append(hucre);
+  });
+  tabloBasi.append(baslikSatiri);
+
+  const tabloGovdesi = document.createElement('tbody');
+  tabloGovdesi.append(
+    karsilastirmaSatiriOlustur('Dönem', [a.donem, b.donem]),
+    karsilastirmaSatiriOlustur('Yaşadığı zaman', [a.zaman, b.zaman]),
+    karsilastirmaSatiriOlustur('Beslenme', [a.beslenme, b.beslenme]),
+    karsilastirmaSatiriOlustur('Uzunluk', [`${sayiyiBicimlendir(a.uzunlukMetre)} m`, `${sayiyiBicimlendir(b.uzunlukMetre)} m`], buyukOlan(a.uzunlukMetre, b.uzunlukMetre)),
+    karsilastirmaSatiriOlustur('Ağırlık', [a.agirlik, b.agirlik], buyukOlan(agirlikA, agirlikB)),
+    karsilastirmaSatiriOlustur('Fosil bölgesi', [a.bolge, b.bolge]),
+    karsilastirmaSatiriOlustur('Grup', [a.grup, b.grup]),
+    karsilastirmaSatiriOlustur('Adlandırılma', [a.adlandirma, b.adlandirma])
+  );
+  tablo.append(tabloBasi, tabloGovdesi);
+  const tabloKapsayici = ogeOlustur('div', 'tablo-kapsayici');
+  tabloKapsayici.append(tablo);
+
+  // 4) Sonuç cümleleri
+  const sonuc = ogeOlustur('section', 'karsilastir-ozet');
+  sonuc.append(ogeOlustur('h3', '', 'Kısaca'));
+  const cumleListesi = ogeOlustur('ul', 'ipucu-listesi');
+  sonucCumleleriniOlustur(a, b).forEach((cumle) => cumleListesi.append(ogeOlustur('li', '', cumle)));
+  sonuc.append(cumleListesi);
+
+  sonucAlani.setAttribute('aria-busy', 'false');
+  sonucAlani.replaceChildren(duello, olcek, tabloKapsayici, sonuc);
+}
+
+/** Seçim kutularını doldurur, adresteki ?a=&b= değerlerini uygular ve olayları bağlar. */
+async function karsilastirSayfasiniHazirla() {
+  const sonucAlani = document.getElementById('karsilastir-sonuc');
+  const secimA = document.getElementById('secim-a');
+  const secimB = document.getElementById('secim-b');
+  durumMesajiGoster(sonucAlani, 'yukleniyor', 'Yükleniyor... İki vitrin yan yana getiriliyor.');
+
+  try {
+    const dinozorlar = await dinozorlariGetir();
+    const adaGoreSirali = [...dinozorlar].sort(SIRALAMA_KARSILASTIRICILARI.ad);
+
+    [secimA, secimB].forEach((secim) => {
+      const secenekler = adaGoreSirali.map((dinozor) => {
+        const secenek = ogeOlustur('option', '', dinozor.ad);
+        secenek.value = dinozor.id;
+        return secenek;
+      });
+      secim.replaceChildren(...secenekler);
+    });
+
+    const parametreler = new URLSearchParams(window.location.search);
+    const gecerliId = (id, yedek) => (dinozorlar.some((dinozor) => dinozor.id === id) ? id : yedek);
+    secimA.value = gecerliId(parametreler.get('a'), 'tyrannosaurus');
+    secimB.value = gecerliId(parametreler.get('b'), secimA.value === 'triceratops' ? 'tyrannosaurus' : 'triceratops');
+
+    const ciz = () => karsilastirmayiCiz(dinozorlar);
+
+    // Olaylar yalnızca ilk başarılı yüklemede bağlanır ("Tekrar dene" ikinci kez bağlamasın diye)
+    const form = document.getElementById('karsilastir-formu');
+    if (!form.dataset.hazir) {
+      form.dataset.hazir = 'evet';
+      form.addEventListener('change', ciz);
+      form.addEventListener('submit', (olay) => olay.preventDefault());
+
+      document.getElementById('yer-degistir').addEventListener('click', () => {
+        [secimA.value, secimB.value] = [secimB.value, secimA.value];
+        ciz();
+      });
+
+      document.getElementById('rastgele-sec').addEventListener('click', () => {
+        const ilk = dinozorlar[Math.floor(Math.random() * dinozorlar.length)];
+        const digerleri = dinozorlar.filter((dinozor) => dinozor.id !== ilk.id);
+        const ikinci = digerleri[Math.floor(Math.random() * digerleri.length)];
+        secimA.value = ilk.id;
+        secimB.value = ikinci.id;
+        ciz();
+      });
+    }
+
+    ciz();
+  } catch (hata) {
+    console.error(hata);
+    durumMesajiGoster(sonucAlani, 'hata', hataMesajiOlustur(hata), {
+      metin: 'Tekrar dene',
+      calistir: karsilastirSayfasiniHazirla
+    });
+  }
+}
+
+
+/* ---------- 16. Başlatıcı ---------- */
 
 // Tema, sayfa yüklenir yüklenmez uygulanır (script "defer" ile yüklendiği için DOM hazırdır)
 temayiUygula(baslangicTemasiniBul());
@@ -956,12 +1662,17 @@ temayiUygula(baslangicTemasiniBul());
 function uygulamayiBaslat() {
   temaDugmesiniHazirla();
   mobilMenuyuHazirla();
+  kaydirmaEfektleriniHazirla();
+  belirmeyeEkle(document.querySelectorAll('[data-belir]'));
 
   const sayfa = document.body.dataset.sayfa;
   if (sayfa === 'ana-sayfa') anaSayfayiHazirla();
   if (sayfa === 'turler') rehberSayfasiniHazirla();
   if (sayfa === 'iletisim') iletisimSayfasiniHazirla();
   if (sayfa === 'tur') turSayfasiniHazirla();
+  if (sayfa === 'donemler') donemlerSayfasiniHazirla();
+  if (sayfa === 'zaman') zamanSayfasiniHazirla();
+  if (sayfa === 'karsilastir') karsilastirSayfasiniHazirla();
 }
 
 uygulamayiBaslat();

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="DinoWiki zaman çizelgesi: rehberdeki dinozorların Mezozoik Çağ boyunca ne zaman yaşadığını gör.">
+  <title>DinoWiki | Zaman Çizelgesi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
+  <link rel="icon" type="image/png" href="img/favicon.png">
+  <meta name="theme-color" content="#0b0d12">
+</head>
+<body data-sayfa="zaman">
+  <a class="icerige-atla" href="#ana-icerik">İçeriğe atla</a>
+  <div class="kaydirma-cubugu" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="kapsayici header-ic">
+      <a href="index.html" class="logo" aria-label="DinoWiki ana sayfa">
+        <svg class="logo-ikon" viewBox="0 0 32 32" aria-hidden="true">
+          <polygon points="10,17 3,5 13.5,13"/>
+          <polygon points="14.5,13 16,1 17.5,13"/>
+          <polygon points="22,17 29,5 18.5,13"/>
+          <ellipse cx="16" cy="22" rx="7" ry="8"/>
+        </svg>
+        <span>Dino<strong>Wiki</strong></span>
+      </a>
+
+      <button class="menu-dugmesi" type="button" aria-expanded="false" aria-controls="ana-menu" aria-label="Menüyü aç">
+        <span class="menu-cizgi"></span>
+        <span class="menu-cizgi"></span>
+        <span class="menu-cizgi"></span>
+      </button>
+
+      <nav class="ana-nav" id="ana-menu" aria-label="Ana menü">
+        <ul class="nav-liste">
+          <li><a href="index.html" class="nav-baglanti">Ana Sayfa</a></li>
+          <li><a href="turler.html" class="nav-baglanti">Rehber</a></li>
+          <li><a href="donemler.html" class="nav-baglanti">Dönemler</a></li>
+          <li><a href="zaman.html" class="nav-baglanti aktif" aria-current="page">Zaman Çizelgesi</a></li>
+          <li><a href="karsilastir.html" class="nav-baglanti">Karşılaştır</a></li>
+          <li><a href="iletisim.html" class="nav-baglanti">Tür Öner</a></li>
+        </ul>
+        <button class="tema-dugmesi" type="button" aria-pressed="false">
+          <span class="tema-ikon" aria-hidden="true">☀️</span>
+          <span class="tema-yazi">Işıkları Aç</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="ana-icerik">
+    <section class="sayfa-basligi" aria-labelledby="zaman-baslik">
+      <div class="kapsayici">
+        <p class="ust-baslik">Zaman Çizelgesi</p>
+        <h1 id="zaman-baslik">186 milyon yıl, tek şeritte</h1>
+        <p>Her çubuk bir dinozorun yaşadığı zaman aralığını gösterir. Solda en eski, sağda en yeni türler yer alır. Bir ada tıklayarak o türün kaydını açabilirsin.</p>
+      </div>
+    </section>
+
+    <section class="bolum bolum-sikisik" aria-label="Çizelge ayarları">
+      <div class="kapsayici">
+        <div class="filtre-paneli filtre-paneli-yatay" id="zaman-filtreleri">
+          <div class="filtre-grubu">
+            <span class="filtre-baslik" id="zaman-beslenme-baslik">Beslenme</span>
+            <div class="filtre-butonlar" role="group" aria-labelledby="zaman-beslenme-baslik" data-filtre-grubu="zaman-beslenme">
+              <button type="button" class="filtre-buton aktif" data-deger="hepsi" aria-pressed="true">Tümü</button>
+              <button type="button" class="filtre-buton" data-deger="Etçil" aria-pressed="false">Etçil</button>
+              <button type="button" class="filtre-buton" data-deger="Otçul" aria-pressed="false">Otçul</button>
+              <button type="button" class="filtre-buton" data-deger="Hepçil" aria-pressed="false">Hepçil</button>
+            </div>
+          </div>
+          <ul class="aciklama-listesi" aria-label="Renk açıklaması">
+            <li><span class="renk-ornegi renk-triyas"></span> Triyas</li>
+            <li><span class="renk-ornegi renk-jura"></span> Jura</li>
+            <li><span class="renk-ornegi renk-kretase"></span> Kretase</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="bolum" aria-labelledby="cizelge-baslik">
+      <div class="kapsayici">
+        <h2 class="gorsel-gizli" id="cizelge-baslik">Türlerin yaşadığı zaman aralıkları</h2>
+        <p class="sonuc-ozeti" id="zaman-ozeti" aria-live="polite"></p>
+        <div class="zaman-cizelgesi" id="zaman-cizelgesi"></div>
+        <p class="zaman-notu">Zaman aralıkları yaklaşık değerlerdir. Tek bir tarih bilinen türler, o tarihin çevresinde kısa bir çubukla gösterilir.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="kapsayici footer-ic">
+      <div class="footer-tanitim">
+        <p class="footer-logo">Dino<strong>Wiki</strong></p>
+        <p>Mezozoik Çağ'ın dinozorlarını tanıtan gece müzesi. CEN303 Web Mobil Programlama final projesi.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Alt menü">
+        <ul>
+          <li><a href="turler.html">Dinozor Rehberi</a></li>
+          <li><a href="donemler.html">Dönemler</a></li>
+          <li><a href="zaman.html">Zaman Çizelgesi</a></li>
+          <li><a href="karsilastir.html">Karşılaştır</a></li>
+          <li><a href="iletisim.html">Tür Öner</a></li>
+        </ul>
+      </nav>
+      <p class="footer-telif">© 2026 Cihangir Barış Armağan · Bilgiler eğitim amaçlıdır.</p>
+    </div>
+  </footer>
+</body>
+</html>
